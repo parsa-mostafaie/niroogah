@@ -1,0 +1,35 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نیروگاه | آزمایشگاه قرقره‌ها</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap"><strong><svg width="40" height="44" viewBox="0 0 40 44"><path fill="#2063ec" d="M1 12L19 2L38 12V32L19 42L1 32Z"/><path fill="#fff" d="M22 6L9 24H18L16 38L31 18H21Z"/></svg>نیروگاه</strong>
+<nav><button id="free"><i data-i="lab"></i>آزمایشگاه</button><button id="build">ساخت آزاد</button><button id="game"><i data-i="target"></i>مأموریت‌ها</button></nav>
+<div class="row"><button id="notes"><i data-i="book"></i>گزارش آزمایش</button><button id="help" aria-label="راهنما"><i data-i="help"></i></button></div></div></header>
+<main><div class="row title"><div><small>علوم نهم　 /　 فصل ۹　 /　 ماشین‌ها</small><h1>مزیت مکانیکی قرقره‌ها</h1></div><div class="row"><button id="save"><i data-i="plus"></i>ثبت داده</button><button id="full" title="تمام‌صفحه"><i data-i="full"></i></button></div></div>
+<div id="mission" hidden></div>
+<div id="bench" hidden>
+<div class="tools"><button id="swingMode">حرکت مستقل</button><button id="railMode">کفهٔ مشترک</button><button data-new="0"><b>⊙</b> ثابت</button><button data-new="1"><b>⊙</b> متحرک</button><button id="thread">عبور طناب</button><button id="attach">گره روی کفه</button><button id="undo">برگشت</button><button id="empty">پاک کردن</button><button id="sample">نمونه</button><button id="keep">ذخیرهٔ طرح</button><button id="restore">بازیابی</button></div>
+<div id="tip"></div></div><section><aside>
+<h3><i data-i="sliders"></i>دستگاه قرقره</h3>
+<div id="presets"><label>نوع قرقره</label><div class="seg" id="types"><button>ثابت</button><button>متحرک</button><button>مرکب</button></div></div><div id="inspector" hidden></div>
+<div id="swingPanel" hidden>
+<div class="seg"><button id="twins">دو وزنه</button><button id="multi">دو متحرک</button><button id="pend">آونگ</button></div>
+<div class="row"><label for="bodyMass" id="which"></label><output id="kg"></output></div><input id="bodyMass" type="range" min="0" max="50" step="1">
+<div class="row"><label for="extra">طناب اضافه</label><output id="cm"></output></div><input id="extra" type="range" min="0" max="150" value="0">
+</div><div id="drive"><label for="force">نیروی کشش <span class="exact"><input id="exact" type="number" step="0.001" min="0" max="600" aria-label="نیروی دقیق به نیوتن"> نیوتن</span></label><input id="force" type="range" min="0" max="600" step=".001" value="55"><small><span>۰</span><span id="cap">۶۰۰</span></small>
+</div><div class="pair"><b>ویژگی‌های قرقره</b><button id="ideal">حالت ایده‌آل</button></div>
+<label for="pm">جرم هر قرقره<output id="pmv"></output></label><input id="pm" type="range" min="0" max="5" step=".1" value="0">
+<label for="friction">گشتاور اصطکاک هر محور<output id="frv"></output></label><input id="friction" type="range" min="0" max="3" step=".05" value="0">
+<div class="toggles"><div class="toggle">نمایش نیروها<button role="switch" aria-label="نمایش نیروها" id="vectors"></button></div>
+<div class="toggle">خط‌کش<button role="switch" aria-label="خط‌کش" id="measure"></button></div>
+</div><div class="row actions"><button id="play"></button><button id="slow" title="حرکت آهسته">۱×</button><button id="reset" title="بازنشانی حرکت"><i data-i="reset"></i></button></div>
+</aside>
+<article><div id="meters" role="group" aria-label="زمان و سرعت">
+<div><span>زمان</span><strong><b id="elapsed"></b><small>s</small></strong></div>
+<div><span id="vLabel">سرعت بار</span><strong><b id="va"></b><small>m/s</small></strong></div>
+<div id="secondMeter" hidden><span>سرعت سر دوم</span><strong><b id="vb"></b><small>m/s</small></strong></div>
+<button id="freeze" aria-pressed="false" title="ثابت نگه داشتن زمان و سرعت بدون توقف حرکت">تثبیت اعداد</button></div><div id="field"><svg id="scene" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg"></svg>
+<button id="aim" hidden></button><div id="method"><button id="hand">کشش مستقیم</button><button id="motor">وینچ</button></div><div class="tag"><u></u><span id="state"></span></div></div>
+<div id="dock"><div><b>وزنه‌ها</b><small>کیلوگرم • بکش روی کفه</small></div><div id="bins"></div><div id="total"><button id="more" aria-label="افزودن یک کیلوگرم">+</button><b id="mv"></b><button id="less" aria-label="برداشتن یک کیلوگرم">−</button></div></div>
+<footer id="readings"></footer></article></section>
+<div class="row foot"><span><span id="summary"></span>　 •　 g = ۹٫۸ m/s²</span><button id="theory">فیزیک آزمایش <i data-i="book"></i></button></div></main><div id="notice" role="status"></div><div id="ghost"></div>
+<dialog id="modal"><button id="close" aria-label="بستن">×</button><div id="body"></div></dialog>
+<script src="physics.js"></script><script src="scene.js"></script><script src="builder.js"></script><script src="swing.js"></script><script src="app.js"></script></html>
