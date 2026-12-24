@@ -1,0 +1,4258 @@
+[
+ {
+  "id": 0,
+  "speaker": "r",
+  "gap": 0.25,
+  "caption": "من؟! با این بازوها؟",
+  "key": "733224d08c84aa59",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "من؟! با این بازوها؟",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, colloquial Tehran accent. Play Jargheh, a tiny spirited young female cartoon robot. Bright, mischievous, expressive, quick comic timing. Natural human voice, animated Persian dubbing, never robotic. Astonished disbelief, stressing my tiny arms."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Leda"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Leda",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 55440,
+  "groups": [
+   1,
+   3
+  ],
+  "words": [
+   [
+    0.03,
+    1.01,
+    "من؟!"
+   ],
+   [
+    1.04,
+    0.17,
+    "با"
+   ],
+   [
+    1.21,
+    0.22,
+    "این"
+   ],
+   [
+    1.43,
+    0.75,
+    "بازوها؟"
+   ]
+  ],
+  "start": 0.2899583333333333,
+  "end": 2.5999583333333334,
+  "timing": [
+   [
+    0.31995833333333334,
+    1.3299583333333334,
+    "من؟!"
+   ],
+   [
+    1.3299583333333334,
+    1.4999583333333333,
+    "با"
+   ],
+   [
+    1.4999583333333333,
+    1.7199583333333333,
+    "این"
+   ],
+   [
+    1.7199583333333333,
+    2.4699583333333335,
+    "بازوها؟"
+   ]
+  ]
+ },
+ {
+  "id": 1,
+  "speaker": "n",
+  "gap": 0.12,
+  "caption": "کل شهر رفته تو خاموشی!",
+  "key": "725fcbfae398727e",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "کل شهر رفته تو خاموشی!",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, conversational Tehran accent. A warm young male storyteller in a playful Persian cartoon. Talk to one friend, brisk, curious and expressive, never a newsreader. Urgent breaking news!"
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Puck"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Puck",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 50640,
+  "groups": [
+   2,
+   3
+  ],
+  "words": [
+   [
+    0.0,
+    0.16,
+    "کل"
+   ],
+   [
+    0.16,
+    0.47,
+    "شهر"
+   ],
+   [
+    0.63,
+    0.41,
+    "رفته"
+   ],
+   [
+    1.04,
+    0.29,
+    "تو"
+   ],
+   [
+    1.33,
+    0.7,
+    "خاموشی!"
+   ]
+  ],
+  "start": 2.8499583333333334,
+  "end": 4.959958333333334,
+  "timing": [
+   [
+    2.8499583333333334,
+    3.0099583333333335,
+    "کل"
+   ],
+   [
+    3.0099583333333335,
+    3.4799583333333333,
+    "شهر"
+   ],
+   [
+    3.4799583333333333,
+    3.8899583333333334,
+    "رفته"
+   ],
+   [
+    3.8899583333333334,
+    4.179958333333333,
+    "تو"
+   ],
+   [
+    4.179958333333333,
+    4.879958333333334,
+    "خاموشی!"
+   ]
+  ]
+ },
+ {
+  "id": 2,
+  "speaker": "n",
+  "gap": 0.1,
+  "caption": "جرقه باید این باتری رو یه متر ببره بالا.",
+  "key": "e70df3e694d59b4e",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "جرقه باید این باتری رو یه متر ببره بالا.",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, conversational Tehran accent. A warm young male storyteller in a playful Persian cartoon. Talk to one friend, brisk, curious and expressive, never a newsreader. Clear, flowing, lively."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Puck"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Puck",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 84960,
+  "groups": [
+   2,
+   3,
+   2,
+   2
+  ],
+  "words": [
+   [
+    0.0,
+    0.63,
+    "جرقه"
+   ],
+   [
+    0.63,
+    0.47,
+    "باید"
+   ],
+   [
+    1.1,
+    0.17,
+    "این"
+   ],
+   [
+    1.27,
+    0.54,
+    "باتری"
+   ],
+   [
+    1.81,
+    0.27,
+    "رو"
+   ],
+   [
+    2.08,
+    0.14,
+    "یه"
+   ],
+   [
+    2.22,
+    0.43,
+    "متر"
+   ],
+   [
+    2.65,
+    0.35,
+    "ببره"
+   ],
+   [
+    3.0,
+    0.46,
+    "بالا."
+   ]
+  ],
+  "start": 5.079958333333333,
+  "end": 8.619958333333333,
+  "timing": [
+   [
+    5.079958333333333,
+    5.709958333333333,
+    "جرقه"
+   ],
+   [
+    5.709958333333333,
+    6.1799583333333326,
+    "باید"
+   ],
+   [
+    6.179958333333333,
+    6.349958333333333,
+    "این"
+   ],
+   [
+    6.349958333333333,
+    6.889958333333333,
+    "باتری"
+   ],
+   [
+    6.8899583333333325,
+    7.159958333333332,
+    "رو"
+   ],
+   [
+    7.159958333333333,
+    7.299958333333333,
+    "یه"
+   ],
+   [
+    7.299958333333333,
+    7.729958333333332,
+    "متر"
+   ],
+   [
+    7.729958333333332,
+    8.079958333333332,
+    "ببره"
+   ],
+   [
+    8.079958333333334,
+    8.539958333333335,
+    "بالا."
+   ]
+  ]
+ },
+ {
+  "id": 3,
+  "speaker": "n",
+  "gap": 0.12,
+  "caption": "وزن باتری؟ دویست نیوتن.",
+  "key": "167da10ee6995ace",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "وزن باتری؟ دویست نیوتن.",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, conversational Tehran accent. A warm young male storyteller in a playful Persian cartoon. Talk to one friend, brisk, curious and expressive, never a newsreader. Suspense, hit the number hard."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Puck"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Puck",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 66240,
+  "groups": [
+   2,
+   2
+  ],
+  "words": [
+   [
+    0.0,
+    0.54,
+    "وزن"
+   ],
+   [
+    0.54,
+    1.25,
+    "باتری؟"
+   ],
+   [
+    1.79,
+    0.37,
+    "دویست"
+   ],
+   [
+    2.16,
+    0.49,
+    "نیوتن."
+   ]
+  ],
+  "start": 8.719958333333333,
+  "end": 11.479958333333334,
+  "timing": [
+   [
+    8.719958333333333,
+    9.259958333333334,
+    "وزن"
+   ],
+   [
+    9.259958333333334,
+    10.509958333333334,
+    "باتری؟"
+   ],
+   [
+    10.509958333333334,
+    10.879958333333333,
+    "دویست"
+   ],
+   [
+    10.879958333333333,
+    11.369958333333333,
+    "نیوتن."
+   ]
+  ]
+ },
+ {
+  "id": 4,
+  "speaker": "r",
+  "gap": 0.3,
+  "caption": "من تهِ زورم شصت نیوتنه!",
+  "key": "4d591d0bbdab1525",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "من تَهِ زورم شصت نیوتنه!",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, colloquial Tehran accent. Play Jargheh, a tiny spirited young female cartoon robot. Bright, mischievous, expressive, quick comic timing. Natural human voice, animated Persian dubbing, never robotic. Protesting, exasperated."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Leda"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Leda",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 67200,
+  "groups": [
+   3,
+   2
+  ],
+  "words": [
+   [
+    0.06,
+    0.35,
+    "من"
+   ],
+   [
+    0.41,
+    0.46,
+    "تهِ"
+   ],
+   [
+    0.87,
+    0.52,
+    "زورم"
+   ],
+   [
+    1.39,
+    0.33,
+    "شصت"
+   ],
+   [
+    1.72,
+    0.95,
+    "نیوتنه!"
+   ]
+  ],
+  "start": 11.599958333333333,
+  "end": 14.399958333333334,
+  "timing": [
+   [
+    11.659958333333334,
+    12.009958333333334,
+    "من"
+   ],
+   [
+    12.009958333333334,
+    12.469958333333334,
+    "تهِ"
+   ],
+   [
+    12.469958333333333,
+    12.989958333333332,
+    "زورم"
+   ],
+   [
+    12.989958333333334,
+    13.319958333333334,
+    "شصت"
+   ],
+   [
+    13.319958333333334,
+    14.269958333333333,
+    "نیوتنه!"
+   ]
+  ]
+ },
+ {
+  "id": 5,
+  "speaker": "n",
+  "gap": 0.32,
+  "caption": "یه قرقره به سقف ببندیم چی؟",
+  "key": "b77263399d8b3174",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "یه قرقره به سقف ببندیم چی؟",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, conversational Tehran accent. A warm young male storyteller in a playful Persian cartoon. Talk to one friend, brisk, curious and expressive, never a newsreader. Proposing an experiment."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Puck"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Puck",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 44400,
+  "groups": [
+   2,
+   2,
+   2
+  ],
+  "words": [
+   [
+    0.0,
+    0.15,
+    "یه"
+   ],
+   [
+    0.15,
+    0.46,
+    "قرقره"
+   ],
+   [
+    0.61,
+    0.19,
+    "به"
+   ],
+   [
+    0.8,
+    0.23,
+    "سقف"
+   ],
+   [
+    1.03,
+    0.52,
+    "ببندیم"
+   ],
+   [
+    1.55,
+    0.28,
+    "چی؟"
+   ]
+  ],
+  "start": 14.699958333333333,
+  "end": 16.549958333333333,
+  "timing": [
+   [
+    14.699958333333333,
+    14.849958333333333,
+    "یه"
+   ],
+   [
+    14.849958333333333,
+    15.309958333333334,
+    "قرقره"
+   ],
+   [
+    15.309958333333332,
+    15.499958333333332,
+    "به"
+   ],
+   [
+    15.499958333333334,
+    15.729958333333334,
+    "سقف"
+   ],
+   [
+    15.729958333333332,
+    16.249958333333332,
+    "ببندیم"
+   ],
+   [
+    16.249958333333332,
+    16.529958333333333,
+    "چی؟"
+   ]
+  ]
+ },
+ {
+  "id": 6,
+  "speaker": "r",
+  "gap": 0.22,
+  "caption": "می‌کشم پایین، تا باتری بره بالا.",
+  "key": "6611a3cf18991191",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "می‌کشم پایین، تا باتری بره بالا.",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, colloquial Tehran accent. Play Jargheh, a tiny spirited young female cartoon robot. Bright, mischievous, expressive, quick comic timing. Natural human voice, animated Persian dubbing, never robotic. Confident determination."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Leda"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Leda",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 50880,
+  "groups": [
+   2,
+   2,
+   2
+  ],
+  "words": [
+   [
+    0.0,
+    0.58,
+    "می‌کشم"
+   ],
+   [
+    0.58,
+    0.32,
+    "پایین،"
+   ],
+   [
+    0.9,
+    0.13,
+    "تا"
+   ],
+   [
+    1.03,
+    0.41,
+    "باتری"
+   ],
+   [
+    1.44,
+    0.38,
+    "بره"
+   ],
+   [
+    1.82,
+    0.28,
+    "بالا."
+   ]
+  ],
+  "start": 16.869958333333333,
+  "end": 18.989958333333334,
+  "timing": [
+   [
+    16.869958333333333,
+    17.44995833333333,
+    "می‌کشم"
+   ],
+   [
+    17.44995833333333,
+    17.76995833333333,
+    "پایین،"
+   ],
+   [
+    17.76995833333333,
+    17.89995833333333,
+    "تا"
+   ],
+   [
+    17.899958333333334,
+    18.309958333333334,
+    "باتری"
+   ],
+   [
+    18.309958333333334,
+    18.689958333333333,
+    "بره"
+   ],
+   [
+    18.689958333333333,
+    18.969958333333334,
+    "بالا."
+   ]
+  ]
+ },
+ {
+  "id": 7,
+  "speaker": "r",
+  "gap": 0.45,
+  "caption": "ای بابا! تکون نخورد!",
+  "key": "2e2adf2654aada20",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "ای بابا! تکون نخورد!",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, colloquial Tehran accent. Play Jargheh, a tiny spirited young female cartoon robot. Bright, mischievous, expressive, quick comic timing. Natural human voice, animated Persian dubbing, never robotic. Comic disappointment."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Leda"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Leda",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 57360,
+  "groups": [
+   2,
+   2
+  ],
+  "words": [
+   [
+    0.0,
+    0.25,
+    "ای"
+   ],
+   [
+    0.25,
+    0.78,
+    "بابا!"
+   ],
+   [
+    1.03,
+    0.37,
+    "تکون"
+   ],
+   [
+    1.4,
+    0.86,
+    "نخورد!"
+   ]
+  ],
+  "start": 19.209958333333333,
+  "end": 21.599958333333333,
+  "timing": [
+   [
+    19.209958333333333,
+    19.459958333333333,
+    "ای"
+   ],
+   [
+    19.459958333333333,
+    20.239958333333334,
+    "بابا!"
+   ],
+   [
+    20.239958333333334,
+    20.609958333333335,
+    "تکون"
+   ],
+   [
+    20.60995833333333,
+    21.46995833333333,
+    "نخورد!"
+   ]
+  ]
+ },
+ {
+  "id": 8,
+  "speaker": "n",
+  "gap": 0.12,
+  "caption": "قرقرهٔ ثابت فقط جهت نیرو رو عوض می‌کنه.",
+  "key": "df7fb277c2f01119",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "قرقرهٔ ثابت فقط جهت نیرو رو عوض می‌کنه.",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, conversational Tehran accent. A warm young male storyteller in a playful Persian cartoon. Talk to one friend, brisk, curious and expressive, never a newsreader. Clear, flowing, lively."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Puck"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Puck",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 82560,
+  "groups": [
+   2,
+   3,
+   3
+  ],
+  "words": [
+   [
+    0.0,
+    0.7,
+    "قرقرهٔ"
+   ],
+   [
+    0.7,
+    0.63,
+    "ثابت"
+   ],
+   [
+    1.33,
+    0.43,
+    "فقط"
+   ],
+   [
+    1.76,
+    0.27,
+    "جهت"
+   ],
+   [
+    2.03,
+    0.37,
+    "نیرو"
+   ],
+   [
+    2.4,
+    0.12,
+    "رو"
+   ],
+   [
+    2.52,
+    0.43,
+    "عوض"
+   ],
+   [
+    2.95,
+    0.46,
+    "می‌کنه."
+   ]
+  ],
+  "start": 22.049958333333333,
+  "end": 25.489958333333334,
+  "timing": [
+   [
+    22.049958333333333,
+    22.749958333333332,
+    "قرقرهٔ"
+   ],
+   [
+    22.749958333333332,
+    23.37995833333333,
+    "ثابت"
+   ],
+   [
+    23.379958333333335,
+    23.809958333333334,
+    "فقط"
+   ],
+   [
+    23.809958333333334,
+    24.079958333333334,
+    "جهت"
+   ],
+   [
+    24.079958333333334,
+    24.449958333333335,
+    "نیرو"
+   ],
+   [
+    24.44995833333333,
+    24.569958333333332,
+    "رو"
+   ],
+   [
+    24.569958333333332,
+    24.999958333333332,
+    "عوض"
+   ],
+   [
+    24.999958333333332,
+    25.459958333333333,
+    "می‌کنه."
+   ]
+  ]
+ },
+ {
+  "id": 9,
+  "speaker": "n",
+  "gap": 0.15,
+  "caption": "فعلاً اصطکاک و وزن طناب و قرقره‌ها رو بی‌خیال.",
+  "key": "6c7049f113f3a396",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "فعلاً اصطکاک و وزن طناب و قرقره‌ها رو بی‌خیال.",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, conversational Tehran accent. A warm young male storyteller in a playful Persian cartoon. Talk to one friend, brisk, curious and expressive, never a newsreader. Clear, flowing, lively."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Puck"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Puck",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 84000,
+  "groups": [
+   2,
+   3,
+   2,
+   2
+  ],
+  "words": [
+   [
+    0.02,
+    0.44,
+    "فعلاً"
+   ],
+   [
+    0.46,
+    0.56,
+    "اصطکاک"
+   ],
+   [
+    1.02,
+    0.16,
+    "و"
+   ],
+   [
+    1.18,
+    0.35,
+    "وزن"
+   ],
+   [
+    1.53,
+    0.33,
+    "طناب"
+   ],
+   [
+    1.86,
+    0.17,
+    "و"
+   ],
+   [
+    2.03,
+    0.62,
+    "قرقره‌ها"
+   ],
+   [
+    2.65,
+    0.26,
+    "رو"
+   ],
+   [
+    2.91,
+    0.46,
+    "بی‌خیال."
+   ]
+  ],
+  "start": 25.609958333333335,
+  "end": 29.109958333333335,
+  "timing": [
+   [
+    25.629958333333335,
+    26.069958333333336,
+    "فعلاً"
+   ],
+   [
+    26.069958333333336,
+    26.629958333333335,
+    "اصطکاک"
+   ],
+   [
+    26.629958333333335,
+    26.789958333333335,
+    "و"
+   ],
+   [
+    26.789958333333335,
+    27.139958333333336,
+    "وزن"
+   ],
+   [
+    27.139958333333336,
+    27.469958333333334,
+    "طناب"
+   ],
+   [
+    27.469958333333334,
+    27.639958333333336,
+    "و"
+   ],
+   [
+    27.639958333333336,
+    28.259958333333337,
+    "قرقره‌ها"
+   ],
+   [
+    28.259958333333334,
+    28.519958333333335,
+    "رو"
+   ],
+   [
+    28.519958333333335,
+    28.979958333333336,
+    "بی‌خیال."
+   ]
+  ]
+ },
+ {
+  "id": 10,
+  "speaker": "n",
+  "gap": 0.25,
+  "caption": "برای حرکت با سرعت ثابت، همون دویست نیوتن لازمه.",
+  "key": "9120cdcf487d5891",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "برای حرکت با سرعت ثابت، همون دویست نیوتن لازمه.",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, conversational Tehran accent. A warm young male storyteller in a playful Persian cartoon. Talk to one friend, brisk, curious and expressive, never a newsreader. Clear, flowing, lively."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Puck"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Puck",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 83520,
+  "groups": [
+   2,
+   3,
+   3,
+   1
+  ],
+  "words": [
+   [
+    0.0,
+    0.37,
+    "برای"
+   ],
+   [
+    0.37,
+    0.38,
+    "حرکت"
+   ],
+   [
+    0.75,
+    0.26,
+    "با"
+   ],
+   [
+    1.01,
+    0.29,
+    "سرعت"
+   ],
+   [
+    1.3,
+    0.68,
+    "ثابت،"
+   ],
+   [
+    1.98,
+    0.34,
+    "همون"
+   ],
+   [
+    2.32,
+    0.38,
+    "دویست"
+   ],
+   [
+    2.7,
+    0.31,
+    "نیوتن"
+   ],
+   [
+    3.01,
+    0.45,
+    "لازمه."
+   ]
+  ],
+  "start": 29.259958333333334,
+  "end": 32.739958333333334,
+  "timing": [
+   [
+    29.259958333333334,
+    29.629958333333335,
+    "برای"
+   ],
+   [
+    29.629958333333335,
+    30.009958333333334,
+    "حرکت"
+   ],
+   [
+    30.009958333333334,
+    30.269958333333335,
+    "با"
+   ],
+   [
+    30.269958333333335,
+    30.559958333333334,
+    "سرعت"
+   ],
+   [
+    30.559958333333334,
+    31.239958333333334,
+    "ثابت،"
+   ],
+   [
+    31.239958333333334,
+    31.579958333333334,
+    "همون"
+   ],
+   [
+    31.579958333333334,
+    31.959958333333333,
+    "دویست"
+   ],
+   [
+    31.959958333333333,
+    32.269958333333335,
+    "نیوتن"
+   ],
+   [
+    32.269958333333335,
+    32.71995833333334,
+    "لازمه."
+   ]
+  ]
+ },
+ {
+  "id": 11,
+  "speaker": "r",
+  "gap": 0.23,
+  "caption": "وایسا! اگه قرقره رو به خود باتری ببندم چی؟",
+  "key": "5587f145cb0a9279",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "وایسا! اگه قرقره رو به خود باتری ببندم چی؟",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, colloquial Tehran accent. Play Jargheh, a tiny spirited young female cartoon robot. Bright, mischievous, expressive, quick comic timing. Natural human voice, animated Persian dubbing, never robotic. Sudden bright idea, excited."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Leda"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Leda",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 84480,
+  "groups": [
+   1,
+   3,
+   3,
+   2
+  ],
+  "words": [
+   [
+    0.02,
+    1.1,
+    "وایسا!"
+   ],
+   [
+    1.12,
+    0.32,
+    "اگه"
+   ],
+   [
+    1.44,
+    0.41,
+    "قرقره"
+   ],
+   [
+    1.85,
+    0.12,
+    "رو"
+   ],
+   [
+    1.97,
+    0.15,
+    "به"
+   ],
+   [
+    2.12,
+    0.22,
+    "خود"
+   ],
+   [
+    2.34,
+    0.46,
+    "باتری"
+   ],
+   [
+    2.8,
+    0.44,
+    "ببندم"
+   ],
+   [
+    3.24,
+    0.26,
+    "چی؟"
+   ]
+  ],
+  "start": 32.989958333333334,
+  "end": 36.50995833333333,
+  "timing": [
+   [
+    33.00995833333334,
+    34.10995833333334,
+    "وایسا!"
+   ],
+   [
+    34.10995833333333,
+    34.42995833333333,
+    "اگه"
+   ],
+   [
+    34.42995833333333,
+    34.83995833333333,
+    "قرقره"
+   ],
+   [
+    34.839958333333335,
+    34.95995833333333,
+    "رو"
+   ],
+   [
+    34.95995833333333,
+    35.10995833333333,
+    "به"
+   ],
+   [
+    35.10995833333333,
+    35.32995833333333,
+    "خود"
+   ],
+   [
+    35.32995833333334,
+    35.78995833333334,
+    "باتری"
+   ],
+   [
+    35.78995833333333,
+    36.22995833333333,
+    "ببندم"
+   ],
+   [
+    36.229958333333336,
+    36.489958333333334,
+    "چی؟"
+   ]
+  ]
+ },
+ {
+  "id": 12,
+  "speaker": "n",
+  "gap": 0.12,
+  "caption": "حالا قرقره با بار حرکت می‌کنه.",
+  "key": "30a884108efe7b77",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "حالا قرقره با بار حرکت می‌کنه.",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, conversational Tehran accent. A warm young male storyteller in a playful Persian cartoon. Talk to one friend, brisk, curious and expressive, never a newsreader. Clear, flowing, lively."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Puck"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Puck",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 71280,
+  "groups": [
+   2,
+   2,
+   2
+  ],
+  "words": [
+   [
+    0.0,
+    0.5,
+    "حالا"
+   ],
+   [
+    0.5,
+    0.48,
+    "قرقره"
+   ],
+   [
+    0.98,
+    0.43,
+    "با"
+   ],
+   [
+    1.41,
+    0.43,
+    "بار"
+   ],
+   [
+    1.84,
+    0.52,
+    "حرکت"
+   ],
+   [
+    2.36,
+    0.53,
+    "می‌کنه."
+   ]
+  ],
+  "start": 36.739958333333334,
+  "end": 39.70995833333333,
+  "timing": [
+   [
+    36.739958333333334,
+    37.239958333333334,
+    "حالا"
+   ],
+   [
+    37.239958333333334,
+    37.71995833333333,
+    "قرقره"
+   ],
+   [
+    37.71995833333333,
+    38.14995833333333,
+    "با"
+   ],
+   [
+    38.14995833333333,
+    38.57995833333333,
+    "بار"
+   ],
+   [
+    38.57995833333334,
+    39.09995833333334,
+    "حرکت"
+   ],
+   [
+    39.09995833333333,
+    39.629958333333335,
+    "می‌کنه."
+   ]
+  ]
+ },
+ {
+  "id": 13,
+  "speaker": "n",
+  "gap": 0.18,
+  "caption": "دو تیکه از همین طناب، بار رو بالا می‌کشن.",
+  "key": "4416445a2cbe8535",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "دو تیکه از همین طناب، بار رو بالا می‌کشن.",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, conversational Tehran accent. A warm young male storyteller in a playful Persian cartoon. Talk to one friend, brisk, curious and expressive, never a newsreader. Clear, flowing, lively."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Puck"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Puck",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 61680,
+  "groups": [
+   2,
+   3,
+   2,
+   2
+  ],
+  "words": [
+   [
+    0.0,
+    0.15,
+    "دو"
+   ],
+   [
+    0.15,
+    0.48,
+    "تیکه"
+   ],
+   [
+    0.63,
+    0.09,
+    "از"
+   ],
+   [
+    0.72,
+    0.41,
+    "همین"
+   ],
+   [
+    1.13,
+    0.55,
+    "طناب،"
+   ],
+   [
+    1.68,
+    0.14,
+    "بار"
+   ],
+   [
+    1.82,
+    0.1,
+    "رو"
+   ],
+   [
+    1.92,
+    0.23,
+    "بالا"
+   ],
+   [
+    2.15,
+    0.4,
+    "می‌کشن."
+   ]
+  ],
+  "start": 39.82995833333333,
+  "end": 42.39995833333333,
+  "timing": [
+   [
+    39.82995833333333,
+    39.97995833333333,
+    "دو"
+   ],
+   [
+    39.97995833333333,
+    40.459958333333326,
+    "تیکه"
+   ],
+   [
+    40.45995833333333,
+    40.549958333333336,
+    "از"
+   ],
+   [
+    40.54995833333333,
+    40.959958333333326,
+    "همین"
+   ],
+   [
+    40.95995833333333,
+    41.50995833333333,
+    "طناب،"
+   ],
+   [
+    41.50995833333333,
+    41.64995833333333,
+    "بار"
+   ],
+   [
+    41.64995833333333,
+    41.74995833333333,
+    "رو"
+   ],
+   [
+    41.74995833333333,
+    41.97995833333333,
+    "بالا"
+   ],
+   [
+    41.97995833333333,
+    42.37995833333333,
+    "می‌کشن."
+   ]
+  ]
+ },
+ {
+  "id": 14,
+  "speaker": "n",
+  "gap": 0.22,
+  "caption": "کشش هر دو یکیه. سهم هر کدوم؟ صد نیوتن.",
+  "key": "c24f7a7668a575fe",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "کِشِشِ هر دو یکیه. سَهمِ هر کدوم؟ صد نیوتن!",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, conversational Tehran accent. A warm young male storyteller in a playful Persian cartoon. Talk to one friend, brisk, curious and expressive, never a newsreader. Clear, flowing, lively."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Puck"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Puck",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 93120,
+  "groups": [
+   3,
+   1,
+   3,
+   2
+  ],
+  "words": [
+   [
+    0.02,
+    0.41,
+    "کشش"
+   ],
+   [
+    0.43,
+    0.39,
+    "هر"
+   ],
+   [
+    0.82,
+    0.32,
+    "دو"
+   ],
+   [
+    1.14,
+    0.61,
+    "یکیه."
+   ],
+   [
+    1.75,
+    0.33,
+    "سهم"
+   ],
+   [
+    2.08,
+    0.25,
+    "هر"
+   ],
+   [
+    2.33,
+    0.65,
+    "کدوم؟"
+   ],
+   [
+    2.98,
+    0.4,
+    "صد"
+   ],
+   [
+    3.38,
+    0.43,
+    "نیوتن."
+   ]
+  ],
+  "start": 42.57995833333333,
+  "end": 46.45995833333333,
+  "timing": [
+   [
+    42.59995833333333,
+    43.00995833333333,
+    "کشش"
+   ],
+   [
+    43.00995833333333,
+    43.39995833333333,
+    "هر"
+   ],
+   [
+    43.39995833333333,
+    43.71995833333333,
+    "دو"
+   ],
+   [
+    43.71995833333333,
+    44.32995833333333,
+    "یکیه."
+   ],
+   [
+    44.32995833333333,
+    44.65995833333333,
+    "سهم"
+   ],
+   [
+    44.65995833333333,
+    44.90995833333333,
+    "هر"
+   ],
+   [
+    44.90995833333333,
+    45.55995833333333,
+    "کدوم؟"
+   ],
+   [
+    45.55995833333333,
+    45.959958333333326,
+    "صد"
+   ],
+   [
+    45.95995833333333,
+    46.38995833333333,
+    "نیوتن."
+   ]
+  ]
+ },
+ {
+  "id": 15,
+  "speaker": "r",
+  "gap": 0.38,
+  "caption": "هنوزم زیاده!",
+  "key": "b8ee9b711a18d007",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "هنوزم زیاده!",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, colloquial Tehran accent. Play Jargheh, a tiny spirited young female cartoon robot. Bright, mischievous, expressive, quick comic timing. Natural human voice, animated Persian dubbing, never robotic. Comically frustrated."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Leda"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Leda",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 36000,
+  "groups": [
+   2
+  ],
+  "words": [
+   [
+    0.02,
+    0.66,
+    "هنوزم"
+   ],
+   [
+    0.68,
+    0.8,
+    "زیاده!"
+   ]
+  ],
+  "start": 46.67995833333333,
+  "end": 48.17995833333333,
+  "timing": [
+   [
+    46.699958333333335,
+    47.35995833333333,
+    "هنوزم"
+   ],
+   [
+    47.35995833333333,
+    48.15995833333333,
+    "زیاده!"
+   ]
+  ]
+ },
+ {
+  "id": 16,
+  "speaker": "n",
+  "gap": 0.25,
+  "caption": "خب، این ترکیب رو ببین.",
+  "key": "066ef4cd7dc40b72",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "خب، این ترکیب رو ببین.",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, conversational Tehran accent. A warm young male storyteller in a playful Persian cartoon. Talk to one friend, brisk, curious and expressive, never a newsreader. Reveal a clever trick."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Puck"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Puck",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 48240,
+  "groups": [
+   2,
+   3
+  ],
+  "words": [
+   [
+    0.06,
+    0.73,
+    "خب،"
+   ],
+   [
+    0.79,
+    0.22,
+    "این"
+   ],
+   [
+    1.01,
+    0.32,
+    "ترکیب"
+   ],
+   [
+    1.33,
+    0.1,
+    "رو"
+   ],
+   [
+    1.43,
+    0.51,
+    "ببین."
+   ]
+  ],
+  "start": 48.559958333333334,
+  "end": 50.56995833333333,
+  "timing": [
+   [
+    48.61995833333334,
+    49.34995833333333,
+    "خب،"
+   ],
+   [
+    49.34995833333333,
+    49.56995833333333,
+    "این"
+   ],
+   [
+    49.56995833333333,
+    49.88995833333333,
+    "ترکیب"
+   ],
+   [
+    49.88995833333333,
+    49.989958333333334,
+    "رو"
+   ],
+   [
+    49.989958333333334,
+    50.49995833333333,
+    "ببین."
+   ]
+  ]
+ },
+ {
+  "id": 17,
+  "speaker": "n",
+  "gap": 0.16,
+  "caption": "فقط رشته‌هایی رو بشمار که دارن بار رو نگه می‌دارن.",
+  "key": "07c43db394c872b4",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "فقط رشته‌هایی رو بشمار که دارن بار رو نگه می‌دارن.",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, conversational Tehran accent. A warm young male storyteller in a playful Persian cartoon. Talk to one friend, brisk, curious and expressive, never a newsreader. Clear, flowing, lively."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Puck"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Puck",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 88320,
+  "groups": [
+   2,
+   2,
+   3,
+   3
+  ],
+  "words": [
+   [
+    0.03,
+    0.36,
+    "فقط"
+   ],
+   [
+    0.39,
+    0.64,
+    "رشته‌هایی"
+   ],
+   [
+    1.03,
+    0.15,
+    "رو"
+   ],
+   [
+    1.18,
+    0.55,
+    "بشمار"
+   ],
+   [
+    1.73,
+    0.22,
+    "که"
+   ],
+   [
+    1.95,
+    0.47,
+    "دارن"
+   ],
+   [
+    2.42,
+    0.12,
+    "بار"
+   ],
+   [
+    2.54,
+    0.25,
+    "رو"
+   ],
+   [
+    2.79,
+    0.41,
+    "نگه"
+   ],
+   [
+    3.2,
+    0.47,
+    "می‌دارن."
+   ]
+  ],
+  "start": 50.81995833333333,
+  "end": 54.49995833333333,
+  "timing": [
+   [
+    50.84995833333333,
+    51.20995833333333,
+    "فقط"
+   ],
+   [
+    51.20995833333333,
+    51.84995833333333,
+    "رشته‌هایی"
+   ],
+   [
+    51.84995833333333,
+    51.99995833333333,
+    "رو"
+   ],
+   [
+    51.99995833333333,
+    52.54995833333333,
+    "بشمار"
+   ],
+   [
+    52.54995833333333,
+    52.76995833333333,
+    "که"
+   ],
+   [
+    52.769958333333335,
+    53.239958333333334,
+    "دارن"
+   ],
+   [
+    53.239958333333334,
+    53.35995833333333,
+    "بار"
+   ],
+   [
+    53.35995833333333,
+    53.60995833333333,
+    "رو"
+   ],
+   [
+    53.60995833333333,
+    54.01995833333333,
+    "نگه"
+   ],
+   [
+    54.019958333333335,
+    54.489958333333334,
+    "می‌دارن."
+   ]
+  ]
+ },
+ {
+  "id": 18,
+  "speaker": "n",
+  "gap": 1.65,
+  "caption": "به نظرت چند نیوتن کافیه؟",
+  "key": "1841f73b08f66739",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "به نظرت چند نیوتن کافیه؟",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, conversational Tehran accent. A warm young male storyteller in a playful Persian cartoon. Talk to one friend, brisk, curious and expressive, never a newsreader. Ask the listener a real question."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Puck"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Puck",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 51120,
+  "groups": [
+   2,
+   3
+  ],
+  "words": [
+   [
+    0.0,
+    0.1,
+    "به"
+   ],
+   [
+    0.1,
+    0.59,
+    "نظرت"
+   ],
+   [
+    0.69,
+    0.33,
+    "چند"
+   ],
+   [
+    1.02,
+    0.52,
+    "نیوتن"
+   ],
+   [
+    1.54,
+    0.58,
+    "کافیه؟"
+   ]
+  ],
+  "start": 54.659958333333336,
+  "end": 56.78995833333333,
+  "timing": [
+   [
+    54.659958333333336,
+    54.75995833333334,
+    "به"
+   ],
+   [
+    54.75995833333334,
+    55.34995833333334,
+    "نظرت"
+   ],
+   [
+    55.34995833333333,
+    55.67995833333333,
+    "چند"
+   ],
+   [
+    55.67995833333334,
+    56.19995833333334,
+    "نیوتن"
+   ],
+   [
+    56.199958333333335,
+    56.77995833333333,
+    "کافیه؟"
+   ]
+  ]
+ },
+ {
+  "id": 19,
+  "speaker": "r",
+  "gap": 0.25,
+  "caption": "یک، دو، سه، چهار!",
+  "key": "5e6ca1d1fda5dbe7",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "یک، دو، سه، چهار!",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, colloquial Tehran accent. Play Jargheh, a tiny spirited young female cartoon robot. Bright, mischievous, expressive, quick comic timing. Natural human voice, animated Persian dubbing, never robotic. Count distinctly with a tiny beat between each number."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Leda"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Leda",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 91680,
+  "groups": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "words": [
+   [
+    0.0,
+    1.13,
+    "یک،"
+   ],
+   [
+    1.13,
+    1.09,
+    "دو،"
+   ],
+   [
+    2.22,
+    1.09,
+    "سه،"
+   ],
+   [
+    3.31,
+    0.48,
+    "چهار!"
+   ]
+  ],
+  "start": 58.43995833333334,
+  "end": 62.25995833333333,
+  "timing": [
+   [
+    58.43995833333334,
+    59.56995833333334,
+    "یک،"
+   ],
+   [
+    59.56995833333334,
+    60.65995833333334,
+    "دو،"
+   ],
+   [
+    60.659958333333336,
+    61.74995833333334,
+    "سه،"
+   ],
+   [
+    61.74995833333334,
+    62.229958333333336,
+    "چهار!"
+   ]
+  ]
+ },
+ {
+  "id": 20,
+  "speaker": "r",
+  "gap": 0.12,
+  "caption": "دویست تقسیم بر چهار، می‌شه پنجاه نیوتن!",
+  "key": "1df16f95444b2602",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "دویست تقسیم بر چهار، می‌شه پنجاه نیوتن!",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, colloquial Tehran accent. Play Jargheh, a tiny spirited young female cartoon robot. Bright, mischievous, expressive, quick comic timing. Natural human voice, animated Persian dubbing, never robotic. Eureka! Celebrate the answer."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Leda"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Leda",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 99840,
+  "groups": [
+   1,
+   3,
+   1,
+   2
+  ],
+  "words": [
+   [
+    0.0,
+    0.66,
+    "دویست"
+   ],
+   [
+    0.66,
+    0.71,
+    "تقسیم"
+   ],
+   [
+    1.37,
+    0.18,
+    "بر"
+   ],
+   [
+    1.55,
+    0.77,
+    "چهار،"
+   ],
+   [
+    2.32,
+    0.51,
+    "می‌شه"
+   ],
+   [
+    2.83,
+    0.76,
+    "پنجاه"
+   ],
+   [
+    3.59,
+    0.56,
+    "نیوتن!"
+   ]
+  ],
+  "start": 62.50995833333333,
+  "end": 66.66995833333333,
+  "timing": [
+   [
+    62.50995833333333,
+    63.16995833333333,
+    "دویست"
+   ],
+   [
+    63.16995833333333,
+    63.87995833333333,
+    "تقسیم"
+   ],
+   [
+    63.87995833333333,
+    64.05995833333333,
+    "بر"
+   ],
+   [
+    64.05995833333333,
+    64.82995833333332,
+    "چهار،"
+   ],
+   [
+    64.82995833333332,
+    65.33995833333333,
+    "می‌شه"
+   ],
+   [
+    65.33995833333333,
+    66.09995833333333,
+    "پنجاه"
+   ],
+   [
+    66.09995833333333,
+    66.65995833333334,
+    "نیوتن!"
+   ]
+  ]
+ },
+ {
+  "id": 21,
+  "speaker": "n",
+  "gap": 0.12,
+  "caption": "یعنی مزیت مکانیکیِ این دستگاه، چهاره.",
+  "key": "a37bf85ddc15997d",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "یعنی مزیت مکانیکیِ این دستگاه، چهاره.",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, conversational Tehran accent. A warm young male storyteller in a playful Persian cartoon. Talk to one friend, brisk, curious and expressive, never a newsreader. Clear, flowing, lively."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Puck"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Puck",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 77280,
+  "groups": [
+   1,
+   2,
+   2,
+   1
+  ],
+  "words": [
+   [
+    0.03,
+    0.44,
+    "یعنی"
+   ],
+   [
+    0.47,
+    0.42,
+    "مزیت"
+   ],
+   [
+    0.89,
+    0.84,
+    "مکانیکیِ"
+   ],
+   [
+    1.73,
+    0.33,
+    "این"
+   ],
+   [
+    2.06,
+    0.47,
+    "دستگاه،"
+   ],
+   [
+    2.53,
+    0.66,
+    "چهاره."
+   ]
+  ],
+  "start": 66.78995833333333,
+  "end": 70.00995833333333,
+  "timing": [
+   [
+    66.81995833333333,
+    67.25995833333333,
+    "یعنی"
+   ],
+   [
+    67.25995833333333,
+    67.67995833333333,
+    "مزیت"
+   ],
+   [
+    67.67995833333333,
+    68.51995833333334,
+    "مکانیکیِ"
+   ],
+   [
+    68.51995833333334,
+    68.84995833333333,
+    "این"
+   ],
+   [
+    68.84995833333333,
+    69.31995833333333,
+    "دستگاه،"
+   ],
+   [
+    69.31995833333333,
+    69.97995833333333,
+    "چهاره."
+   ]
+  ]
+ },
+ {
+  "id": 22,
+  "speaker": "n",
+  "gap": 0.22,
+  "caption": "برای راه افتادن، یه کم بیشتر بکش.",
+  "key": "71c8125f43f1cf50",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "برای راه افتادن، یه کم بیشتر بکش.",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, conversational Tehran accent. A warm young male storyteller in a playful Persian cartoon. Talk to one friend, brisk, curious and expressive, never a newsreader. Encourage her."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Puck"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Puck",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 59760,
+  "groups": [
+   3,
+   2,
+   2
+  ],
+  "words": [
+   [
+    0.0,
+    0.51,
+    "برای"
+   ],
+   [
+    0.51,
+    0.24,
+    "راه"
+   ],
+   [
+    0.75,
+    0.56,
+    "افتادن،"
+   ],
+   [
+    1.31,
+    0.16,
+    "یه"
+   ],
+   [
+    1.47,
+    0.25,
+    "کم"
+   ],
+   [
+    1.72,
+    0.42,
+    "بیشتر"
+   ],
+   [
+    2.14,
+    0.34,
+    "بکش."
+   ]
+  ],
+  "start": 70.12995833333333,
+  "end": 72.61995833333333,
+  "timing": [
+   [
+    70.12995833333333,
+    70.63995833333334,
+    "برای"
+   ],
+   [
+    70.63995833333334,
+    70.87995833333333,
+    "راه"
+   ],
+   [
+    70.87995833333333,
+    71.43995833333334,
+    "افتادن،"
+   ],
+   [
+    71.43995833333334,
+    71.59995833333333,
+    "یه"
+   ],
+   [
+    71.59995833333333,
+    71.84995833333333,
+    "کم"
+   ],
+   [
+    71.84995833333333,
+    72.26995833333334,
+    "بیشتر"
+   ],
+   [
+    72.26995833333334,
+    72.60995833333334,
+    "بکش."
+   ]
+  ]
+ },
+ {
+  "id": 23,
+  "speaker": "n",
+  "gap": 0.12,
+  "caption": "حالا با پنجاه نیوتن، سرعتت ثابت می‌مونه.",
+  "key": "a50af51bffde2f40",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "حالا با پنجاه نیوتن، سرعتت ثابت می‌مونه.",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, conversational Tehran accent. A warm young male storyteller in a playful Persian cartoon. Talk to one friend, brisk, curious and expressive, never a newsreader. Clear, flowing, lively."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Puck"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Puck",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 85680,
+  "groups": [
+   2,
+   2,
+   3
+  ],
+  "words": [
+   [
+    0.01,
+    0.48,
+    "حالا"
+   ],
+   [
+    0.49,
+    0.16,
+    "با"
+   ],
+   [
+    0.65,
+    0.79,
+    "پنجاه"
+   ],
+   [
+    1.44,
+    0.64,
+    "نیوتن،"
+   ],
+   [
+    2.08,
+    0.48,
+    "سرعتت"
+   ],
+   [
+    2.56,
+    0.52,
+    "ثابت"
+   ],
+   [
+    3.08,
+    0.46,
+    "می‌مونه."
+   ]
+  ],
+  "start": 72.83995833333333,
+  "end": 76.40995833333334,
+  "timing": [
+   [
+    72.84995833333333,
+    73.32995833333334,
+    "حالا"
+   ],
+   [
+    73.32995833333332,
+    73.48995833333332,
+    "با"
+   ],
+   [
+    73.48995833333333,
+    74.27995833333334,
+    "پنجاه"
+   ],
+   [
+    74.27995833333333,
+    74.91995833333333,
+    "نیوتن،"
+   ],
+   [
+    74.91995833333333,
+    75.39995833333333,
+    "سرعتت"
+   ],
+   [
+    75.39995833333333,
+    75.91995833333333,
+    "ثابت"
+   ],
+   [
+    75.91995833333333,
+    76.37995833333332,
+    "می‌مونه."
+   ]
+  ]
+ },
+ {
+  "id": 24,
+  "speaker": "r",
+  "gap": 0.3,
+  "caption": "پس چرا این طناب تموم نمی‌شه؟",
+  "key": "cf779cae336fabd1",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "پس چرا این طناب تموم نمی‌شه؟",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, colloquial Tehran accent. Play Jargheh, a tiny spirited young female cartoon robot. Bright, mischievous, expressive, quick comic timing. Natural human voice, animated Persian dubbing, never robotic. Out of breath, funny complaint."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Leda"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Leda",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 1440,
+  "samples": 51360,
+  "groups": [
+   2,
+   2,
+   2
+  ],
+  "words": [
+   [
+    0.07,
+    0.22,
+    "پس"
+   ],
+   [
+    0.29,
+    0.41,
+    "چرا"
+   ],
+   [
+    0.7,
+    0.11,
+    "این"
+   ],
+   [
+    0.81,
+    0.36,
+    "طناب"
+   ],
+   [
+    1.17,
+    0.52,
+    "تموم"
+   ],
+   [
+    1.69,
+    0.43,
+    "نمی‌شه؟"
+   ]
+  ],
+  "start": 76.52995833333334,
+  "end": 78.66995833333333,
+  "timing": [
+   [
+    76.59995833333333,
+    76.81995833333333,
+    "پس"
+   ],
+   [
+    76.81995833333335,
+    77.22995833333334,
+    "چرا"
+   ],
+   [
+    77.22995833333334,
+    77.33995833333334,
+    "این"
+   ],
+   [
+    77.33995833333334,
+    77.69995833333334,
+    "طناب"
+   ],
+   [
+    77.69995833333334,
+    78.21995833333334,
+    "تموم"
+   ],
+   [
+    78.21995833333334,
+    78.64995833333334,
+    "نمی‌شه؟"
+   ]
+  ]
+ },
+ {
+  "id": 25,
+  "speaker": "n",
+  "gap": 0.16,
+  "caption": "چون هر چهار رشته باید یه متر کوتاه بشن.",
+  "key": "089006e787f0bae2",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "چون هر چهار رشته باید یه متر کوتاه بشن.",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, conversational Tehran accent. A warm young male storyteller in a playful Persian cartoon. Talk to one friend, brisk, curious and expressive, never a newsreader. Clear, flowing, lively."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Puck"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Puck",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 85440,
+  "groups": [
+   1,
+   3,
+   3,
+   2
+  ],
+  "words": [
+   [
+    0.0,
+    0.37,
+    "چون"
+   ],
+   [
+    0.37,
+    0.38,
+    "هر"
+   ],
+   [
+    0.75,
+    0.36,
+    "چهار"
+   ],
+   [
+    1.11,
+    0.47,
+    "رشته"
+   ],
+   [
+    1.58,
+    0.41,
+    "باید"
+   ],
+   [
+    1.99,
+    0.24,
+    "یه"
+   ],
+   [
+    2.23,
+    0.45,
+    "متر"
+   ],
+   [
+    2.68,
+    0.49,
+    "کوتاه"
+   ],
+   [
+    3.17,
+    0.36,
+    "بشن."
+   ]
+  ],
+  "start": 78.96995833333334,
+  "end": 82.52995833333334,
+  "timing": [
+   [
+    78.96995833333334,
+    79.33995833333334,
+    "چون"
+   ],
+   [
+    79.33995833333334,
+    79.71995833333334,
+    "هر"
+   ],
+   [
+    79.71995833333334,
+    80.07995833333334,
+    "چهار"
+   ],
+   [
+    80.07995833333334,
+    80.54995833333334,
+    "رشته"
+   ],
+   [
+    80.54995833333334,
+    80.95995833333333,
+    "باید"
+   ],
+   [
+    80.95995833333333,
+    81.19995833333333,
+    "یه"
+   ],
+   [
+    81.19995833333334,
+    81.64995833333334,
+    "متر"
+   ],
+   [
+    81.64995833333334,
+    82.13995833333334,
+    "کوتاه"
+   ],
+   [
+    82.13995833333334,
+    82.49995833333334,
+    "بشن."
+   ]
+  ]
+ },
+ {
+  "id": 26,
+  "speaker": "n",
+  "gap": 0.15,
+  "caption": "یه متر بالا رفتی، چهار متر طناب کشیدی!",
+  "key": "5dfe379fd0b95959",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "یه متر بالا رفتی، چهار متر طناب کشیدی!",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, conversational Tehran accent. A warm young male storyteller in a playful Persian cartoon. Talk to one friend, brisk, curious and expressive, never a newsreader. Clear, flowing, lively."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Puck"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Puck",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 70320,
+  "groups": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "words": [
+   [
+    0.01,
+    0.26,
+    "یه"
+   ],
+   [
+    0.27,
+    0.26,
+    "متر"
+   ],
+   [
+    0.53,
+    0.47,
+    "بالا"
+   ],
+   [
+    1.0,
+    0.11,
+    "رفتی،"
+   ],
+   [
+    1.11,
+    0.35,
+    "چهار"
+   ],
+   [
+    1.46,
+    0.32,
+    "متر"
+   ],
+   [
+    1.78,
+    0.39,
+    "طناب"
+   ],
+   [
+    2.17,
+    0.73,
+    "کشیدی!"
+   ]
+  ],
+  "start": 82.68995833333334,
+  "end": 85.61995833333333,
+  "timing": [
+   [
+    82.69995833333334,
+    82.95995833333335,
+    "یه"
+   ],
+   [
+    82.95995833333333,
+    83.21995833333334,
+    "متر"
+   ],
+   [
+    83.21995833333334,
+    83.68995833333334,
+    "بالا"
+   ],
+   [
+    83.68995833333334,
+    83.79995833333334,
+    "رفتی،"
+   ],
+   [
+    83.79995833333334,
+    84.14995833333333,
+    "چهار"
+   ],
+   [
+    84.14995833333333,
+    84.46995833333332,
+    "متر"
+   ],
+   [
+    84.46995833333334,
+    84.85995833333334,
+    "طناب"
+   ],
+   [
+    84.85995833333334,
+    85.58995833333334,
+    "کشیدی!"
+   ]
+  ]
+ },
+ {
+  "id": 27,
+  "speaker": "n",
+  "gap": 0.18,
+  "caption": "پنجاه نیوتن، توی چهار متر، یعنی دویست ژول کار!",
+  "key": "15ef580dbc6db627",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "پنجاه نیوتن، توی چهار متر، یعنی دویست ژول کار!",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, conversational Tehran accent. A warm young male storyteller in a playful Persian cartoon. Talk to one friend, brisk, curious and expressive, never a newsreader. Clear, flowing, lively."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Puck"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Puck",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 140640,
+  "groups": [
+   2,
+   3,
+   1,
+   3
+  ],
+  "words": [
+   [
+    0.0,
+    0.8,
+    "پنجاه"
+   ],
+   [
+    0.8,
+    1.18,
+    "نیوتن،"
+   ],
+   [
+    1.98,
+    0.42,
+    "توی"
+   ],
+   [
+    2.4,
+    0.78,
+    "چهار"
+   ],
+   [
+    3.18,
+    0.85,
+    "متر،"
+   ],
+   [
+    4.03,
+    0.33,
+    "یعنی"
+   ],
+   [
+    4.36,
+    0.62,
+    "دویست"
+   ],
+   [
+    4.98,
+    0.37,
+    "ژول"
+   ],
+   [
+    5.35,
+    0.38,
+    "کار!"
+   ]
+  ],
+  "start": 85.76995833333334,
+  "end": 91.62995833333333,
+  "timing": [
+   [
+    85.76995833333334,
+    86.56995833333333,
+    "پنجاه"
+   ],
+   [
+    86.56995833333333,
+    87.74995833333334,
+    "نیوتن،"
+   ],
+   [
+    87.74995833333334,
+    88.16995833333334,
+    "توی"
+   ],
+   [
+    88.16995833333334,
+    88.94995833333334,
+    "چهار"
+   ],
+   [
+    88.94995833333334,
+    89.79995833333334,
+    "متر،"
+   ],
+   [
+    89.79995833333334,
+    90.12995833333333,
+    "یعنی"
+   ],
+   [
+    90.12995833333333,
+    90.74995833333334,
+    "دویست"
+   ],
+   [
+    90.74995833333334,
+    91.11995833333334,
+    "ژول"
+   ],
+   [
+    91.11995833333333,
+    91.49995833333332,
+    "کار!"
+   ]
+  ]
+ },
+ {
+  "id": 28,
+  "speaker": "r",
+  "gap": 0.25,
+  "caption": "آها! زورِ کمتر، راهِ بیشتر، همون کار!",
+  "key": "51783369fce4bcf1",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "آها! زورِ کمتر، راهِ بیشتر، همون کار!",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, colloquial Tehran accent. Play Jargheh, a tiny spirited young female cartoon robot. Bright, mischievous, expressive, quick comic timing. Natural human voice, animated Persian dubbing, never robotic. Sudden delighted realization."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Leda"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Leda",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 117120,
+  "groups": [
+   1,
+   2,
+   2,
+   2
+  ],
+  "words": [
+   [
+    0.0,
+    1.33,
+    "آها!"
+   ],
+   [
+    1.33,
+    0.53,
+    "زورِ"
+   ],
+   [
+    1.86,
+    0.72,
+    "کمتر،"
+   ],
+   [
+    2.58,
+    0.5,
+    "راهِ"
+   ],
+   [
+    3.08,
+    0.87,
+    "بیشتر،"
+   ],
+   [
+    3.95,
+    0.47,
+    "همون"
+   ],
+   [
+    4.42,
+    0.33,
+    "کار!"
+   ]
+  ],
+  "start": 91.80995833333333,
+  "end": 96.68995833333334,
+  "timing": [
+   [
+    91.80995833333333,
+    93.13995833333333,
+    "آها!"
+   ],
+   [
+    93.13995833333333,
+    93.66995833333333,
+    "زورِ"
+   ],
+   [
+    93.66995833333333,
+    94.38995833333333,
+    "کمتر،"
+   ],
+   [
+    94.38995833333333,
+    94.88995833333333,
+    "راهِ"
+   ],
+   [
+    94.88995833333333,
+    95.75995833333333,
+    "بیشتر،"
+   ],
+   [
+    95.75995833333333,
+    96.22995833333333,
+    "همون"
+   ],
+   [
+    96.22995833333333,
+    96.55995833333333,
+    "کار!"
+   ]
+  ]
+ },
+ {
+  "id": 29,
+  "speaker": "n",
+  "gap": 0.2,
+  "caption": "تازه تو واقعیت، اصطکاک هم داری.",
+  "key": "e527797b1be2eca4",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "تازه تو واقعیت، اصطکاک هم داری.",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, conversational Tehran accent. A warm young male storyteller in a playful Persian cartoon. Talk to one friend, brisk, curious and expressive, never a newsreader. Clear, flowing, lively."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Puck"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Puck",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 49920,
+  "groups": [
+   3,
+   3
+  ],
+  "words": [
+   [
+    0.0,
+    0.27,
+    "تازه"
+   ],
+   [
+    0.27,
+    0.29,
+    "تو"
+   ],
+   [
+    0.56,
+    0.37,
+    "واقعیت،"
+   ],
+   [
+    0.93,
+    0.56,
+    "اصطکاک"
+   ],
+   [
+    1.49,
+    0.17,
+    "هم"
+   ],
+   [
+    1.66,
+    0.38,
+    "داری."
+   ]
+  ],
+  "start": 96.93995833333334,
+  "end": 99.01995833333334,
+  "timing": [
+   [
+    96.93995833333334,
+    97.20995833333333,
+    "تازه"
+   ],
+   [
+    97.20995833333333,
+    97.49995833333334,
+    "تو"
+   ],
+   [
+    97.49995833333334,
+    97.86995833333334,
+    "واقعیت،"
+   ],
+   [
+    97.86995833333334,
+    98.42995833333335,
+    "اصطکاک"
+   ],
+   [
+    98.42995833333333,
+    98.59995833333333,
+    "هم"
+   ],
+   [
+    98.59995833333333,
+    98.97995833333333,
+    "داری."
+   ]
+  ]
+ },
+ {
+  "id": 30,
+  "speaker": "n",
+  "gap": 0.22,
+  "caption": "پس باید بیشتر نیرو بذاری.",
+  "key": "f7983dea3d67c409",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "پس باید بیشتر نیرو بذاری.",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, conversational Tehran accent. A warm young male storyteller in a playful Persian cartoon. Talk to one friend, brisk, curious and expressive, never a newsreader. Clear, flowing, lively."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Puck"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Puck",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 40320,
+  "groups": [
+   3,
+   2
+  ],
+  "words": [
+   [
+    0.0,
+    0.19,
+    "پس"
+   ],
+   [
+    0.19,
+    0.43,
+    "باید"
+   ],
+   [
+    0.62,
+    0.22,
+    "بیشتر"
+   ],
+   [
+    0.84,
+    0.45,
+    "نیرو"
+   ],
+   [
+    1.29,
+    0.39,
+    "بذاری."
+   ]
+  ],
+  "start": 99.21995833333334,
+  "end": 100.89995833333333,
+  "timing": [
+   [
+    99.21995833333334,
+    99.40995833333334,
+    "پس"
+   ],
+   [
+    99.40995833333334,
+    99.83995833333334,
+    "باید"
+   ],
+   [
+    99.83995833333334,
+    100.05995833333334,
+    "بیشتر"
+   ],
+   [
+    100.05995833333334,
+    100.50995833333334,
+    "نیرو"
+   ],
+   [
+    100.50995833333334,
+    100.89995833333334,
+    "بذاری."
+   ]
+  ]
+ },
+ {
+  "id": 31,
+  "speaker": "r",
+  "gap": 0.72,
+  "caption": "خب، ببینیم این همه چراغ واسه چیه!",
+  "key": "14a01f5ca8f9a69f",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "خب، ببینیم این همه چراغ واسه چیه!",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, colloquial Tehran accent. Play Jargheh, a tiny spirited young female cartoon robot. Bright, mischievous, expressive, quick comic timing. Natural human voice, animated Persian dubbing, never robotic. Suspicious and curious."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Leda"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Leda",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 4320,
+  "samples": 92640,
+  "groups": [
+   2,
+   3,
+   2
+  ],
+  "words": [
+   [
+    0.07,
+    1.17,
+    "خب،"
+   ],
+   [
+    1.24,
+    0.61,
+    "ببینیم"
+   ],
+   [
+    1.85,
+    0.53,
+    "این"
+   ],
+   [
+    2.38,
+    0.34,
+    "همه"
+   ],
+   [
+    2.72,
+    0.48,
+    "چراغ"
+   ],
+   [
+    3.2,
+    0.3,
+    "واسه"
+   ],
+   [
+    3.5,
+    0.23,
+    "چیه!"
+   ]
+  ],
+  "start": 101.11995833333333,
+  "end": 104.97995833333333,
+  "timing": [
+   [
+    101.18995833333332,
+    102.35995833333332,
+    "خب،"
+   ],
+   [
+    102.35995833333332,
+    102.96995833333332,
+    "ببینیم"
+   ],
+   [
+    102.96995833333332,
+    103.49995833333332,
+    "این"
+   ],
+   [
+    103.49995833333332,
+    103.83995833333333,
+    "همه"
+   ],
+   [
+    103.83995833333333,
+    104.31995833333333,
+    "چراغ"
+   ],
+   [
+    104.31995833333333,
+    104.61995833333333,
+    "واسه"
+   ],
+   [
+    104.61995833333333,
+    104.84995833333333,
+    "چیه!"
+   ]
+  ]
+ },
+ {
+  "id": 32,
+  "speaker": "n",
+  "gap": 0.46,
+  "caption": "تولدت مبارک، جرقه!",
+  "key": "5bdcc4dee4357f32",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "تولدت مبارک، جرقه!",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, conversational Tehran accent. A warm young male storyteller in a playful Persian cartoon. Talk to one friend, brisk, curious and expressive, never a newsreader. Surprise! A joyful birthday cheer!"
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Puck"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Puck",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 1200,
+  "samples": 48960,
+  "groups": [
+   2,
+   1
+  ],
+  "words": [
+   [
+    0.07,
+    0.7,
+    "تولدت"
+   ],
+   [
+    0.77,
+    0.75,
+    "مبارک،"
+   ],
+   [
+    1.52,
+    0.51,
+    "جرقه!"
+   ]
+  ],
+  "start": 105.69995833333333,
+  "end": 107.73995833333333,
+  "timing": [
+   [
+    105.76995833333332,
+    106.46995833333332,
+    "تولدت"
+   ],
+   [
+    106.46995833333332,
+    107.21995833333332,
+    "مبارک،"
+   ],
+   [
+    107.21995833333332,
+    107.72995833333333,
+    "جرقه!"
+   ]
+  ]
+ },
+ {
+  "id": 33,
+  "speaker": "r",
+  "gap": 0.65,
+  "caption": "یعنی خودم برقِ جشنمو وصل کردم؟!",
+  "key": "d15c32c36bc5203b",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "یعنی خودم برقِ جشنمو وصل کردم؟!",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, colloquial Tehran accent. Play Jargheh, a tiny spirited young female cartoon robot. Bright, mischievous, expressive, quick comic timing. Natural human voice, animated Persian dubbing, never robotic. Amazed, playful disbelief."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Leda"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Leda",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 82320,
+  "groups": [
+   2,
+   2,
+   2
+  ],
+  "words": [
+   [
+    0.02,
+    0.6,
+    "یعنی"
+   ],
+   [
+    0.62,
+    0.53,
+    "خودم"
+   ],
+   [
+    1.15,
+    0.45,
+    "برقِ"
+   ],
+   [
+    1.6,
+    0.6,
+    "جشنمو"
+   ],
+   [
+    2.2,
+    0.42,
+    "وصل"
+   ],
+   [
+    2.62,
+    0.68,
+    "کردم؟!"
+   ]
+  ],
+  "start": 108.19995833333333,
+  "end": 111.62995833333333,
+  "timing": [
+   [
+    108.21995833333332,
+    108.81995833333332,
+    "یعنی"
+   ],
+   [
+    108.81995833333333,
+    109.34995833333333,
+    "خودم"
+   ],
+   [
+    109.34995833333333,
+    109.79995833333334,
+    "برقِ"
+   ],
+   [
+    109.79995833333332,
+    110.39995833333332,
+    "جشنمو"
+   ],
+   [
+    110.39995833333333,
+    110.81995833333333,
+    "وصل"
+   ],
+   [
+    110.81995833333333,
+    111.49995833333334,
+    "کردم؟!"
+   ]
+  ]
+ },
+ {
+  "id": 34,
+  "speaker": "n",
+  "gap": 1.8,
+  "caption": "حالا اگه فقط دو متر طناب بکشی، باتری چقدر می‌ره بالا؟",
+  "key": "06d6cfb69ce91cff",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "حالا اگه فقط دو متر طناب بکشی، باتری چقدر می‌ره بالا؟",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, conversational Tehran accent. A warm young male storyteller in a playful Persian cartoon. Talk to one friend, brisk, curious and expressive, never a newsreader. Challenge the audience."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Puck"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Puck",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 98160,
+  "groups": [
+   3,
+   2,
+   2,
+   2,
+   2
+  ],
+  "words": [
+   [
+    0.04,
+    0.33,
+    "حالا"
+   ],
+   [
+    0.37,
+    0.49,
+    "اگه"
+   ],
+   [
+    0.86,
+    0.23,
+    "فقط"
+   ],
+   [
+    1.09,
+    0.23,
+    "دو"
+   ],
+   [
+    1.32,
+    0.28,
+    "متر"
+   ],
+   [
+    1.6,
+    0.43,
+    "طناب"
+   ],
+   [
+    2.03,
+    0.85,
+    "بکشی،"
+   ],
+   [
+    2.88,
+    0.34,
+    "باتری"
+   ],
+   [
+    3.22,
+    0.28,
+    "چقدر"
+   ],
+   [
+    3.5,
+    0.24,
+    "می‌ره"
+   ],
+   [
+    3.74,
+    0.22,
+    "بالا؟"
+   ]
+  ],
+  "start": 112.27995833333334,
+  "end": 116.36995833333333,
+  "timing": [
+   [
+    112.31995833333335,
+    112.64995833333334,
+    "حالا"
+   ],
+   [
+    112.64995833333334,
+    113.13995833333334,
+    "اگه"
+   ],
+   [
+    113.13995833333334,
+    113.36995833333334,
+    "فقط"
+   ],
+   [
+    113.36995833333334,
+    113.59995833333335,
+    "دو"
+   ],
+   [
+    113.59995833333333,
+    113.87995833333333,
+    "متر"
+   ],
+   [
+    113.87995833333333,
+    114.30995833333334,
+    "طناب"
+   ],
+   [
+    114.30995833333334,
+    115.15995833333334,
+    "بکشی،"
+   ],
+   [
+    115.15995833333334,
+    115.49995833333334,
+    "باتری"
+   ],
+   [
+    115.49995833333334,
+    115.77995833333334,
+    "چقدر"
+   ],
+   [
+    115.77995833333334,
+    116.01995833333334,
+    "می‌ره"
+   ],
+   [
+    116.01995833333334,
+    116.23995833333333,
+    "بالا؟"
+   ]
+  ]
+ },
+ {
+  "id": 35,
+  "speaker": "r",
+  "gap": 1.3,
+  "caption": "نیم متر! خب، کیک من کو؟!",
+  "key": "aa26f524e15a6660",
+  "model": "gemini-3.8-flash-lite-tts",
+  "request": {
+   "contents": [
+    {
+     "role": "user",
+     "parts": [
+      {
+       "text": "نیم متر! خب، کیک من کو؟!",
+       "speechMetadata": {
+        "speaker": "Narrator",
+        "style": "Native Iranian Persian, colloquial Tehran accent. Play Jargheh, a tiny spirited young female cartoon robot. Bright, mischievous, expressive, quick comic timing. Natural human voice, animated Persian dubbing, never robotic. Confident answer, then impatiently ask for cake."
+       }
+      }
+     ]
+    }
+   ],
+   "generationConfig": {
+    "responseModalities": [
+     "AUDIO"
+    ],
+    "speechConfig": {
+     "voiceConfig": {
+      "prebuiltVoiceConfig": {
+       "voiceName": "Leda"
+      }
+     }
+    }
+   }
+  },
+  "voice": "Leda",
+  "pitch": "native",
+  "rate": "native",
+  "trim": 0,
+  "samples": 69360,
+  "groups": [
+   2,
+   1,
+   3
+  ],
+  "words": [
+   [
+    0.0,
+    0.63,
+    "نیم"
+   ],
+   [
+    0.63,
+    0.73,
+    "متر!"
+   ],
+   [
+    1.36,
+    0.56,
+    "خب،"
+   ],
+   [
+    1.92,
+    0.35,
+    "کیک"
+   ],
+   [
+    2.27,
+    0.22,
+    "من"
+   ],
+   [
+    2.49,
+    0.27,
+    "کو؟!"
+   ]
+  ],
+  "start": 118.16995833333333,
+  "end": 121.05995833333333,
+  "timing": [
+   [
+    118.16995833333333,
+    118.79995833333332,
+    "نیم"
+   ],
+   [
+    118.79995833333332,
+    119.52995833333333,
+    "متر!"
+   ],
+   [
+    119.52995833333333,
+    120.08995833333333,
+    "خب،"
+   ],
+   [
+    120.08995833333333,
+    120.43995833333332,
+    "کیک"
+   ],
+   [
+    120.43995833333332,
+    120.65995833333332,
+    "من"
+   ],
+   [
+    120.65995833333332,
+    120.92995833333332,
+    "کو؟!"
+   ]
+  ]
+ }
+]
