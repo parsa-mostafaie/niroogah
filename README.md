@@ -4,7 +4,7 @@ A Persian-language pulley simulator for ninth-grade physics. Explore fixed, mova
 
 ## Run offline
 
-Open `Niroogah.html` in a browser. This file includes the scripts, styles, and font. No server is required.
+Open `Niroogah.html` in a browser. This file includes the scripts, styles, font, and the animated Persian lesson. No server is required.
 
 ## Develop and test
 
@@ -16,6 +16,7 @@ python -m pip install playwright
 python test.py
 python tests/checkmeter.py
 python tests/swingtest.py
+python tests/filmtest.py
 ```
 
 The tests use Chrome through Playwright and write screenshots to the local review folder.

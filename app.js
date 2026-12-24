@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id),fa=(x,k=2)=>(+x.toFixed(k)).toLocaleString('fa-IR',{maximumFractionDigits:k})
-const icons={lab:'M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8',target:'M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5M12 12l9-9m-4 0v4h4',book:'M12 6Q6 3 2 5v15q4-2 10 1 6-3 10-1V5q-4-2-10 1v15',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 3h.01',full:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',plus:'M4 12h16M12 4v16',sliders:'M3 7h3m6 0h9M3 17h9m6 0h3M12 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0M18 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0',reset:'M4 10a8.5 8.5 0 1 1 2 8M4 4v6h6'}
+const icons={watch:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 8l6 4-6 4z',lab:'M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8',target:'M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5M12 12l9-9m-4 0v4h4',book:'M12 6Q6 3 2 5v15q4-2 10 1 6-3 10-1V5q-4-2-10 1v15',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 3h.01',full:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',plus:'M4 12h16M12 4v16',sliders:'M3 7h3m6 0h9M3 17h9m6 0h3M12 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0M18 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0',reset:'M4 10a8.5 8.5 0 1 1 2 8M4 4v6h6'}
 document.querySelectorAll('i').forEach(e=>e.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[e.dataset.i]+'"/></svg>')
 let m=20,F=55,n=4,s,running=false,playing=false,level=0,win=false,measureOn=true,vectorsOn=true,last=0
 let direct=true,gripY=160,speed=1,dragging=null,blocks=[5,10],rows=[]
@@ -127,6 +127,15 @@ function frame(){if(running)tick();requestAnimationFrame(frame)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 function show(html){pause();$('body').innerHTML=html;$('modal').showModal()}
+$('watch').onclick=()=>{
+ pause()
+ $('cinema').showModal()
+ const film=$('lesson')
+ if(film.ended)film.currentTime=0
+ film.play().catch(()=>{ /* Native controls remain available if playback requires a tap. */ })
+}
+$('exitFilm').onclick=()=>$('cinema').close()
+$('cinema').onclose=()=>$('lesson').pause()
 $('close').onclick=()=>$('modal').close()
 $('help').onclick=()=>building?benchHelp():show(`<h2>آزمایش با دست</h2>در کشش مستقیم دسته را عمودی بکش. با رها کردن، کشش صفر می‌شود و بار آزادانه حرکت می‌کند. در این حالت جابه‌جایی را تعیین می‌کنی و نیروی لازم برای حرکت بسیار آرام محاسبه می‌شود. زمان شبیه‌سازی پیش نمی‌رود. برای پایین آوردن بار، دسته را بالا ببر. اگر اصطکاک از وزن مؤثر بیشتر باشد، پایین آمدن با طناب شل ممکن نیست.<p>با شروع آزمایش، تنظیم نیروی کشش یا انتخاب وینچ، حرکت زمان‌دار فعال می‌شود. دستهٔ نارنجی یا قسمت آزاد طناب را پایین بکش. هرچه بیشتر بکشی، وینچ نیروی بیشتری وارد می‌کند. جابه‌جایی دسته تنظیم‌کنندهٔ نیرو است. طول واقعی طناب جمع‌شده را زیر صحنه بخوان. با رها کردن، حرکت با سرعت فعلی و کشش صفر ادامه دارد. برای حفظ نیرو از کنترل عددی و دکمهٔ شروع استفاده کن.</p>
 <p>کفهٔ خالی ۵ کیلوگرم است. وزنه‌ها را از سینی روی کفه بکش یا رویشان بزن. وزنه‌های هم‌جرم به صورت گروهی با علامت ضرب دیده می‌شوند. برای عوض کردن جای دو گروه، یکی را روی دیگری بکش. برای برداشتن یک وزنه، وزنهٔ روی کفه را بیرون بکش یا لمس کن. برای تعیین ارتفاع شروع، بدنهٔ کفه را بالا بکش. تغییر بار، آرایش یا مشخصات قرقره آزمایش تازه‌ای آغاز می‌کند.</p>دکمهٔ ۱× سرعت پخش را به یک‌چهارم می‌رساند. در مأموریت‌ها جرم و اصطکاک قفل‌اند. با کمترین تعداد رشتهٔ ممکن بار را به نوار سبز برسان و دکمهٔ مکث را بزن. هر مرحله ۱۰۰ امتیاز دارد.`)

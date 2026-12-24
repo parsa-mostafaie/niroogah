@@ -105,3 +105,16 @@ body:not(.swing) #railMode,.swing #swingMode{background:#145bdd;color:white}
 @media(max-width:760px){#meters{gap:4px;padding:7px 4px}#meters>div{font-size:11px}#meters strong{font-size:16px;gap:3px}#meters small{font-size:10px}#freeze{width:75px;font-size:11px}}
 @media(max-width:380px){#meters{flex-wrap:wrap}#meters #freeze{width:100%;padding:2px}}
 
+
+#watch{background:#2063ec;color:white;border-color:#2063ec;white-space:nowrap;gap:6px}
+#watch:hover{background:#124bce}
+#cinema{padding:0;width:min(1050px,96vw);max-width:96vw;max-height:96dvh;background:#071833;color:white;border:0;border-radius:16px}
+#cinema::backdrop{background:#02112bd6}
+#cinema .row{padding:8px 16px}
+#filmTitle{font-size:18px}
+#exitFilm{padding:0;width:36px;height:36px;font-size:26px;background:#ffffff16;border:none;color:white}
+#exitFilm:hover{background:#ffffff33}
+#lesson{display:block;width:100%;aspect-ratio:16/9;max-height:calc(96dvh - 52px);background:#000}
+@media(max-width:760px){#watch{font-size:12px;padding:8px}#watch span{display:none}.title>.row{gap:5px}}
+@media(max-width:390px){.title h1{font-size:16px}.title small{font-size:11px}#watch,#save{padding:7px;gap:4px}}
+@media(max-width:345px){.title{flex-wrap:wrap}}

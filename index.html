@@ -3,7 +3,7 @@
 <header><div class="wrap"><strong><svg width="40" height="44" viewBox="0 0 40 44"><path fill="#2063ec" d="M1 12L19 2L38 12V32L19 42L1 32Z"/><path fill="#fff" d="M22 6L9 24H18L16 38L31 18H21Z"/></svg>نیروگاه</strong>
 <nav><button id="free"><i data-i="lab"></i>آزمایشگاه</button><button id="build">ساخت آزاد</button><button id="game"><i data-i="target"></i>مأموریت‌ها</button></nav>
 <div class="row"><button id="notes"><i data-i="book"></i>گزارش آزمایش</button><button id="help" aria-label="راهنما"><i data-i="help"></i></button></div></div></header>
-<main><div class="row title"><div><small>علوم نهم　 /　 فصل ۹　 /　 ماشین‌ها</small><h1>مزیت مکانیکی قرقره‌ها</h1></div><div class="row"><button id="save"><i data-i="plus"></i>ثبت داده</button><button id="full" title="تمام‌صفحه"><i data-i="full"></i></button></div></div>
+<main><div class="row title"><div><small>علوم نهم　 /　 فصل ۹　 /　 ماشین‌ها</small><h1>مزیت مکانیکی قرقره‌ها</h1></div><div class="row"><button id="watch" aria-haspopup="dialog" aria-label="تماشای فیلم قرقره‌ها"><i data-i="watch"></i>فیلم<span>قرقره‌ها</span></button><button id="save"><i data-i="plus"></i>ثبت داده</button><button id="full" title="تمام‌صفحه"><i data-i="full"></i></button></div></div>
 <div id="mission" hidden></div>
 <div id="bench" hidden>
 <div class="tools"><button id="swingMode">حرکت مستقل</button><button id="railMode">کفهٔ مشترک</button><button data-new="0"><b>⊙</b> ثابت</button><button data-new="1"><b>⊙</b> متحرک</button><button id="thread">عبور طناب</button><button id="attach">گره روی کفه</button><button id="undo">برگشت</button><button id="empty">پاک کردن</button><button id="sample">نمونه</button><button id="keep">ذخیرهٔ طرح</button><button id="restore">بازیابی</button></div>
@@ -31,5 +31,9 @@
 <div id="dock"><div><b>وزنه‌ها</b><small>کیلوگرم • بکش روی کفه</small></div><div id="bins"></div><div id="total"><button id="more" aria-label="افزودن یک کیلوگرم">+</button><b id="mv"></b><button id="less" aria-label="برداشتن یک کیلوگرم">−</button></div></div>
 <footer id="readings"></footer></article></section>
 <div class="row foot"><span><span id="summary"></span>　 •　 g = ۹٫۸ m/s²</span><button id="theory">فیزیک آزمایش <i data-i="book"></i></button></div></main><div id="notice" role="status"></div><div id="ghost"></div>
+<dialog id="cinema" aria-labelledby="filmTitle">
+<div class="row"><strong id="filmTitle">جرقه و خاموشی شهر</strong><button id="exitFilm" aria-label="بستن فیلم">×</button></div>
+<video id="lesson" controls playsinline preload="none" src="film/Jargheh-v2.mp4" aria-label="داستان قرقره‌ها با زیرنویس فارسی"></video>
+</dialog>
 <dialog id="modal"><button id="close" aria-label="بستن">×</button><div id="body"></div></dialog>
 <script src="physics.js"></script><script src="scene.js"></script><script src="builder.js"></script><script src="swing.js"></script><script src="app.js"></script></html>
