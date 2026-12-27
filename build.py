@@ -17,7 +17,7 @@ def build(page, output, scripts, film, optional=False):
         src = src.replace(tag, value)
 
     replace('<link rel="stylesheet" href="style.css">', '<style>'+css+'</style>')
-    for script in ['icons', *scripts]:
+    for script in ['icons', 'charts', *scripts]:
         replace(f'<script src="{script}.js"></script>', '<script>'+read(script+'.js')+'</script>')
     for source, standalone in [('index.html','Niroogah.html'), ('lever.html','Niroogah-lever.html')]:
         src = src.replace(f'href="{source}"', f'href="{standalone}"')

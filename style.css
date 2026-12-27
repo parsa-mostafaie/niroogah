@@ -182,3 +182,39 @@ body:not(.swing) #railMode,.swing #swingMode{background:#145bdd;color:white}
 .lever #rig{pointer-events:none}
 .lever #rig [data-part]{pointer-events:visiblePainted}
 .lever #rig [data-part] text{pointer-events:none}
+
+#openPlot{position:absolute;left:14px;top:15px;gap:5px;font-size:13px;padding:7px 11px;background:#ffffffed;color:#1654bd;box-shadow:0 2px 6px #25558718}
+.lever #openPlot{left:50%;transform:translateX(-50%)}
+#plot{background:white;border:1px solid #dfe7f2;border-radius:20px;margin-top:14px;padding:16px 22px;box-shadow:0 6px 20px #2e47600a;scroll-margin:10px}
+#plot strong{font-size:18px}
+#plot strong svg{color:#145ee9}
+#quantities{width:min(42%,430px)}
+#plotPlay{background:#1d60e9;color:white;min-width:80px}
+#plotClose{font-size:20px;line-height:1}
+.plotInfo{margin:14px 0 2px;padding:9px 14px;background:#f4f8ff;border-radius:12px;font-size:14px;flex-wrap:wrap}
+#plotValues{display:flex;flex-wrap:wrap;gap:6px 20px;font-weight:700}
+#plotValues span:before{content:'';display:inline-block;width:17px;border-top:3px solid;margin-left:6px;vertical-align:middle}
+#plotValues span+span:before{border-top-style:dashed}
+#curve{width:100%;height:220px;direction:ltr;display:block;touch-action:pan-y;cursor:crosshair}
+#plotLive{font-size:12px;padding:4px 7px;white-space:nowrap;color:#1654bd;background:#edf4ff}
+.plotTime{font-size:13px;gap:20px}
+.plotTime span{white-space:nowrap}
+#probe{flex:1;background:#dfebfa;min-width:0}
+#probeTime{text-align:center;min-width:85px}
+.plotNote{margin-top:9px}
+#backToRig{color:#145ee9;white-space:nowrap;padding:5px;font-size:13px;border:none}
+@media(max-width:760px){
+ #openPlot{left:6px;top:5px;padding:3px 6px;font-size:10px;gap:3px;border-radius:8px}
+ #openPlot svg{width:14px;height:14px}
+ #plotLive{font-size:10px;padding:4px}
+ #plot{padding:10px}
+ #plot strong{font-size:14px;gap:4px}
+ .plotHead{flex-wrap:wrap}
+ #quantities{width:100%;order:3}
+ #plotPlay{min-width:60px}
+ #curve{height:185px}
+ .plotInfo{font-size:12px;padding:7px;gap:5px;margin-top:8px}
+ #plotValues{gap:4px 10px}
+ .plotTime{gap:12px}
+ .plotNote small,#backToRig{font-size:11px}
+}

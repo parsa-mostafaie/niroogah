@@ -32,8 +32,27 @@ function refreshMeters(force=false){
   $('va').textContent=(Math.abs(s.v)>=(running&&!frozen?.05:.005)?(s.v>0?'↑ ':'↓ '):'')+v
  }
 }
-$('freeze').onclick=()=>{frozen=!frozen;refreshMeters(true)}
+$('freeze').onclick=()=>{frozen=!frozen;refreshMeters(true);recordMotion();charts.draw()}
+function recordMotion(){
+ if(!charts.due(s.t))return
+ if(flex){
+  const ends=bodies.slice(0,2)
+  let kinetic=0,potential=0
+  bodies.forEach((b,i)=>{
+   // The cable solver stores translational and rim speeds in cm/s.
+   const mass=Math.max(.1,massOf(b))
+   kinetic+=(mass*(b.vx*b.vx+b.vy*b.vy)/2+(b.side?pulley*b.w*b.w/4:0))/10000
+   potential+=mass*g*(initial.bodies[i].y-b.y)/100
+  })
+  charts.record(s.t,['سر اول','سر دوم'],ends.map(b=>-b.vy/100),
+   ends.map((b,i)=>(initial.bodies[i].y-b.y)/100),kinetic,potential)
+ }else{
+  const p=model(m,n)
+  charts.record(s.t,['بار'],[s.v],[s.y-s.start],p.inertia*s.v*s.v/2,p.M*g*(s.y-s.start))
+ }
+}
 function update(){
+ recordMotion()
  if(flex)return paintFlex()
  $('aim').hidden=!playing
  if(playing){

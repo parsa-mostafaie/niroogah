@@ -91,8 +91,10 @@ $('readings').innerHTML=energyNames.map((name,i)=>`<div>${name}<b id="e${i}"></b
 function update(){
   const q=mechanics(plan,s,target)
   draw(q)
-  if(frozen)return
   const d=plan.loads[0].x-plan.pivot
+  if(charts.due(s.t))charts.record(s.t,['بار ۱'],[-d*Math.cos(s.angle)*s.w],
+    [-d*Math.sin(s.angle)],q.motion,q.potential)
+  if(frozen)return
   const values=[s.t,s.angle*180/Math.PI,q.net,q.ma,Math.abs(q.F),-d*Math.sin(s.angle)]
   const energies=[s.work,q.output,s.impact+s.heat,q.efficiency]
   values.forEach((v,i)=>$('m'+i).textContent=(i===4&&q.F?(q.F>0?'↓ ':'↑ '):'')+fa(v))
@@ -127,7 +129,7 @@ function frame(now){
 }
 $('play').onclick=()=>run(!running)
 $('slow').onclick=()=>{slow=!slow;playback()}
-$('freeze').onclick=()=>{frozen=!frozen;playback()}
+$('freeze').onclick=()=>{frozen=!frozen;playback();charts.draw()}
 $('measure').onclick=()=>{measure=!measure;sync()}
 $('vectors').onclick=()=>{vectors=!vectors;sync()}
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
