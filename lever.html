@@ -1,0 +1,42 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نیروگاه | آزمایشگاه اهرم‌ها</title>
+<link rel="stylesheet" href="style.css">
+<body class="lever"><header><div class="wrap"><strong><svg width="40" height="44" viewBox="0 0 40 44"><path fill="#2063ec" d="M1 12L19 2L38 12V32L19 42L1 32Z"/><path fill="#fff" d="M22 6L9 24H18L16 38L31 18H21Z"/></svg>نیروگاه</strong>
+<nav><button id="free"><i data-i="lab"></i>آزمایشگاه</button><button id="build">ساخت آزاد</button><button id="game"><i data-i="target"></i>مأموریت‌ها</button><a class="other" href="index.html">قرقره‌ها</a></nav>
+<div class="row"><button id="notes"><i data-i="book"></i>گزارش آزمایش</button><button id="help" aria-label="راهنما"><i data-i="help"></i></button></div></div></header>
+<main><div class="row title"><div><small>علوم نهم　 /　 فصل ۹　 /　 ماشین‌ها</small><h1>اهرم و گشتاور</h1></div><div class="row"><button id="watch" aria-haspopup="dialog" aria-label="تماشای فیلم اهرم‌ها"><i data-i="watch"></i>فیلم<span>اهرم‌ها</span></button><button id="save"><i data-i="plus"></i>ثبت داده</button><button id="full" title="تمام‌صفحه"><i data-i="full"></i></button></div></div>
+<div id="mission" hidden>
+<div class="tools" id="levels"><button>۱ · تعادل</button><button>۲ · بالابر</button><button>۳ · بازده</button></div>
+<div id="question"></div>
+<div class="tools"><label id="answerLabel"><span></span><input id="answer" inputmode="decimal"></label>
+<label id="percentLabel">بازده ٪<input id="percent" inputmode="decimal"></label>
+<button id="check">بررسی پاسخ</button><b id="feedback" role="status"></b><button id="next" hidden>مرحلهٔ بعد</button></div></div>
+<div id="bench" hidden><div class="tools">
+<button id="add">＋ افزودن بار</button><button id="remove">حذف بار</button><button id="undo">برگشت</button>
+<button id="sample">طرح اولیه</button><button id="keep">ذخیرهٔ طرح</button><button id="restore">بازیابی</button></div>
+<div id="tip">پایه، بار و دسته را روی میله جابه‌جا کن. میله را افقی بکش تا روی پایه بلغزد. برای حرکت عمودی دسته، «دست» را انتخاب کن.</div></div>
+<section><aside>
+<div id="types" class="seg"><button>۱ · الاکلنگ</button><button>۲ · فرغون</button><button>۳ · ماهیگیری</button></div>
+<div id="loadTabs" class="tools"></div>
+<div id="geometry"></div>
+<div class="seg" id="drives"><button>نیرو</button><button>وزنهٔ آویز</button><button>دست</button></div>
+<div id="efforts"></div>
+<div id="handTip" hidden>دستهٔ نارنجی را بالا یا پایین بکش و رها کن.</div>
+<div class="pair"><b>میله و محور</b><button id="ideal">حالت ایده‌آل</button></div>
+<div id="axle"></div>
+<div class="toggles"><div class="toggle">بردارها<button role="switch" aria-label="بردارها" id="vectors"></button></div>
+<div class="toggle">خط‌کش و نقاله<button role="switch" aria-label="خط‌کش و نقاله" id="measure"></button></div></div>
+</aside>
+<article>
+<div id="meters" aria-label="اندازه‌گیری‌ها" role="group"></div>
+<div id="field"><svg id="scene" viewBox="0 0 800 440" aria-label="میلهٔ دو متری روی تکیه‌گاه" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="tag"><u></u><span id="state"></span></div><div class="tag" id="kind"></div></div>
+<div id="arms"></div>
+<div class="actions row"><button id="play"></button><button id="slow" title="حرکت آهسته">۱×</button><button id="reset" title="بازنشانی حرکت" aria-label="بازنشانی حرکت"><i data-i="reset"></i></button><button id="freeze" aria-pressed="false">تثبیت اعداد</button></div>
+<footer id="readings"></footer></article></section>
+<div class="row foot"><span>مبدأ خط‌کش از چپ　 •　 <bdi dir="ltr">g = ۹٫۸ m/s²</bdi></span><button id="theory">فیزیک آزمایش <i data-i="book"></i></button></div></main>
+<div id="notice" role="status"></div>
+<dialog id="cinema" aria-labelledby="filmTitle"><div class="row"><strong id="filmTitle">جرقه و دروازهٔ باغ</strong><button id="exitFilm" aria-label="بستن فیلم">×</button></div>
+<p id="soon">به‌زودی · جرقه با یک تخته و یک سنگ چطور دروازه را باز می‌کند؟</p>
+<video id="lesson" hidden controls playsinline preload="none" src="film/Jargheh-lever.mp4" aria-label="داستان اهرم‌ها"></video></dialog>
+<dialog id="modal"><button id="close" aria-label="بستن">×</button><div id="body"></div></dialog>
+<script src="icons.js"></script><script src="lever.js"></script><script src="lever-scene.js"></script></body></html>

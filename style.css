@@ -118,3 +118,67 @@ body:not(.swing) #railMode,.swing #swingMode{background:#145bdd;color:white}
 @media(max-width:760px){#watch{font-size:12px;padding:8px}#watch span{display:none}.title>.row{gap:5px}}
 @media(max-width:390px){.title h1{font-size:16px}.title small{font-size:11px}#watch,#save{padding:7px;gap:4px}}
 @media(max-width:345px){.title{flex-wrap:wrap}}
+
+.other{font-size:14px;text-decoration:none;color:#175ada;background:#edf4ff;padding:7px 12px;border-radius:10px;white-space:nowrap}
+.other:hover{background:#dceaff}
+.lever aside{justify-content:flex-start}
+.lever label{margin:8px 0 3px;font-size:13px}
+.lever output{padding:1px 8px}
+.lever .seg{gap:5px}
+.lever #drives,.lever #loadTabs:not(:empty),#handTip{margin-top:12px}
+.lever .toggles{margin-top:auto}
+.lever #meters>div{flex-direction:column;gap:0;font-size:13px}
+.lever #meters b{min-width:0}
+.lever #meters strong{font-size:19px}
+.lever #field{background:linear-gradient(#bce4ff,#f3fbff 70%,#bee2cd 92%,#a7c7b5 92%);min-height:320px}
+.lever #kind{right:auto;left:18px;color:#1754b5}
+.lever .actions{margin:0;padding:12px 18px;border-bottom:1px solid #e3eaf3}
+.lever #play{flex:1}
+.lever #freeze{height:48px}
+.lever #arms{display:flex;flex-wrap:wrap;justify-content:space-evenly;gap:6px;padding:10px;background:#f5f9ff;font-size:14px;color:#425875}
+#arms bdi{color:#133e79;font-weight:800}
+.lever #mission input{width:72px;direction:ltr;border:1px solid #c5d3eb;border-radius:8px;text-align:center}
+.lever #mission label{margin:0}
+.lever #mission .tools{gap:8px}
+#question{margin:8px 0}
+#soon{padding:20px;text-align:center}
+.lever #cinema:has(#lesson[hidden]){width:520px}
+.lever #scene [data-part]{cursor:grab}
+.lever #scene text{pointer-events:none}
+.lever #scene{touch-action:none}
+.lever #body{overflow:auto}
+.lever td{direction:ltr}
+.lever .title{margin:14px 0}
+.lever .pair{margin-top:12px}
+.lever .toggles{padding-top:6px}
+.lever .toggle{margin-top:8px}
+@media(max-width:1050px){.other{font-size:13px;padding:6px}.lever #meters{gap:4px;padding:8px 4px}.lever #meters strong{font-size:16px;gap:3px}.lever #meters small{font-size:10px}.lever #arms{font-size:12px}}
+@media(max-width:760px){
+ .lever #field{aspect-ratio:1.75;min-height:0}
+ .lever #meters{display:grid;grid-template-columns:repeat(3,1fr)}
+ .lever #meters>div{font-size:11px}
+ .lever #meters>div:nth-child(4){border:none}
+ .lever .actions{padding:8px;gap:5px}
+ .lever #arms{display:grid;grid-template-columns:1fr 1fr;padding:6px;text-align:center;font-size:11px}
+ .lever #freeze{width:76px}.lever #play{font-size:13px}
+ .lever #kind{left:6px}.lever .tag{right:6px}
+ .lever #readings b{font-size:15px}
+ .lever .title{margin:7px 0}
+}
+@media(max-width:370px){nav button{font-size:11px;gap:2px}.other{font-size:11px}.lever #play{font-size:11px}}
+@media(min-width:761px){
+ .lever input[type=range]{display:block;margin:8px 0}
+ .lever aside{justify-content:space-between}
+ .lever #field{min-height:290px}
+ .lever .pair{margin-top:8px;padding-top:8px}
+ .lever .toggles{margin-top:8px}
+}
+@media(min-width:761px) and (max-height:800px){
+ .lever label{margin-top:5px}
+ .lever aside{padding:10px 16px}
+ .lever .actions{padding:7px 14px}
+ .lever .title{margin:6px 0}
+}
+.lever #rig{pointer-events:none}
+.lever #rig [data-part]{pointer-events:visiblePainted}
+.lever #rig [data-part] text{pointer-events:none}
