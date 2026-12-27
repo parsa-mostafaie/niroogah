@@ -183,6 +183,42 @@ body:not(.swing) #railMode,.swing #swingMode{background:#145bdd;color:white}
 .lever #rig{pointer-events:none}
 .lever #rig [data-part]{pointer-events:visiblePainted}
 .lever #rig [data-part] text{pointer-events:none}
+
+#openPlot{position:absolute;left:14px;top:15px;gap:5px;font-size:13px;padding:7px 11px;background:#ffffffed;color:#1654bd;box-shadow:0 2px 6px #25558718}
+.lever #openPlot{left:50%;transform:translateX(-50%)}
+#plot{background:white;border:1px solid #dfe7f2;border-radius:20px;margin-top:14px;padding:16px 22px;box-shadow:0 6px 20px #2e47600a;scroll-margin:10px}
+#plot strong{font-size:18px}
+#plot strong svg{color:#145ee9}
+#quantities{width:min(42%,430px)}
+#plotPlay{background:#1d60e9;color:white;min-width:80px}
+#plotClose{font-size:20px;line-height:1}
+.plotInfo{margin:14px 0 2px;padding:9px 14px;background:#f4f8ff;border-radius:12px;font-size:14px;flex-wrap:wrap}
+#plotValues{display:flex;flex-wrap:wrap;gap:6px 20px;font-weight:700}
+#plotValues span:before{content:'';display:inline-block;width:17px;border-top:3px solid;margin-left:6px;vertical-align:middle}
+#plotValues span+span:before{border-top-style:dashed}
+#curve{width:100%;height:220px;direction:ltr;display:block;touch-action:pan-y;cursor:crosshair}
+#plotLive{font-size:12px;padding:4px 7px;white-space:nowrap;color:#1654bd;background:#edf4ff}
+.plotTime{font-size:13px;gap:20px}
+.plotTime span{white-space:nowrap}
+#probe{flex:1;background:#dfebfa;min-width:0}
+#probeTime{text-align:center;min-width:85px}
+.plotNote{margin-top:9px}
+#backToRig{color:#145ee9;white-space:nowrap;padding:5px;font-size:13px;border:none}
+@media(max-width:760px){
+ #openPlot{left:6px;top:5px;padding:3px 6px;font-size:10px;gap:3px;border-radius:8px}
+ #openPlot svg{width:14px;height:14px}
+ #plotLive{font-size:10px;padding:4px}
+ #plot{padding:10px}
+ #plot strong{font-size:14px;gap:4px}
+ .plotHead{flex-wrap:wrap}
+ #quantities{width:100%;order:3}
+ #plotPlay{min-width:60px}
+ #curve{height:185px}
+ .plotInfo{font-size:12px;padding:7px;gap:5px;margin-top:8px}
+ #plotValues{gap:4px 10px}
+ .plotTime{gap:12px}
+ .plotNote small,#backToRig{font-size:11px}
+}
 </style>
 <header><div class="wrap"><strong><svg width="40" height="44" viewBox="0 0 40 44"><path fill="#2063ec" d="M1 12L19 2L38 12V32L19 42L1 32Z"/><path fill="#fff" d="M22 6L9 24H18L16 38L31 18H21Z"/></svg>نیروگاه</strong>
 <nav><button id="free"><i data-i="lab"></i>آزمایشگاه</button><button id="build">ساخت آزاد</button><button id="game"><i data-i="target"></i>مأموریت‌ها</button><a class="other" href="Niroogah-lever.html">اهرم‌ها</a></nav>
@@ -222,6 +258,166 @@ body:not(.swing) #railMode,.swing #swingMode{background:#145bdd;color:white}
 <dialog id="modal"><button id="close" aria-label="بستن">×</button><div id="body"></div></dialog>
 <script>const icons={watch:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 8l6 4-6 4z',lab:'M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8',target:'M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5M12 12l9-9m-4 0v4h4',book:'M12 6Q6 3 2 5v15q4-2 10 1 6-3 10-1V5q-4-2-10 1v15',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 3h.01',full:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',plus:'M4 12h16M12 4v16',sliders:'M3 7h3m6 0h9M3 17h9m6 0h3M12 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0M18 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0',reset:'M4 10a8.5 8.5 0 1 1 2 8M4 4v6h6'}
 document.querySelectorAll('i').forEach(e=>e.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[e.dataset.i]+'"/></svg>')
+</script><script>// One history per trial. Sample simulation time even while the panel is closed.
+const charts=(()=>{
+  const el=id=>document.getElementById(id)
+  const metrics=[
+    ['سرعت','m/s','سرعت عمودی'],
+    ['شتاب','m/s²','شتاب متوسط عمودی'],
+    ['ارتفاع','m','ارتفاع نسبت به شروع'],
+    ['انرژی','J','انرژی دستگاه']
+  ]
+  const colors=['#145fe3','#bd4d14']
+  const icon='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg>'
+  el('field').insertAdjacentHTML('beforeend',`<button id="openPlot" aria-controls="plot" aria-expanded="false">${icon} نمودار</button>`)
+  document.querySelector('section').insertAdjacentHTML('afterend',`
+    <div id="plot" hidden role="region" aria-label="نمودارهای آزمایش">
+      <div class="row plotHead">
+        <strong>${icon} نمودار آزمایش</strong>
+        <div class="seg" id="quantities">${metrics.map(([name])=>'<button>'+name+'</button>').join('')}</div>
+        <div class="tools">
+          <button id="plotPlay"></button><button id="plotReset" aria-label="بازنشانی آزمایش">از نو</button>
+          <button id="plotClose" aria-label="بستن نمودار">×</button>
+        </div>
+      </div>
+      <div class="row plotInfo"><b id="quantity"></b><div id="plotValues"></div></div>
+      <svg id="curve" role="img"></svg>
+      <div class="row plotTime"><span>زمان <bdi dir="ltr">(s)</bdi></span><button id="plotLive" hidden>نمایش زنده</button><input id="probe" type="range" min="0" max="0" value="0" aria-label="بررسی زمان روی نمودار"><output id="probeTime"></output></div>
+      <div class="row plotNote"><small id="plotHint"></small><button id="backToRig">بازگشت به دستگاه ↑</button></div>
+    </div>`)
+  const panel=el('plot'),svg=el('curve'),probe=el('probe')
+  const format=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:3,useGrouping:false})
+  const fmt=v=>v==null?'—':format.format(Math.abs(v)<.0005?0:v)
+  let history=[],held=null,metric=0,names=[],cursor=null,lastDraw=-Infinity
+  function record(t,labels,velocities,heights,kinetic,potential){
+    if(t===0){
+      history=[];held=null;cursor=null;names=labels
+    }
+    const last=history.at(-1),delta=last?t-last.t:0
+    if(last&&delta===0&&!held){
+      // A direct pulley drag changes position without advancing the clock.
+      last.values=[velocities,last.values[1],heights,[kinetic,potential]]
+    }else if(!last||delta>1e-8){
+      const accel=velocities.map((v,i)=>last?(v-last.values[0][i])/delta:null)
+      history.push({t,values:[velocities,accel,heights,[kinetic,potential]]})
+      while(history[0].t<t-10||history.length>650)history.shift()
+    }
+    if(!running||!frozen)held=null
+    else if(!held)held=history.slice()
+    if(!held&&running)cursor=null
+    if(!panel.hidden&&!held&&(!running||t-lastDraw>=.05||t<lastDraw))draw()
+  }
+  function due(t){
+    const previous=history.at(-1)
+    return !t||!previous||!running||t-previous.t>=1/60-1e-8||!!held!==frozen
+  }
+  const spanFor=end=>end<=1?1:end<=2?2:end<=5?5:10
+  function draw(){
+    const data=held||history
+    if(panel.hidden||!data.length)return
+    lastDraw=history.at(-1).t
+    const end=data.at(-1).t,span=spanFor(end)
+    const start=Math.max(0,end-span)
+    const w=svg.clientWidth,h=svg.clientHeight,L=w<500?54:72,R=w-25,T=15,B=h-30
+    if(w<120)return
+    const values=data.map(row=>row.values[metric])
+    const all=values.flat().filter(v=>v!=null)
+    const low=Math.min(0,...all),high=Math.max(0,...all)
+    const raw=Math.max(.001,(high-low||1)/4),base=10**Math.floor(Math.log10(raw))
+    const tick=[1,2,2.5,5,10].find(v=>v*base>=raw)*base
+    const bottom=Math.floor(low/tick),top=Math.ceil(high/tick)||(!low?4:0)
+    const x=t=>L+(R-L)*(t-start)/span
+    const y=v=>B-(B-T)*(v/tick-bottom)/(top-bottom)
+    const grid=(d,zero=false)=>`<path d="${d}" stroke="${zero?'#819bbd':'#dce6f3'}" fill="none"/>`
+    const text=(x,y,v,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="#506884" font-size="12">${fmt(v)}</text>`
+    let art=''
+    for(let i=bottom;i<=top;i++){
+      const v=i*tick
+      art+=grid('M'+L+' '+y(v)+'H'+R,i===0)+text(L-8,y(v)+4,v,'end')
+    }
+    const divisions=w<500?4:5
+    for(let i=0;i<=divisions;i++){
+      const t=start+span*i/divisions
+      art+=grid('M'+x(t)+' '+T+'V'+B)+text(x(t),B+20,t)
+    }
+    const index=Math.min(cursor??data.length-1,data.length-1)
+    const row=data[index],px=x(row.t)
+    art+=`<path stroke="#49658c" stroke-dasharray="4 4" d="M${px} ${T}V${B}"/>`
+    const labels=metric===3?['جنبشی','تغییر پتانسیل']:names
+    const [,unit,title]=metrics[metric]
+    const readings=[]
+    labels.forEach((name,j)=>{
+      const points=[]
+      data.forEach((r,i)=>{
+        const v=values[i][j]
+        if(v!=null)points.push(x(r.t).toFixed(2)+','+y(v).toFixed(2))
+      })
+      const color=colors[j],value=values[index][j]
+      art+=`<polyline stroke="${color}" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" ${j?'stroke-dasharray="7 4"':''} points="${points.join(' ')}"/>`
+      if(value!=null)art+=`<circle cx="${px}" cy="${y(value)}" r="5" stroke="white" stroke-width="2" fill="${color}"/>`
+      readings.push(`<span style="color:${color}">${name} <bdi dir="ltr">${fmt(value)} ${unit}</bdi></span>`)
+    })
+    svg.innerHTML=art
+    svg.setAttribute('aria-label',title+' بر حسب زمان')
+    el('quantity').innerHTML=title+' <bdi dir="ltr">('+unit+')</bdi>'
+    el('plotValues').innerHTML=readings.join('')
+    el('plotLive').hidden=!held
+    probe.max=data.length-1
+    probe.value=index
+    probe.disabled=data.length<2
+    el('probeTime').textContent=fmt(row.t)+' s'
+    probe.setAttribute('aria-valuetext',el('probeTime').textContent)
+    el('plotPlay').textContent=running?'Ⅱ مکث':end?'▶ ادامه':'▶ شروع'
+    el('plotPlay').disabled=el('play').disabled
+    const note=[
+      'بالا مثبت و پایین منفی است. شیب خط، شتاب را نشان می‌دهد.',
+      'شتاب از تغییر سرعت بین دو نمونه به دست می‌آید. برخورد می‌تواند قلهٔ تیزی بسازد.',
+      'مبدأ ارتفاع، جای جسم در شروع آزمایش است.',
+      document.body.classList.contains('lever')?
+        'تغییر پتانسیل برای بارها و میله است. کار وزن آویز جزو ورودی است.':
+        'انرژی جنبشی شامل چرخش هم هست. تغییر پتانسیل از شروع آزمایش محاسبه می‌شود.'
+    ][metric]
+    el('plotHint').textContent=(held?'خوانش ثابت است. ':end>10?'۱۰ ثانیهٔ اخیر • ':'')+note+
+      (!end?' برای رسم نمودار، شروع را بزن.':running&&!held?'':' برای بررسی لحظه‌ها، لغزنده را بکش.')
+    Array.from(el('quantities').children).forEach((b,i)=>{
+      b.classList.toggle('on',i===metric)
+      b.setAttribute('aria-pressed',i===metric)
+    })
+  }
+  Array.from(el('quantities').children).forEach((b,i)=>b.onclick=()=>{metric=i;draw()})
+  el('openPlot').onclick=()=>{
+    panel.hidden=false
+    el('openPlot').setAttribute('aria-expanded',true)
+    draw()
+    panel.scrollIntoView({block:'nearest'})
+  }
+  el('plotClose').onclick=()=>{
+    panel.hidden=true
+    el('openPlot').setAttribute('aria-expanded',false)
+    el('openPlot').focus()
+  }
+  el('backToRig').onclick=()=>el('field').scrollIntoView({block:'center'})
+  el('plotLive').onclick=()=>el('freeze').click()
+  el('plotPlay').onclick=()=>{el('play').click();draw()}
+  el('plotReset').onclick=()=>{el('reset').click();draw()}
+  function inspect(i){
+    if(running&&!held)el('freeze').click()
+    cursor=Math.max(0,Math.min(i,(held||history).length-1))
+    draw()
+  }
+  probe.oninput=()=>inspect(+probe.value)
+  function pick(e){
+    const data=held||history,w=svg.clientWidth,L=w<500?54:72
+    const fraction=(e.clientX-svg.getBoundingClientRect().left-L)/(w-25-L)
+    const end=data.at(-1).t,span=spanFor(end)
+    const t=Math.max(0,end-span)+fraction*span
+    inspect(data.reduce((best,row,i)=>Math.abs(row.t-t)<Math.abs(data[best].t-t)?i:best,0))
+  }
+  svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);pick(e)}
+  svg.onpointermove=e=>{if(svg.hasPointerCapture(e.pointerId))pick(e)}
+  new ResizeObserver(draw).observe(svg)
+  return {record,due,draw}
+})()
 </script><script>const g=9.8,H=2,R=.3
 let pulley=0,torque=0
 // Virtual work. Angular speeds have magnitudes k*v/R, k=1..n.
@@ -921,8 +1117,27 @@ function refreshMeters(force=false){
   $('va').textContent=(Math.abs(s.v)>=(running&&!frozen?.05:.005)?(s.v>0?'↑ ':'↓ '):'')+v
  }
 }
-$('freeze').onclick=()=>{frozen=!frozen;refreshMeters(true)}
+$('freeze').onclick=()=>{frozen=!frozen;refreshMeters(true);recordMotion();charts.draw()}
+function recordMotion(){
+ if(!charts.due(s.t))return
+ if(flex){
+  const ends=bodies.slice(0,2)
+  let kinetic=0,potential=0
+  bodies.forEach((b,i)=>{
+   // The cable solver stores translational and rim speeds in cm/s.
+   const mass=Math.max(.1,massOf(b))
+   kinetic+=(mass*(b.vx*b.vx+b.vy*b.vy)/2+(b.side?pulley*b.w*b.w/4:0))/10000
+   potential+=mass*g*(initial.bodies[i].y-b.y)/100
+  })
+  charts.record(s.t,['سر اول','سر دوم'],ends.map(b=>-b.vy/100),
+   ends.map((b,i)=>(initial.bodies[i].y-b.y)/100),kinetic,potential)
+ }else{
+  const p=model(m,n)
+  charts.record(s.t,['بار'],[s.v],[s.y-s.start],p.inertia*s.v*s.v/2,p.M*g*(s.y-s.start))
+ }
+}
 function update(){
+ recordMotion()
  if(flex)return paintFlex()
  $('aim').hidden=!playing
  if(playing){
