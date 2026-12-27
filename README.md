@@ -26,3 +26,5 @@ The tests use Chrome through Playwright and write screenshots to the local revie
 The guided experiments use a fixed rope ratio. Free build supports a shared carriage or independent bodies in two dimensions. Rope sag and collisions are approximate. The independent solver uses a 1/240-second step.
 
 The bundled Vazirmatn font is distributed under the [SIL Open Font License](OFL.txt).
+
+See [FUTURE.md](FUTURE.md) for the deployment setup and planned improvements.
