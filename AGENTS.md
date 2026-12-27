@@ -11,7 +11,7 @@ Open `index.html` or `lever.html` directly for development. No server, npm insta
 - `builder.js` handles custom rigs with a shared carriage. `swing.js` handles independent bodies, rope constraints, slack and dragging. Its solver uses a 1/240 second step.
 - `app.js` connects the modes, controls, animation loop, meters and challenges.
 
-- Both pages load `icons.js` first. The pulley page then loads physics, scene, builder, swing and app in that order.
+- Both pages load `icons.js` and `charts.js` first. The pulley page then loads physics, scene, builder, swing and app in that order.
 - `lever.html` loads `lever.js` (SI physics and mission conditions) before `lever-scene.js` (SVG, controls, reports, plans and animation). Use clockwise-positive angles, vertical forces positive down, fixed 1/240 s steps and the first load for geometric advantage. Check signed work against potential change, kinetic energy, friction heat and impact losses. The ideal toggle removes beam mass and both friction torques.
 - Add new runtime files to the allowlist in `.github/workflows/pages.yml`. Keep both standalone files outside the Pages artifact.
 
@@ -43,6 +43,7 @@ python tests/checkmeter.py
 python tests/swingtest.py
 python tests/filmtest.py
 python tests/levertest.py
+python tests/charttest.py
 git status --short
 ```
 
@@ -52,5 +53,7 @@ git status --short
 - `tests/filmtest.py` checks offline playback, seeking, close and resume at desktop and mobile widths.
 
 - `tests/levertest.py` checks torque, inertia, friction thresholds, energy, stops and all three lever missions. Review `review/lever{1366,390}.jpg` and `review/mission{1366,390}.jpg`.
+
+- `tests/charttest.py` checks the shared time plots, including vertical speed signs, acceleration, energy, scrubbing, freeze and reset. Graph samples use simulation seconds from the page controllers. Keep the two independent pulley traces separate.
 
 Check exit codes and printed browser errors. For UI edits, inspect `review/ui.jpg` and `review/mob.jpg` and try the changed controls in the standalone file at desktop and phone widths. Tests overwrite screenshots in the ignored `review/` folder. Preserve unrelated local experiments there. Check the source diff and include the rebuilt HTML when it changes.

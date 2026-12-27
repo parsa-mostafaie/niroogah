@@ -6,6 +6,10 @@ Two Persian-language labs for ninth-grade physics. Try the [pulley lab](https://
 
 Open `Niroogah.html` for pulleys or `Niroogah-lever.html` for levers. Each file includes its own scripts, styles, font and license. Put both in one folder to switch labs offline. The pulley lesson is embedded. The lever lesson shows a preview message until the [story](film/lever-story.md) is produced. No server or install is required.
 
+## Live charts
+
+Select «نمودار» on either scene to review up to ten seconds of simulation time. Switch between vertical velocity, average acceleration, relative height and energy. Up is positive. Independent pulley ends have separate traces. The lever tracks its first load. Select a point to freeze readings while motion continues, then use «نمایش زنده» to catch up. Pausing preserves the trace and resetting starts a new one. Direct pulley positioning does not advance the clock.
+
 ## Develop and test
 
 Open `index.html` or `lever.html` to run the editable source. After making changes, run the following from the repository root with Python 3 and Google Chrome installed.
@@ -18,6 +22,7 @@ python tests/checkmeter.py
 python tests/swingtest.py
 python tests/filmtest.py
 python tests/levertest.py
+python tests/charttest.py
 ```
 
 The tests use Chrome through Playwright and write screenshots to the local review folder.
