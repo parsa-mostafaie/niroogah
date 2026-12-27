@@ -6,7 +6,13 @@ numeric = """()=>{
   function near(x,y,tol=1e-8){
     if(!(Math.abs(x-y)<tol))throw Error(x+' != '+y)
   }
-  let p=challenge(0), z=initial()
+  // Start counterclockwise, brake, then reverse during a single step.
+  let p=challenge(2), z=initial()
+  p.force=0;z.w=-.02
+  step(p,z)
+  near(z.w,(dt-.02*2.5/52)*46/2.5,1e-8)
+  near(.5*2.5*.02**2,mechanics(p,z).motion+mechanics(p,z).potential+z.heat)
+  p=challenge(0);z=initial()
   p.hanging=6
   for(let i=0;i<240;i++)step(p,z)
   near(z.angle,0);near(z.t,1)

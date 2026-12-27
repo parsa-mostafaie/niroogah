@@ -49,32 +49,42 @@ function mechanics(p,s,target=null){
 }
 function step(p,s,target=null){
   s.t+=dt
-  const q=mechanics(p,s,target)
-  if(!s.w&&!q.net)return
-  const dir=Math.sign(s.w)||Math.sign(q.net), a=q.net/q.I, start=s.angle
-  // Estimate displacement with midpoint acceleration. Recover speed from
-  // exact vertical work to avoid drift, including at a reversal or impact.
-  const h=s.w*a<0?Math.min(dt,-s.w/a):dt
-  const moment=q.raw/Math.cos(start)
-  const mid=start+.5*h*s.w+a*h*h/8
-  let end=clamp(start+s.w*h+.5*h*h*(moment*Math.cos(mid)-dir*q.k)/q.I,-limitAngle,limitAngle)
-  const energy=x=>q.motion+moment*(Math.sin(x)-Math.sin(start))-q.k*Math.abs(x-start)
-  const rest=energy(end)<0 || h<dt
-  if(energy(end)<0){
-    let lo=start,hi=end
-    for(let i=0;i<45;i++){
-      const m=(lo+hi)/2
-      if(energy(m)>0)lo=m
-      else hi=m
+  // Split the fixed step at a reversal or an impact. For each monotone
+  // segment, average torque over the swept angle so work equals ΔK.
+  let remaining=dt
+  while(remaining>1e-12){
+    const q=mechanics(p,s,target)
+    if(!s.w&&!q.net)return
+    const dir=Math.sign(s.w)||Math.sign(q.net), start=s.angle
+    const moment=q.raw/Math.cos(start)
+    const bound=dir*limitAngle-start
+    let a=q.net/q.I, h, travel, rest, impact
+    for(let i=0;i<6;i++){
+      const stop=s.w*a<0?-s.w/a:Infinity
+      h=Math.min(remaining,stop)
+      rest=stop<=remaining
+      travel=h*(s.w+.5*h*a)
+      impact=dir*(travel-bound)>=0
+      if(impact)travel=bound
+      // sin(end) - sin(start) divided by the angular displacement.
+      const half=travel/2
+      const avg=Math.cos(start+half)*(half?Math.sin(half)/half:1)
+      a=(moment*avg-dir*q.k)/q.I
     }
-    end=lo
+    const dy=2*Math.sin(travel/2)*Math.cos(start+travel/2)
+    const heat=q.k*Math.abs(travel)
+    const K=Math.max(0,q.motion+moment*dy-heat)
+    const speed=Math.sqrt(2*K/q.I)
+    s.work+=q.F*q.arm*dy
+    s.heat+=heat
+    s.angle=impact?dir*limitAngle:start+travel
+    if(impact){
+      if(travel)h=2*Math.abs(travel)/(Math.abs(s.w)+speed)
+      s.impact+=K
+    }
+    s.w=rest||impact?0:dir*speed
+    remaining-=h
   }
-  const K=Math.max(0,energy(end))
-  s.work+=q.F*q.arm*(Math.sin(end)-Math.sin(start))
-  s.heat+=q.k*Math.abs(end-start)
-  s.angle=end
-  if(Math.abs(end)>=limitAngle){s.impact+=K;s.w=0}
-  else s.w=rest?0:dir*Math.sqrt(2*K/q.I)
 }
 function challenge(i){
   const p=preset()

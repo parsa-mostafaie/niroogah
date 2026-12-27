@@ -44,7 +44,22 @@ with sync_playwright() as pw:
  assert t.evaluate('order.length===2&&!wire')
  t.click('#play');t.wait_for_timeout(330);t.click('#play')
  assert t.evaluate('bodies.every(b=>Number.isFinite(b.x+b.y))')
- t.click('#railMode');t.click('#free');t.click('#game')
+ t.click('#railMode')
+ print(t.evaluate('''()=>{
+  sample();anchor.x=350;parts[1].x=625;pulley=2;torque=.5;m=20;F=160
+  recalc();reset()
+  let maxError=0,peak=0
+  for(let i=0;i<300;i++){
+   integrateBench(.01)
+   const q=mechanics(s.y)
+   const residual=s.work-s.loss-q.M*g*s.y-.5*q.inertia*s.v**2
+   maxError=Math.max(maxError,Math.abs(residual))
+   peak=Math.max(peak,s.y)
+  }
+  if(!(maxError<1e-7 && peak>1.99 && s.y<1.1 && s.v>0))throw Error('inclined energy '+maxError)
+  return ['inclined energy OK',maxError]
+ }'''))
+ t.click('#free');t.click('#game')
  assert not errors,errors
  print('swing passed')
  b.close()
