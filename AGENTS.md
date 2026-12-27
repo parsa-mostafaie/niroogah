@@ -19,7 +19,7 @@ The scripts share globals. `build.py` matches literal stylesheet and script tags
 
 ## Lever story
 
-`film/lever-story.md` holds the script, caption cues and future pipeline. No lever audio or video has been produced. The lever dialog shows a coming-soon message. The build and Pages workflow include `film/Jargheh-lever.mp4` if present. When the video is ready, extend the playback tests and adapt the placeholder check in `tests/levertest.py`. Keep all lever audio caches, timelines and artwork separate from the pulley film.
+`film/lever-story.md` holds the freeze-game mystery, three anatomical levers, caption cues and future pipeline. Preserve Jargheh (Leda) and the narrator (Puck) from the original lesson. No lever audio or video has been produced. The lever dialog shows a coming-soon message. The build and Pages workflow include `film/Jargheh-lever.mp4` if present. When the video is ready, extend the playback tests and adapt the placeholder check in `tests/levertest.py`. Keep all lever audio caches, timelines and artwork separate from the pulley film.
 
 ## Animated pulley lesson
 
