@@ -605,15 +605,34 @@ function integrateBench(dt){
   let dir=Math.sign(s.v)||Math.sign(net)
   let a=(net-dir*p.drag-.5*grad*s.v*s.v)/p.inertia
   if(!s.v&&Math.abs(net)<=p.drag)a=0
-  let v=s.v+a*step
-  if(v*s.v<0)v=0
-  const y=clamp(s.y+(s.v+v)*step/2,0,limit)
-  const work=F*(takeup(y)-takeup(s.y)),loss=p.drag*Math.abs(y-s.y)
-  s.work+=work;s.loss+=loss
-  if(y===limit||y===0){
-   s.loss+=Math.max(0,.5*p.inertia*s.v*s.v+work-loss);v=0
+  // Stop before reversing so the friction direction can be re-evaluated.
+  const stop=s.v*a<0?-s.v/a:Infinity
+  const h=Math.min(step,stop)
+  let y=clamp(s.y+h*(s.v+.5*a*h),0,limit)
+  const K=.5*p.inertia*s.v*s.v
+  const startLength=geometry(s.y).length
+  function balance(end){
+   const next=mechanics(end)
+   const work=F*(startLength-geometry(end).length)
+   const loss=.5*(p.drag+next.drag)*Math.abs(end-s.y)
+   const energy=K+work-loss-p.M*g*(end-s.y)
+   return {work,loss,energy,inertia:next.inertia}
   }
-  s.v=v;s.y=y;s.t+=step;dt-=step
+  let result=balance(y)
+  if(result.energy<0){
+   let lo=s.y,hi=y
+   for(let i=0;i<36;i++){
+    const mid=(lo+hi)/2
+    if(balance(mid).energy>=0)lo=mid
+    else hi=mid
+   }
+   y=lo;result=balance(y)
+  }
+  s.work+=result.work;s.loss+=result.loss
+  const impact=y===limit||y===0
+  if(impact)s.loss+=result.energy
+  s.v=impact||h===stop||result.energy<1e-12?0:dir*Math.sqrt(2*result.energy/result.inertia)
+  s.y=y;s.t+=h;dt-=h
  }
 }
 function setBuilder(on){
