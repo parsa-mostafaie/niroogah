@@ -22,8 +22,10 @@ jobs:
       - name: Assemble runtime-only site
         run: |
           mkdir -p _site/film
+          cp lever.html lever.js lever-scene.js icons.js _site/
           cp index.html style.css font.woff2 OFL.txt physics.js scene.js builder.js swing.js app.js _site/
           cp film/Jargheh-v2.mp4 _site/film/
+          if [ -f film/Jargheh-lever.mp4 ]; then cp film/Jargheh-lever.mp4 _site/film/; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
