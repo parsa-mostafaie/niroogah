@@ -13,12 +13,13 @@ with sync_playwright() as pw:
  page.evaluate("async()=>{if(!(await document.fonts.load('900 40px Vazir')).length)throw Error('font')}")
  page.evaluate('(d)=>window.movie=d',data)
  page.add_script_tag(path=str(src/'film.js'))
+ page.add_script_tag(path='film/studio.js')
  def frame(f):return base64.b64decode(page.evaluate('frame',f))
  if '--cover' in sys.argv:
-  (src/'cover.jpg').write_bytes(base64.b64decode(page.evaluate('cover()')))
+  (tmp/'cover.jpg').write_bytes(base64.b64decode(page.evaluate('cover()')))
  elif '--render' in sys.argv:
   out=tmp/'Jargheh-v2.mp4'
-  p=subprocess.Popen(['ffmpeg','-loglevel','error','-y','-f','image2pipe','-vcodec','mjpeg','-framerate','24','-i','-','-i',tmp/'mix-v2.wav','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','112k','-movflags','+faststart',out],stdin=-1)
+  p=subprocess.Popen(['ffmpeg','-loglevel','error','-y','-f','image2pipe','-vcodec','mjpeg','-framerate','24','-i','-','-i',tmp/'mix-v2.wav','-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart',out],stdin=-1)
   for i in range(round(24*data['duration'])):
    p.stdin.write(frame(i))
    if i%240==0:print(i,flush=True)

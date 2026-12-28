@@ -1,0 +1,46 @@
+/* Classroom tools share the original blue, mint and ink palette. */
+.classTools,.plotExtras,.offline,#drawer {margin-top:14px;padding:14px;border-radius:18px;border:1px solid #dce5f3;background:#fff;line-height:1.85}
+.classTools.tools{display:flex;justify-content:flex-start;gap:8px;flex-wrap:wrap}
+.classTools button,#drawer button,.plotExtras button,.offline button{font:600 14px v;min-height:42px;padding:8px 14px;color:#17427c;border-color:#d8e4f5}
+.classTools button[aria-expanded=true],#drawer button[aria-pressed=true],#judge,#measureForm button{background:#eaf3ff;border-color:#2865e4;color:#134fb9}
+.classTools #predict{color:#fff;background:#185fe0;border-color:#185fe0}
+#drawer{padding:20px 24px}#drawer h2{margin:0}#drawer .tools,.plotExtras .tools,.offline .tools{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0;align-items:center}
+#drawer p{margin:10px 0}#drawer input:not([type=range],[type=checkbox]){max-width:100%;min-width:0;border-radius:9px;padding:8px;border:1px solid #aac2e3;background:#fbfdff}
+#shareLink{width:100%}.checkLine,.lever label.checkLine{display:flex;justify-content:flex-start;gap:7px;min-height:32px;margin:4px 0;font-size:14px}.checkLine input{width:19px;height:19px;accent-color:#155ee6}
+#energyBars{max-width:800px;margin:auto}#energyBars>div{display:grid;grid-template-columns:135px 1fr 115px;gap:8px;align-items:center;margin-top:9px;font-size:14px}
+#energyBars bdi{text-align:left;font-weight:800}.rail{height:15px;border-radius:7px;background:linear-gradient(90deg,#eaf0f8 49.7%,#577693 50%,#eaf0f8 50.3%);position:relative}.rail i{position:absolute;height:100%;border-radius:5px}
+#plotKey,#statistics,.offline small,#ropeLab small{font-size:14px;color:#365273;direction:rtl}#ropeLab small{display:block}
+#plotKey{color:#704017}#statistics{font-variant-numeric:tabular-nums}#curve{direction:ltr}
+#field{overflow:hidden}#scene:focus-visible{outline-offset:-4px}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,#scene:focus-visible{outline:3px solid #c14e00}
+#transcript{padding:4px 16px 8px;max-height:36vh;overflow:auto}#transcript button{background:transparent;color:white;border:0;text-align:right;justify-content:flex-start;width:100%;border-radius:6px}#transcript button:hover{background:#1a4073}
+#lesson{max-height:calc(96dvh - 100px)}summary{cursor:pointer;font-weight:700}#offlineStatus{color:#056b61}#ropeLab summary{margin-top:12px;color:#185bdd}
+.bodyPair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bodyPair>div{background:linear-gradient(150deg,#f3faff,#dbedff);border-radius:16px}.bodyPair svg{width:100%;display:block;max-height:290px}#organs{cursor:pointer}#positions{direction:ltr}#positions button{direction:rtl}#armResult{overflow:auto}#armResult table{margin-top:14px}.coinGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:8px;margin-bottom:16px}.coinGrid input{width:88px;direction:ltr}
+.projector :is(#meters,#arms,#readings,.tag,#statistics,aside,.plotExtras,#drawer){color:#071733;background-color:#fff}.projector :is(#meters b,#readings b){font-size:clamp(20px,2.3vw,34px);color:#041e54}.projector :is(label,output,small,#arms span,.tag,#plotValues,#statistics){color:#112d4d;font-size:clamp(14px,1.33vw,20px);font-weight:800}.projector #scene{filter:contrast(1.16)}
+.conceal :is(#hint,#feedback,#kind,#readings b,#arms span,#e3,#meters b,#plotValues,#energyBars,#statistics,#answers,#theory,#notes,#save,#verdict,#armResult,#coinResult,#reverseAnswer,#arrows,#rig text,#liveRig text,#teacherAnswer){transition:none!important;visibility:hidden!important}
+.conceal #drawer:has(#answers) #answers{display:none}.lessMotion *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+#paper{display:none}
+@media (max-width:760px){.classTools.tools{display:grid;grid-template-columns:1fr 1fr;padding:9px}.classTools button,.plotExtras button,#drawer button{font-size:13px;padding:7px 9px;min-height:44px}.classTools button:last-child:nth-child(odd){grid-column:span 2}#drawer{padding:12px}#drawer h2{font-size:17px}.bodyPair{grid-template-columns:1fr;gap:4px}#beamMap svg{height:142px}.coinGrid{grid-template-columns:1fr}.coinGrid label{margin:0}#energyBars>div{grid-template-columns:85px 1fr 85px;gap:4px;font-size:12px}.projector #meters b,.projector #readings b{font-size:16px}.projector #meters{flex-wrap:wrap}#transcript summary{font-size:12px}button,.seg button{min-height:42px}input[type=range]{margin-block:12px}input[type=range]::-webkit-slider-thumb{width:26px;height:26px}nav button{padding:7px}#full{display:none}.tools{flex-wrap:wrap}}
+@media (pointer:coarse){[role=switch]{min-height:30px;min-width:48px}input[type=range]{border-block:12px solid transparent;background-clip:padding-box!important;box-sizing:content-box}}
+@media print{body:has(#paper)>:not(#paper){display:none!important}#paper{display:block;color:black;padding:10mm}#paper h3{margin-top:15mm}#paper p{line-height:2}body{background:white}}
+
+/* Instrument settings stay beside the experiment, independent of the classroom drawer. */
+.foot{flex-wrap:wrap;gap:8px}
+main #labSettings{margin-top:12px;background:#e5f7f5;color:#075e59;border:1px solid #a3dbd5;border-radius:12px;padding:7px 13px;font:700 14px v;min-height:42px}
+main #labSettings[aria-expanded=true],#conditions button[aria-pressed=true]{background:#006f68;color:white;border-color:#006f68}
+#conditions:not([hidden]){display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px;margin:10px 0 18px;line-height:1.9;color:#193854}
+#conditions>div{padding:17px;background:linear-gradient(135deg,#fff,#f1f8ff);box-shadow:0 4px 14px #19385408;border-radius:18px;border:1px solid #cedff3;min-width:0}
+#conditions .worlds{background:linear-gradient(135deg,#fff,#e5f7f5);border-color:#b4dfd9}
+#conditions strong{font-size:17px;display:block}
+#conditions label,#conditions .choices{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:8px 0;font-size:15px;justify-content:flex-start}
+#conditions :is(input,select,button){font:600 15px v;min-height:42px;background:white;color:#17427c;border:1px solid #bbcee6;border-radius:11px;padding:5px 10px}
+#conditions :is(input,select){width:98px;text-align:center;font-size:16px}
+#conditions #until{background:#185fe0;color:white}
+#conditions small{font-size:13px;color:#49617c;display:block}
+#rounding{font-size:15px;font-weight:600;color:#075e59}
+#conditions button:hover,#labSettings:hover{box-shadow:0 0 0 3px #2268ee25}
+@media(max-width:970px){#conditions:not([hidden]){grid-template-columns:1fr}.foot>span{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.foot{height:auto}}
+
+#filmQuiz{padding:0 16px;color:white}#filmQuiz label{color:white;cursor:pointer}
+#filmPrompt:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0 14px}
+#filmPrompt span{color:#78ffde}#filmPrompt button{padding:7px 12px;min-height:42px;background:#e7f4ff;color:#173965}
+#filmPrompt #resumeLesson{background:#55ffdc}

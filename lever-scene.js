@@ -15,7 +15,8 @@ const label=(x,y,t,c=ink,size=17)=>`<text direction="ltr" x="${x}" y="${y}" text
 const group=(x,y,art,part='')=>`<g transform="translate(${x} ${y})" ${part?'data-part="'+part+'"':''}>${art}</g>`
 function garden(){
   const cloud='<path fill="white" opacity=".74" d="M0 0a21 21 0 0 1 32-19a35 35 0 0 1 68 2a20 20 0 1 1 7 37H15Q0 20 0 0"/>'
-  return `<defs><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#ffdc84"/><stop offset="1" stop-color="#eea047"/></linearGradient></defs>
+  return `<defs><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#ffdc84"/><stop offset=".5" stop-color="#ffd681"/><stop offset=".9" stop-color="#edab52"/><stop offset="1" stop-color="#cb7233"/></linearGradient>
+  <linearGradient id="bearing" x2=".35" y2="1"><stop stop-color="#f4ffff"/><stop offset=".52" stop-color="#658baa"/><stop offset="1" stop-color="#c9e5f8"/></linearGradient></defs>
   ${group(83,98,cloud)}${group(576,72,cloud)}
   <path fill="#bddfec" d="M-500 355Q10 155 297 327Q490 193 710 299Q840 177 1300 310V500H-500Z"/>
   <path fill="#a5d6c3" d="M-500 320Q180 258 414 373Q593 246 1300 299V500H-500Z"/>
@@ -39,6 +40,24 @@ function vector(x,y,F,color,hide=false){
   return group(x,y,line('M0 0v'+len,color,5)+`<path d="M0 ${len+dir*7}l-9 ${-dir*14}h18Z" fill="${color}"/>`+
     (hide?'':box(-46,offset-15,92,29,'#ffffffed',9)+label(0,offset+6,fa(Math.abs(F))+' N',color,18)))
 }
+function heading(q){
+  const octant=Math.round((q.tilt+(q.F<0?Math.PI:0))*4/Math.PI)
+  return ['↓','↘','→','↗','↑','↖','←','↙'][(octant+8)%8]+' '
+}
+function effortVector(q,x,y,px){
+  const u=Math.sin(q.tilt),v=Math.cos(q.tilt),d=scale*q.normal
+  const hx=px+d*v,hy=axis-d*u
+  const k=Math.sign(q.F)*(44+Math.min(Math.abs(q.F)*.35,50))
+  let out=''
+  if(measure&&q.F){
+    out='<g pointer-events="none" stroke-dasharray="7 6">'+line('M'+(x-850*u)+' '+(y-850*v)+'l'+1700*u+' '+1700*v,orange,2)+line('M'+px+' '+axis+'L'+hx+' '+hy,blue,4)+'</g>'
+    if(Math.abs(d)>22){const a=-16*Math.sign(d),b=Math.sign((x-hx)*u+(y-hy)*v||1)*16
+      out+=line('M'+(hx+v*a)+' '+(hy-u*a)+'l'+b*u+' '+b*v+'l'+(-v*a)+' '+(u*a),blue,2)}
+  }
+  if(!q.F)return out
+  const tx=clamp(x+(k+Math.sign(k)*23)*u,50,750),ty=clamp(y+(k+Math.sign(k)*23)*v,22,408)
+  return out+'<g pointer-events="none" transform="translate('+x+' '+y+') rotate('+(-q.tilt*180/Math.PI)+')">'+line('M0 0V'+k,orange,6)+'<path fill="'+orange+'" d="M0 '+k+'l-10 '+(-Math.sign(k)*16)+'h20Z"/></g><g pointer-events="none" style="paint-order:stroke;stroke:white;stroke-width:5">'+label(tx,ty+5,fa(Math.abs(q.F))+' N',orange,18)+'</g>'
+}
 function torque(x,y,v){
   if(Math.abs(v)<.005)return ''
   const d=Math.sign(v)
@@ -48,12 +67,12 @@ function draw(q){
   const p=plan,px=X(p.pivot),deg=s.angle*180/Math.PI
   const point=x=>[px+scale*(x-p.pivot)*Math.cos(s.angle),axis+scale*(x-p.pivot)*Math.sin(s.angle)]
   const [ex,ey]=point(p.effort), hanging=p.drive==='mass'
-  const stand=group(px,axis,`<path d="M0 0L53 177H-53Z" fill="#26465e"/><path d="M0 44L30 164H-30Z" fill="#4a718b"/>
+  const stand=group(px,axis,`<path d="M0 0L53 177H-53Z" fill="#26465e"/><path d="M0 44L30 164H-30Z" fill="#4a718b"/><path d="M-47 163L0 5L48 163" stroke="#85aabc" fill="none" stroke-width="3"/><circle cy="114" r="10" fill="url(#bearing)"/><circle cy="114" r="6" fill="#193854"/>
     ${box(-64,169,128,15,ink)}${box(-57,169,114,5,'#799cb4')}${label(0,149,'تکیه‌گاه','white',15)}`,'pivot')
   const board=box(-3,-18,646,42,'#79431c',9)+box(-2,-18,644,36,'url(#wood)',7)+box(0,-17,640,4,'#ffe6ac')+
     (measure?mapN(41,i=>line('M'+i*16+' -15v'+(i%5?7:13),'#805125',2)+(i%5?'':label(clamp(i*16,7,633),15,fa(i/20),ink,15))):'')
   let art=stand+(measure?gauge(px):'')+`<g transform="rotate(${deg} ${px} ${axis})">${group(origin,axis,board,'beam')}</g>`+
-    group(px,axis,'<circle r="21" fill="#142e48"/><circle r="15" fill="#80a6c2"/><circle r="8" fill="#e2f0f8"/>','pivot')
+    group(px,axis,'<circle r="21" fill="#142e48"/><circle r="15" fill="url(#bearing)"/><circle r="9" fill="#193854"/><circle r="6" fill="url(#bearing)"/>','pivot')
   const sign=px<400?1:-1
   if(measure)art+=group(px,axis,`<g transform="rotate(${deg})">${line('M'+sign*23+' 0h'+sign*133,blue,3)}</g>`)
   if(vectors){
@@ -71,14 +90,15 @@ function draw(q){
       (mode==='build'&&i===selected?'<rect x="-45" y="-71" width="90" height="58" rx="11" fill="none" stroke="#1961ed" stroke-dasharray="6 4" stroke-width="3"/>':''),'load'+i)
     if(vectors)art+=vector(a,b+23,m*gravity,color,mystery())
   })
-  const grip=hanging?line('M0 0V47',ink,6)+box(-39,40,78,43,orange,9)+label(0,68,fa(p.hanging)+' kg','white',19):
+  const ax=hanging&&p.hinged?scale*rod*Math.sin(s.phi):0,ay=hanging&&p.hinged?scale*rod*Math.cos(s.phi):62
+  const grip=hanging?line('M0 0L'+ax+' '+ay,ink,6)+group(ax,ay,box(-39,-22,78,43,orange,9)+label(0,6,fa(p.hanging)+' kg','white',19)):
     '<circle r="36" fill="#ffffff88"/>'+box(-36,-17,72,38,'#a0390c',11)+box(-36,-18,72,32,'#ff8523',10)+
     box(-29,-14,58,5,'#ffc079')+mapN(5,i=>box(-22+i*10,-6,4,15,'#bc4e10'))
   art+=group(ex,ey,grip,'effort')
-  if(vectors)art+=vector(ex,ey+(hanging?85:q.F<0?-24:24),q.F,orange)
+  if(vectors)art+=p.drive==='force'?effortVector(q,ex,ey,px):vector(ex+ax,ey+(hanging?ay+23:q.F<0?-24:24),q.F,orange)
   const shift=drag?.part==='beam'?(drag.start-p.pivot)*scale:0
   $('rig').innerHTML=shift?group(shift,0,art):art
-  const kind=(p.effort-p.pivot)*(p.loads[0].x-p.pivot)<0?1:q.ma>1?2:3
+  const kind=(p.effort-p.pivot)*(p.loads[0].x-p.pivot)<0?1:Math.abs(q.arm)>Math.abs(p.loads[0].x-p.pivot)?2:3
   $('kind').textContent='اهرم نوع '+fa(kind)+(p.loads.length>1?' • بار ۱':'')
   $('state').textContent=!running?(s.t?'مکث':'آمادهٔ اجرا'):q.blocked?'توقف در حد زاویه':q.held?'ساکن':s.w>0?'ساعت‌گرد':'پادساعت‌گرد'
 }
@@ -88,18 +108,20 @@ const units=['s','°','N·m','','N','m']
 const energyNames=['کار ورودی','کار روی بارها','اتلاف','بازده']
 $('meters').innerHTML=meters.map((name,i)=>`<div><span>${name}</span><strong><b id="m${i}"></b><small>${units[i]}</small></strong></div>`).join('')
 $('readings').innerHTML=energyNames.map((name,i)=>`<div>${name}<b id="e${i}"></b></div>`).join('')
+const readMeter=v=>v==null||meterDigits==null?fa(v):v.toLocaleString('fa-IR',{minimumFractionDigits:meterDigits,maximumFractionDigits:meterDigits})
 function update(){
   const q=mechanics(plan,s,target)
   draw(q)
   const d=plan.loads[0].x-plan.pivot
   if(charts.due(s.t))charts.record(s.t,['بار ۱'],[-d*Math.cos(s.angle)*s.w],
     [-d*Math.sin(s.angle)],q.motion,q.potential)
+  window.classFrame?.()
   if(frozen)return
   const values=[s.t,s.angle*180/Math.PI,q.net,q.ma,Math.abs(q.F),-d*Math.sin(s.angle)]
   const energies=[s.work,q.output,s.impact+s.heat,q.efficiency]
-  values.forEach((v,i)=>$('m'+i).textContent=(i===4&&q.F?(q.F>0?'↓ ':'↑ '):'')+fa(v))
-  energies.forEach((v,i)=>$('e'+i).innerHTML=fa(v)+' <small>'+(i===3?'٪':'J')+'</small>')
-  $('arms').innerHTML=['بازوی محرک '+unit(Math.abs(q.arm),'m'),'بازوی بار ۱ '+unit(Math.abs(d),'m'),
+  values.forEach((v,i)=>$('m'+i).textContent=(i===4&&q.F?heading(q):'')+readMeter(v))
+  energies.forEach((v,i)=>$('e'+i).innerHTML=readMeter(v)+' <small>'+(i===3?'٪':'J')+'</small>')
+  $('arms').innerHTML=['بازوی محرک '+unit(Math.abs(q.normal),'m'),'بازوی بار ۱ '+unit(Math.abs(d*Math.cos(s.angle)),'m'),
     'گشتاور چپ '+unit(q.left,'N·m'),'گشتاور راست '+unit(q.right,'N·m')].map(t=>'<span>'+t+'</span>').join('')
   readout=[...values,...energies,q.potential,q.motion,s.heat,s.impact]
 }
@@ -122,7 +144,7 @@ function frame(now){
   if(running){
     carry+=clamp((now-last)/1000,0,.15)*(slow?.25:1)
     last=now
-    while(carry>=dt){step(plan,s,target);carry-=dt}
+    while(carry>=dt && s.t<stopTime-1e-9){step(plan,s,target);carry-=dt}
     update()
   }
   requestAnimationFrame(frame)
@@ -139,7 +161,8 @@ const sliders=[
   ['geometry','x','جای بار',0,2,.05,'m'],
   ['geometry','pivot','جای تکیه‌گاه',.1,1.9,.05,'m'],
   ['geometry','effort','جای نیروی محرک',0,2,.05,'m'],
-  ['efforts','force','نیروی عمودی',-400,400,1,'N'],
+  ['efforts','force','نیروی محرک',-400,400,1,'N'],
+  ['efforts','direction','زاویه از قائم به راست',-90,90,1,'°'],
   ['efforts','hanging','جرم آویز',1,30,.5,'kg'],
   ['axle','beam','جرم میله',0,10,.5,'kg'],
   ['axle','static','حد اصطکاک ایستایی',0,20,.5,'N·m'],
@@ -189,6 +212,10 @@ function sync(){
   $('ideal').classList.toggle('active',plan.ideal)
   $('ideal').setAttribute('aria-pressed',plan.ideal)
   $('handTip').hidden=plan.drive!=='hand'
+  $('parallelBox').hidden=game||plan.drive!=='force'
+  $('parallel').checked=!!plan.parallel
+  $('hingedBox').hidden=game||plan.drive!=='mass'
+  $('hinged').checked=!!plan.hinged
   $('undo').disabled=!undo.length
   $('remove').disabled=plan.loads.length===1
   $('add').disabled=plan.loads.length>=4
@@ -202,14 +229,14 @@ function sync(){
   for(const [parent,id,name,min,max,stepSize,u] of sliders){
     const slider=$(id),ideal=parent==='axle'&&plan.ideal
     slider.disabled=ideal||game&&![['hanging'],['effort','x'],['force']][level].includes(id)
-    $(id+'Box').hidden=parent==='efforts'&&id!==(plan.drive==='mass'?'hanging':plan.drive==='force'?'force':'')||mystery()&&id==='m'
+    $(id+'Box').hidden=id==='direction'?(game||plan.drive!=='force'||plan.parallel):parent==='efforts'&&id!==(plan.drive==='mass'?'hanging':plan.drive==='force'?'force':'')||mystery()&&id==='m'
     slider.min=id==='force'&&game?0:min
     slider.max=id==='force'&&game?(level===1?40:80):max
-    const v=ideal?0:id==='m'||id==='x'?load()[id]:plan[id]
+    const v=ideal?0:id==='m'||id==='x'?load()[id]:plan[id]??0
     slider.value=v
     const fraction=(v-slider.min)/(slider.max-slider.min)*100
     slider.style.background='linear-gradient(to right,#2464ed '+fraction+'%,#dae4f1 0)'
-    $(id+'V').textContent=(id==='force'&&v?(v>0?'↓ ':'↑ '):'')+fa(id==='force'?Math.abs(v):v)+' '+u
+    $(id+'V').textContent=(id==='force'&&v?heading(mechanics(plan,s)):'')+fa(id==='force'?Math.abs(v):v)+' '+u
     slider.setAttribute('aria-valuetext',$(id+'V').textContent)
   }
   playback()
@@ -224,6 +251,7 @@ $('reset').onclick=reset
 function switchMode(id,i=0){
   mode=id;selected=0;undo=[];drag=null
   if(id==='game'){
+    gravity=9.8;stopTime=Infinity;meterDigits=null
     level=i
     plan=challenge(i)
     $('question').textContent=[
@@ -249,6 +277,7 @@ Array.from($('types').children).forEach((el,i)=>{
 })
 Array.from($('drives').children).forEach((el,i)=>el.onclick=()=>{snapshot();plan.drive=drives[i];reset()})
 Array.from($('levels').children).forEach((el,i)=>el.onclick=()=>switchMode('game',i))
+for(const id of ['parallel','hinged'])$(id).onchange=()=>{snapshot();plan[id]=$(id).checked;reset()}
 $('ideal').onclick=()=>{snapshot();plan.ideal=!plan.ideal;reset()}
 $('next').onclick=()=>switchMode('game',(level+1)%3)
 const latin=t=>t.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace('٫','.')
@@ -298,7 +327,7 @@ $('restore').onclick=()=>{
     const p=JSON.parse(localStorage.leverPlan)
     if(!valid(p)||!p.loads.length||p.loads.length>4||!drives.includes(p.drive)||
       !p.loads.every(l=>l.m>=1&&l.m<=30)||!Number.isFinite(mechanics(p,initial()).net))throw Error()
-    snapshot();plan=p;selected=0;reset()
+    snapshot();plan={direction:0,parallel:false,hinged:false,...p};selected=0;reset()
   }catch{notice('طرح معتبر پیدا نشد.')}
 }
 const position=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform($('scene').getScreenCTM().inverse())
@@ -341,7 +370,7 @@ $('close').onclick=()=>$('modal').close()
 $('help').onclick=()=>show(`<h2>از کجا شروع کنم؟</h2>جای بار و دستهٔ نارنجی را از سر چپ میله بخوان. بازو فاصله تا تکیه‌گاه است. برای نیروی رو به بالا، لغزندهٔ نیرو را به چپ ببر. در حالت دست، دسته را عمودی بکش. با رها کردن، نیروی دست صفر می‌شود.
 <p>تغییر تنظیم‌ها آزمایش را از حالت افقی آغاز می‌کند. در ساخت آزاد، بارها را لمس کن تا جرمشان را تغییر بدهی. فاصلهٔ دو قطعه دست‌کم ۰٫۳ متر و فاصلهٔ آن‌ها تا محور دست‌کم ۰٫۱۵ متر است.</p>
 «تثبیت اعداد» فقط خوانش‌ها را نگه می‌دارد. «ثبت داده» همان خوانش‌ها را به گزارش اضافه می‌کند. برای کندنمایی روی ۱× بزن.`)
-$('theory').onclick=()=>show(`<h2>چرا میله می‌چرخد؟</h2>گشتاور هر نیروی عمودی برابر نیرو ضرب در فاصلهٔ افقی تا محور است. ساعت‌گرد مثبت است. پیکان بنفش وزن میله و پیکان‌های خمیده جهت گشتاور هر سمت را نشان می‌دهند.
+$('theory').onclick=()=>show(`<h2>چرا میله می‌چرخد؟</h2>گشتاور برابر نیرو ضرب در فاصلهٔ عمود از محور تا خط اثر است. خط‌چین نارنجی امتداد نیرو و خط‌چین آبی این فاصله را نشان می‌دهد. در امتداد میله، این فاصله و گشتاور محرک صفر است. ساعت‌گرد مثبت است. پیکان بنفش وزن میله و پیکان‌های خمیده جهت گشتاور هر سمت را نشان می‌دهند.
 <p>اگر تکیه‌گاه وسط باشد، اهرم نوع اول است. در نوع دوم بار و در نوع سوم نیرو بین دو نقطهٔ دیگر است. مزیت هندسی برای بار اول برابر نسبت طول بازوی نیرو به بازوی بار است.</p>
 در مدل ایده‌آل میله بی‌جرم و محور بدون اصطکاک است. تا حد ایستایی، محور حرکت نمی‌کند. پس از شروع حرکت، اصطکاک جنبشی در خلاف جهت چرخش عمل می‌کند. در ۲۰ درجه میله بدون جهش می‌ایستد.
 <p>نیروسنج اندازه و جهت نیروی اعمالی را نشان می‌دهد. برای آویز، این نیرو وزن آویز است و جرمش در لختی منظور می‌شود. کار ورودی از جابه‌جایی عمودی نقطهٔ نیرو و کار مفید از تغییر انرژی پتانسیل بارها به دست می‌آید. اگر میله خودش انرژی بدهد یا بارها پایین بروند، بازده ساده نمایش داده نمی‌شود.</p>
@@ -349,13 +378,13 @@ $('theory').onclick=()=>show(`<h2>چرا میله می‌چرخد؟</h2>گشتا
 let rows=[]
 try{rows=JSON.parse(localStorage.leverRows||'[]')}catch{}
 function report(save){
-  const values=readout.slice()
+  const values=[...readout,gravity]
   if(save){
     rows.push(values)
     try{localStorage.leverRows=JSON.stringify(rows)}catch{notice('گزارش فقط تا بستن صفحه می‌ماند.')}
   }
-  const names=[...meters,...energyNames,'تغییر پتانسیل','انرژی جنبشی','اتلاف محور','اتلاف برخورد']
-  const allUnits=[...units,'J','J','J','٪','J','J','J','J']
+  const names=[...meters,...energyNames,'تغییر پتانسیل','انرژی جنبشی','اتلاف محور','اتلاف برخورد','شتاب گرانش']
+  const allUnits=[...units,'J','J','J','٪','J','J','J','J','m/s²']
   show('<h2>گزارش آزمایش</h2>'+(save?'مشاهده ثبت شد. ':'')+
     'کار ورودی برابر مجموع تغییر انرژی پتانسیل، انرژی جنبشی و اتلاف است.'+
     '<table><tr><th>کمیت</th><th>اکنون</th>'+rows.map((r,i)=>'<th>ثبت '+fa(i+1)+'</th>').join('')+'</tr>'+
@@ -367,10 +396,11 @@ $('watch').onclick=()=>{
   run(false)
   $('cinema').showModal()
   const film=$('lesson')
-  if(!film.hasAttribute('src'))return
-  film.onloadedmetadata=()=>{film.hidden=false;$('soon').hidden=true}
+  film.hidden=false
+  $('soon').hidden=true
   film.onerror=()=>{film.hidden=true;$('soon').hidden=false}
-  film.play().catch(()=>{})
+  if(film.error)film.load()
+  film.play().catch(()=>{if(film.error)film.onerror()})
 }
 $('exitFilm').onclick=()=>$('cinema').close()
 $('cinema').onclose=()=>$('lesson').pause()

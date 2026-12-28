@@ -10,13 +10,13 @@ Array.from($('types').children).forEach((el,i)=>{
  el.onclick=()=>{if(k!==n){n=k;reset()}}
 })
 let frozen=false,lastMeter=-Infinity
-const meterFormats=[1,2].map(d=>new Intl.NumberFormat('fa-IR',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:false}))
+const meterFormats=[0,1,2,3,4].map(d=>new Intl.NumberFormat('fa-IR',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:false}))
 function refreshMeters(force=false){
  const now=performance.now()
  if(!running)frozen=false
  if(!force&&running&&(frozen||now-lastMeter<500))return
  lastMeter=running?now:-Infinity
- const fmt=meterFormats[running&&!frozen?0:1]
+ const fmt=meterFormats[meterDigits??(running&&!frozen?1:2)]
  $('freeze').disabled=!running
  $('freeze').setAttribute('aria-pressed',String(frozen))
  $('freeze').textContent=frozen?'نمایش زنده':'تثبیت اعداد'
@@ -29,7 +29,7 @@ function refreshMeters(force=false){
   $('vb').textContent=speedOf(bodies[1])
  }else{
   const v=fmt.format(Math.abs(s.v))
-  $('va').textContent=(Math.abs(s.v)>=(running&&!frozen?.05:.005)?(s.v>0?'↑ ':'↓ '):'')+v
+  $('va').textContent=(Math.abs(s.v)>=(.5*10**-(meterDigits??(running&&!frozen?1:2)))?(s.v>0?'↑ ':'↓ '):'')+v
  }
 }
 $('freeze').onclick=()=>{frozen=!frozen;refreshMeters(true);recordMotion();charts.draw()}
@@ -37,13 +37,7 @@ function recordMotion(){
  if(!charts.due(s.t))return
  if(flex){
   const ends=bodies.slice(0,2)
-  let kinetic=0,potential=0
-  bodies.forEach((b,i)=>{
-   // The cable solver stores translational and rim speeds in cm/s.
-   const mass=Math.max(.1,massOf(b))
-   kinetic+=(mass*(b.vx*b.vx+b.vy*b.vy)/2+(b.side?pulley*b.w*b.w/4:0))/10000
-   potential+=mass*g*(initial.bodies[i].y-b.y)/100
-  })
+  const {kinetic,potential}=flexEnergy()
   charts.record(s.t,['سر اول','سر دوم'],ends.map(b=>-b.vy/100),
    ends.map((b,i)=>(initial.bodies[i].y-b.y)/100),kinetic,potential)
  }else{
@@ -53,6 +47,7 @@ function recordMotion(){
 }
 function update(){
  recordMotion()
+ window.classFrame?.()
  if(flex)return paintFlex()
  $('aim').hidden=!playing
  if(playing){
@@ -62,7 +57,7 @@ function update(){
  }
  $('state').textContent=dragging?.kind==='hand'?'کشش مستقیم':dragging?.kind==='pull'?'کشش دستی':running?(s.v>0?'صعود':s.v<0?'فرود':'ساکن'):s.t||s.y?'مکث':'آمادهٔ اجرا'
  refreshMeters()
- $('readings').innerHTML=[['مزیت ایده‌آل',building?mechanics(s.y).ratio:n,''],['آستانهٔ صعود',model(m,n).up,'N'],['ارتفاع بار',s.y,'m'],['طناب جمع‌شده',(building?takeup(s.y):s.y*n),'m']].map(([t,x,u])=>'<div>'+t+'<b>'+fa(x,3)+' <small>'+u+'</small></b></div>').join('')
+ $('readings').innerHTML=[['مزیت ایده‌آل',building?mechanics(s.y).ratio:n,''],['آستانهٔ صعود',model(m,n).up,'N'],['ارتفاع بار',s.y,'m'],['طناب جمع‌شده',(building?takeup(s.y):s.y*n),'m']].map(([t,x,u])=>'<div>'+t+'<b>'+fa(x,meterDigits??3)+' <small>'+u+'</small></b></div>').join('')
  draw()
 }
 function controls(){
@@ -101,8 +96,9 @@ function mission(msg=''){
  }
 }
 function mode(game){
+ if(game){g=9.8;stopTime=Infinity;meterDigits=null}
  setBuilder(false);speed=game?.25:1;$('slow').textContent=game?'¼×':'۱×';$('slow').classList.toggle('active',game)
- pulley=torque=0;blocks=game?[]:[5,10];direct=!game;playing=game;let [mass,max]=tasks[level];m=game?mass:20;n=game?1:4;F=game?0:55
+ pulley=torque=breakaway=0;blocks=game?[]:[5,10];direct=!game;playing=game;let [mass,max]=tasks[level];m=game?mass:20;n=game?1:4;F=game?0:55
  $('force').max=game?max:600;$('cap').textContent=fa(+$('force').max);reset()
 }
 $('game').onclick=()=>{if(!playing)mode(true)}
@@ -116,6 +112,7 @@ $('vectors').onclick=()=>{vectorsOn=!vectorsOn;controls()}
 function tick(){
  if(!running)return
  let now=performance.now(),dt=speed*(now-last)/1000;last=now
+ dt=Math.min(dt,Math.max(0,stopTime-s.t-(flex?carry:0)))
  const was=s.y
  if(flex){stepFlex(dt);update();return}
  if(building)integrateBench(dt);else advance(s,dt,m,F,n)
@@ -158,18 +155,18 @@ $('help').onclick=()=>building?benchHelp():show(`<h2>آزمایش با دست</h
 <p>کفهٔ خالی ۵ کیلوگرم است. وزنه‌ها را از سینی روی کفه بکش یا رویشان بزن. وزنه‌های هم‌جرم به صورت گروهی با علامت ضرب دیده می‌شوند. برای عوض کردن جای دو گروه، یکی را روی دیگری بکش. برای برداشتن یک وزنه، وزنهٔ روی کفه را بیرون بکش یا لمس کن. برای تعیین ارتفاع شروع، بدنهٔ کفه را بالا بکش. تغییر بار، آرایش یا مشخصات قرقره آزمایش تازه‌ای آغاز می‌کند.</p>دکمهٔ ۱× سرعت پخش را به یک‌چهارم می‌رساند. در مأموریت‌ها جرم و اصطکاک قفل‌اند. با کمترین تعداد رشتهٔ ممکن بار را به نوار سبز برسان و دکمهٔ مکث را بزن. هر مرحله ۱۰۰ امتیاز دارد.`)
 $('theory').onclick=()=>{if(building)return benchHelp();let p=model(m,n);show(`<h2>از کشش تا حرکت</h2>وزن بار و قرقره‌های متحرک با هم ${fa(p.M*g)} نیوتن است. در حالت ایده‌آل هر یک از n رشته با نیروی F می‌کشد. قرقرهٔ بالایی در آرایش متحرک فقط جهت کشش را عوض می‌کند و در مدل غیرایده‌آل لختی و اصطکاک هم دارد.
 <p>در ارتفاع میانی، بار ساکن با کشش بین ${fa(p.down,3)} و ${fa(p.up,3)} نیوتن ساکن می‌ماند. برای صعود از سکون از حد بالا عبور کن. آبی برآیند کشش‌های بالابر و قرمز وزن کل متحرک است.</p>
-<details><summary>معادلات و فرض‌های مدل</summary>طناب بی‌جرم، بدون لغزش و کش‌نیامدنی است. هر قرقره دیسک یکنواختی با شعاع ۰٫۳ متر و جرم q است. سرعت زاویه‌ای قرقرهٔ شمارهٔ k از سمت تکیه‌گاه، k برابر سرعت بار تقسیم بر شعاع است. M جرم متحرک و τ گشتاور مقاوم هر محور است. حد اصطکاک ایستایی و اصطکاک جنبشی برابر فرض شده‌اند.
+<details><summary>معادلات و فرض‌های مدل</summary>طناب بی‌جرم، بدون لغزش و کش‌نیامدنی است. هر قرقره دیسک یکنواختی با شعاع ۰٫۳ متر و جرم q است. سرعت زاویه‌ای قرقرهٔ شمارهٔ k از سمت تکیه‌گاه، k برابر سرعت بار تقسیم بر شعاع است. M جرم متحرک و τ گشتاور مقاوم هر محور است. برای آغاز حرکت از حد ایستایی استفاده می‌کنیم. پس از حرکت، گشتاور جنبشی مانع چرخش است.
 <p dir="ltr">I = qR²/2<br>Mᵉ = M + (q/2) Σk²<br>D = (τ/R) Σk<br>Mᵉ a = nF − Mg − D sign(v)<br>ΔL = n Δh</p>جمع از ۱ تا n است. برخورد با دو انتهای مسیر کاملاً ناکشسان است. کار ورودی برابر تغییر انرژی پتانسیل و جنبشی به‌علاوهٔ اتلاف است. ابعاد و مسیر خروجی وینچ شماتیک‌اند.</details>`)}
 function report(saved=false){
  const p=model(m,n)
  const energy=[['کار ورودی',s.work],['تغییر پتانسیل',p.M*g*(s.y-s.start)],['جنبشی',.5*p.inertia*s.v*s.v],['اتلاف',s.loss]]
  const balance='<div class="energies">'+energy.map(([k,v])=>'<div>'+k+'<b dir="ltr">'+fa(v,3)+' J</b></div>').join('')+'</div>'
- show('<h2>گزارش آزمایش</h2>'+balance+(saved?'مشاهده ثبت شد. ':'')+'برای یک جرم ثابت، آستانهٔ صعود و طول طناب لازم برای یک متر صعود را مقایسه کن.'+(rows.length?'<table><tr>'+['نوع','بار kg','کشش N','آستانه N','ارتفاع m','طناب m','قرقره kg','محور N·m'].map(t=>'<th>'+t+'</th>').join('')+'</tr>'+rows.map(r=>'<tr><td>'+names[r[0]]+'</td>'+[...r.slice(1,6),r[12]||0,r[13]||0].map(x=>'<td>'+fa(x,3)+'</td>').join('')+'</tr>').join('')+'</table><br><button id="csv">دریافت جدول کامل CSV</button>':'<p>هنوز داده‌ای ثبت نکردی.</p>'))
+ show('<h2>گزارش آزمایش</h2>'+balance+(saved?'مشاهده ثبت شد. ':'')+'برای یک جرم ثابت، آستانهٔ صعود و طول طناب لازم برای یک متر صعود را مقایسه کن.'+(rows.length?'<table><tr>'+['نوع','بار kg','کشش N','آستانه N','ارتفاع m','طناب m','قرقره kg','محور N·m','g m/s²'].map(t=>'<th>'+t+'</th>').join('')+'</tr>'+rows.map(r=>'<tr><td>'+names[r[0]]+'</td>'+[...r.slice(1,6),r[12]||0,r[13]||0,r[16]??9.8].map(x=>'<td>'+fa(x,3)+'</td>').join('')+'</tr>').join('')+'</table><br><button id="csv">دریافت جدول کامل CSV</button>':'<p>هنوز داده‌ای ثبت نکردی.</p>'))
  if(rows.length)$('csv').onclick=()=>{
- let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeffمزیت,جرم kg,کشش N,آستانه N,ارتفاع m,طناب m,زمان s,سرعت m/s,کار ورودی J,پتانسیل J,جنبشی J,اتلاف J,جرم هر قرقره kg,اصطکاک Nm,ارتفاع اولیه m\n'+rows.map(r=>r.map(x=>+x.toFixed(6)).join(',')).join('\n')],{type:'text/csv'}));a.download='pulley.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeffمزیت,جرم kg,کشش N,آستانه N,ارتفاع m,طناب m,زمان s,سرعت m/s,کار ورودی J,پتانسیل J,جنبشی J,اتلاف J,جرم هر قرقره kg,جنبشی Nm,ارتفاع اولیه m,ایستایی Nm,g m/s²\n'+rows.map(r=>r.map(x=>+x.toFixed(6)).join(',')).join('\n')],{type:'text/csv'}));a.download='pulley.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
  }
 }
-$('save').onclick=()=>{pause();rows.push([n,m,F,model(m,n).up,s.y,(building?takeup(s.y):s.y*n),s.t,s.v,s.work,model(m,n).M*g*s.y,model(m,n).inertia*s.v*s.v/2,s.loss,pulley,torque,s.start]);try{localStorage.pulleyRows=JSON.stringify(rows)}catch{}report(true)}
+$('save').onclick=()=>{pause();rows.push([n,m,F,model(m,n).up,s.y,(building?takeup(s.y):s.y*n),s.t,s.v,s.work,model(m,n).M*g*(s.y-s.start),model(m,n).inertia*s.v*s.v/2,s.loss,pulley,torque,s.start,staticTorque(),g]);try{localStorage.pulleyRows=JSON.stringify(rows)}catch{}report(true)}
 $('notes').onclick=()=>report()
 
 const palette={1:'#69778f',5:'#7254cf',10:'#1764c5',20:'#bd4b36'}
@@ -184,17 +181,20 @@ function syncLab(){
  $('hand').disabled=playing
  $('method').hidden=playing||flex
  $('pmv').textContent=fa(pulley)+' kg';$('frv').textContent=fa(torque)+' N·m'
- for(let id of ['pm','friction','ideal'])$(id).disabled=playing
- $('ideal').classList.toggle('active',!pulley&&!torque)
- $('summary').textContent=torque||pulley?'قرقرهٔ دیسکی با شعاع ۳۰ سانتی‌متر':'مدل ایده‌آل'
+  $('staticF').value=staticTorque();$('staticFV').textContent=fa(staticTorque())+' N·m'
+ for(const [id,unit] of [['staticF','نیوتن متر'],['friction','نیوتن متر'],['pm','کیلوگرم'],['force','نیوتن']])$(id).setAttribute('aria-valuetext',fa(+$(id).value,3)+' '+unit)
+ for(let id of ['pm','friction','staticF','ideal'])$(id).disabled=playing
+ $('ideal').classList.toggle('active',!pulley&&!staticTorque())
+ $('summary').textContent=staticTorque()||pulley?'قرقرهٔ دیسکی با شعاع ۳۰ سانتی‌متر':'مدل ایده‌آل'
  $('dock').classList.toggle('locked',playing)
  $('less').disabled=playing||m<=5;$('more').disabled=playing||m>=50
  $('scene').classList.toggle('locked',playing)
  $('bins').querySelectorAll('button').forEach(el=>el.disabled=!flex&&(playing||m+(+el.dataset.add)>50))
 }
 $('pm').oninput=e=>{pulley=+e.target.value;reset()}
-$('friction').oninput=e=>{torque=+e.target.value;reset()}
-$('ideal').onclick=()=>{pulley=torque=0;reset()}
+$('friction').oninput=e=>{torque=+e.target.value;breakaway=staticTorque();reset()}
+$('staticF').oninput=e=>{breakaway=+e.target.value;torque=Math.min(torque,breakaway);flex?configure():reset()}
+$('ideal').onclick=()=>{pulley=torque=breakaway=0;reset()}
 $('slow').onclick=()=>{tick();speed=speed===1?.25:1;$('slow').textContent=speed===1?'۱×':'¼×';$('slow').classList.toggle('active',speed!==1)}
 function setCargo(list){
  if(playing)return
@@ -230,7 +230,7 @@ function startDrag(e){
  if(kind==='hand'){
   dragging.origin=gripY;dragging.at=performance.now();dragging.speed=0
   
-  s.loss+=model(m,n).inertia*s.v*s.v/2;s.v=0
+  const hit=model(m,n).inertia*s.v*s.v/2;s.impact=(s.impact||0)+hit;s.loss+=hit;s.v=0
   F=+model(m,n).up.toFixed(3);controls()
  }else if(kind==='pull'){
   dragging.offset=178*Math.sqrt(F/+$('force').max)
@@ -251,11 +251,11 @@ function moveDrag(e){
   const next=building?invert(takeup(d.initial)+displacement/100):Math.max(0,Math.min(H,d.initial+displacement/(100*n)))
   const dh=next-s.y
   if(!dh)return
-  if(dh<0&&p.down===0)return notice("اصطکاک مانع پایین آمدن بار است")
+  if(dh<0&&p.M*g<=p.drag)return notice("اصطکاک مانع پایین آمدن بار است")
   const now=performance.now()
   d.speed=.55*d.speed+.45*Math.max(-3,Math.min(3,dh*1000/Math.max(8,now-d.at)))
   d.at=now
-  const applied=dh>0?p.up:p.down
+  const applied=(p.M*g+Math.sign(dh)*p.drag)/(building?p.ratio:n)
   F=+applied.toFixed(3);s.work+=p.M*g*dh+Math.abs(dh)*p.drag;s.loss+=Math.abs(dh)*p.drag
   s.y=next;gripY=d.origin+(building?takeup(next)-takeup(d.initial):(next-d.initial)*n)*100*c
   controls()

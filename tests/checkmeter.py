@@ -5,7 +5,8 @@ with sync_playwright() as pw:
  b=pw.chromium.launch(channel='chrome')
  t=b.new_page(viewport=dict(width=1366,height=850))
  t.set_default_timeout(3000)
- t.on('pageerror',lambda e: print(e))
+ errors=[]
+ t.on('pageerror',lambda e: errors.append(str(e)))
  t.goto(Path('Niroogah.html').resolve().as_uri())
  t.click('#play')
  t.wait_for_timeout(570)
@@ -27,4 +28,5 @@ with sync_playwright() as pw:
  print(t.evaluate('document.body.scrollWidth'))
  t.click('#play')
  print(t.inner_text('#meters'))
+ assert not errors,errors
  b.close()

@@ -19,13 +19,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Assemble runtime-only site
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Assemble and check public files
+        run: python build.py --site
+      - name: Check both classrooms in Chrome
         run: |
-          mkdir -p _site/film
-          cp lever.html lever.js lever-scene.js icons.js charts.js _site/
-          cp index.html style.css font.woff2 OFL.txt physics.js scene.js builder.js swing.js app.js _site/
-          cp film/Jargheh-v2.mp4 _site/film/
-          if [ -f film/Jargheh-lever.mp4 ]; then cp film/Jargheh-lever.mp4 _site/film/; fi
+          python -m pip install playwright
+          python -m playwright install --with-deps chrome
+          python tests/suite.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

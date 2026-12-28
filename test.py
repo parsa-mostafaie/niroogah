@@ -4,7 +4,8 @@ Path('review').mkdir(exist_ok=True)
 with sync_playwright() as p:
  b=p.chromium.launch(channel='chrome')
  t=b.new_page(viewport=dict(width=1366,height=850))
- t.on('pageerror',lambda e: print(str(e)))
+ errors=[]
+ t.on('pageerror',lambda e: errors.append(str(e)))
  t.goto(Path('Niroogah.html').resolve().as_uri())
  t.wait_for_timeout(450)
  t.screenshot(path='review/ui.jpg')
@@ -28,4 +29,5 @@ with sync_playwright() as p:
  if(!win)throw Error('mission '+i)
  $('next').click()
  }return 'missions OK'}'''))
+ assert not errors,errors
  b.close()

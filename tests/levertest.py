@@ -96,7 +96,7 @@ with sync_playwright() as pw:
         page.click('#reset')
         page.click('#play')
         page.click('#watch')
-        assert page.evaluate('!running && cinema.open && !soon.hidden && lesson.hidden')
+        page.wait_for_function('!running && cinema.open && soon.hidden && !lesson.hidden && lesson.currentTime>0 && !lesson.error')
         page.click('#exitFilm')
         for i in [2,3,1]:
             page.click(f'#types button:nth-child({i})')

@@ -1,5 +1,6 @@
 <!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نیروگاه | آزمایشگاه قرقره‌ها</title>
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#155ee6"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="classroom.css">
 <header><div class="wrap"><strong><svg width="40" height="44" viewBox="0 0 40 44"><path fill="#2063ec" d="M1 12L19 2L38 12V32L19 42L1 32Z"/><path fill="#fff" d="M22 6L9 24H18L16 38L31 18H21Z"/></svg>نیروگاه</strong>
 <nav><button id="free"><i data-i="lab"></i>آزمایشگاه</button><button id="build">ساخت آزاد</button><button id="game"><i data-i="target"></i>مأموریت‌ها</button><a class="other" href="lever.html">اهرم‌ها</a></nav>
 <div class="row"><button id="notes"><i data-i="book"></i>گزارش آزمایش</button><button id="help" aria-label="راهنما"><i data-i="help"></i></button></div></div></header>
@@ -14,10 +15,15 @@
 <div class="seg"><button id="twins">دو وزنه</button><button id="multi">دو متحرک</button><button id="pend">آونگ</button></div>
 <div class="row"><label for="bodyMass" id="which"></label><output id="kg"></output></div><input id="bodyMass" type="range" min="0" max="50" step="1">
 <div class="row"><label for="extra">طناب اضافه</label><output id="cm"></output></div><input id="extra" type="range" min="0" max="150" value="0">
+<details id="ropeLab"><summary>طناب واقعی</summary>
+<label for="ropeMass">جرم طناب<output id="ropeKG"></output></label><input type="range" id="ropeMass" min="0" max="4" step=".1" value="0">
+<label for="stretch">نرمی طناب<output id="stretchV"></output></label><input type="range" id="stretch" min="0" max="10" step=".5" value="0">
+<small>مدل تقریبی با نیمی از جرم طناب در هر سر. نرمی، کشیدگی کل بر حسب سانتی‌متر زیر کشش ۱۰۰ نیوتن است. صفر یعنی بدون کشش طولی.</small></details>
 </div><div id="drive"><label for="force">نیروی کشش <span class="exact"><input id="exact" type="number" step="0.001" min="0" max="600" aria-label="نیروی دقیق به نیوتن"> نیوتن</span></label><input id="force" type="range" min="0" max="600" step=".001" value="55"><small><span>۰</span><span id="cap">۶۰۰</span></small>
 </div><div class="pair"><b>ویژگی‌های قرقره</b><button id="ideal">حالت ایده‌آل</button></div>
 <label for="pm">جرم هر قرقره<output id="pmv"></output></label><input id="pm" type="range" min="0" max="5" step=".1" value="0">
-<label for="friction">گشتاور اصطکاک هر محور<output id="frv"></output></label><input id="friction" type="range" min="0" max="3" step=".05" value="0">
+<label for="staticF">حد ایستایی محور<output id="staticFV"></output></label><input id="staticF" type="range" min="0" max="3" step=".05" value="0">
+<label for="friction">اصطکاک جنبشی محور<output id="frv"></output></label><input id="friction" type="range" min="0" max="3" step=".05" value="0">
 <div class="toggles"><div class="toggle">نمایش نیروها<button role="switch" aria-label="نمایش نیروها" id="vectors"></button></div>
 <div class="toggle">خط‌کش<button role="switch" aria-label="خط‌کش" id="measure"></button></div>
 </div><div class="row actions"><button id="play"></button><button id="slow" title="حرکت آهسته">۱×</button><button id="reset" title="بازنشانی حرکت"><i data-i="reset"></i></button></div>
@@ -30,10 +36,10 @@
 <button id="aim" hidden></button><div id="method"><button id="hand">کشش مستقیم</button><button id="motor">وینچ</button></div><div class="tag"><u></u><span id="state"></span></div></div>
 <div id="dock"><div><b>وزنه‌ها</b><small>کیلوگرم • بکش روی کفه</small></div><div id="bins"></div><div id="total"><button id="more" aria-label="افزودن یک کیلوگرم">+</button><b id="mv"></b><button id="less" aria-label="برداشتن یک کیلوگرم">−</button></div></div>
 <footer id="readings"></footer></article></section>
-<div class="row foot"><span><span id="summary"></span>　 •　 g = ۹٫۸ m/s²</span><button id="theory">فیزیک آزمایش <i data-i="book"></i></button></div></main><div id="notice" role="status"></div><div id="ghost"></div>
+<div class="row foot"><span><span id="summary"></span><button id="labSettings" aria-expanded="false"><bdi dir="ltr">g = ۹٫۸ m/s²</bdi> · گرانش، دقت و مکث</button></span><button id="theory">فیزیک آزمایش <i data-i="book"></i></button></div></main><div id="notice" role="status"></div><div id="ghost"></div>
 <dialog id="cinema" aria-labelledby="filmTitle">
 <div class="row"><strong id="filmTitle">جرقه و خاموشی شهر</strong><button id="exitFilm" aria-label="بستن فیلم">×</button></div>
 <video id="lesson" controls playsinline preload="none" src="film/Jargheh-v2.mp4" aria-label="داستان قرقره‌ها با زیرنویس فارسی"></video>
 </dialog>
 <dialog id="modal"><button id="close" aria-label="بستن">×</button><div id="body"></div></dialog>
-<script src="icons.js"></script><script src="charts.js"></script><script src="physics.js"></script><script src="scene.js"></script><script src="builder.js"></script><script src="swing.js"></script><script src="app.js"></script></html>
+<script src="icons.js"></script><script src="charts.js"></script><script src="physics.js"></script><script src="scene.js"></script><script src="builder.js"></script><script src="swing.js"></script><script src="app.js"></script><script src="transcripts.js"></script><script src="classroom.js"></script><script src="offline.js"></script></body></html>

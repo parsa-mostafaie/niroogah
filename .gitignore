@@ -1,3 +1,5 @@
 /review/
 __pycache__/
 .venv/
+/film/gemini-lever/
+/_site/

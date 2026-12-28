@@ -4,11 +4,14 @@ const path=(d,c,w=3)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="no
 const txt=(x,y,t,c='#203952',size=16)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" font-weight="800" font-size="${size}" direction="ltr">${t}</text>`
 const steel='#243c56',orange='#ffac19'
 function wheel(x,y,k){
- return `<g transform="translate(${x} ${y})"><circle r="30" fill="#192d45"/><circle r="26" fill="#ffb823" stroke="#e37808" stroke-width="2"/><g class="spin" data-k="${k}">${seq(6,i=>`<g transform="rotate(${i*60})">${rect(-4,12,8,10,'#ca6008',4)}</g>`)}</g><circle r="11" fill="${steel}"/><circle r="6" fill="#d2e3ed"/></g>`
+ return `<g transform="translate(${x} ${y})"><circle r="30" fill="#192d45"/><circle r="26" fill="#ffb823" stroke="#e37808" stroke-width="2"/><circle r="26" fill="url(#lathe)"/><circle r="23" stroke="#fff6c8" stroke-width="1.5" fill="none"/><g class="spin" data-k="${k}">${seq(6,i=>`<g transform="rotate(${i*60})">${rect(-4,12,8,10,'#ca6008',4)}</g>`)}</g><circle r="11" fill="${steel}"/><circle r="8" fill="url(#chrome)"/><path d="M-3 3L3 -3" stroke="#324a65" stroke-width="2"/></g>`
 }
 function background(){
  let cloud=`<g fill="white" opacity=".77"><rect width="146" height="22" rx="12"/><circle cx="40" r="22"/><circle cx="79" cy="-8" r="36"/><circle cx="115" r="17"/></g>`
- return `<defs><pattern id="hazard" width="28" height="20" patternUnits="userSpaceOnUse" patternTransform="skewX(-32)"><rect width="14" height="20" fill="#ffb42b"/></pattern></defs>
+ return `<defs>
+ <radialGradient id="lathe" fx="28%" fy="15%"><stop stop-color="#fff" stop-opacity=".7"/><stop offset=".56" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#561b18" stop-opacity=".42"/></radialGradient>
+ <linearGradient id="chrome" x2=".23" y2="1"><stop stop-color="#ecffff"/><stop offset=".45" stop-color="#99c5da"/><stop offset=".53" stop-color="#547695"/><stop offset="1" stop-color="#cedfee"/></linearGradient>
+ <pattern id="hazard" width="28" height="20" patternUnits="userSpaceOnUse" patternTransform="skewX(-32)"><rect width="14" height="20" fill="#ffb42b"/></pattern></defs>
  <g transform="translate(24 147)">${cloud}</g><g transform="translate(612 104) scale(.8)">${cloud}</g><g transform="translate(514 227) scale(.5)">${cloud}</g>
  <path fill="#d3eaf7" d="M-500 330L15 267 65 292 160 246 380 336 550 268 660 295 793 223 1300 350V480H-500Z"/>
  <g fill="#bcd9ec">${seq(42,i=>rect(i*43-500,325+Math.sin(i*54)*29,41,125,'#bddcec'))}</g>
@@ -51,7 +54,7 @@ function cargo(){
  let x=380-total/2
  return list.map((v,i)=>{
  const count=playing?1:blocks.filter(b=>b===v).length,w=widths[i],h=v>=20?56:v>=10?48:v>=5?40:32,c=palette[v]||'#23578d'
- const part=`<g transform="translate(${x} ${105-h})" ${playing?'':'data-piece="'+blocks.indexOf(v)+'"'}><path d="M${w/2-9} 1v-5q0-6 6-6h6q6 0 6 6v5" stroke="${c}" stroke-width="5" fill="none"/>${rect(0,0,w,h,c,6)}${rect(3,3,w-6,4,'#ffffff56',2)}${rect(1,h-7,w-2,6,'#001c4144',3)}${txt(w/2,h/2+6,(count>1?fa(count)+'×':'')+fa(v),'white',count>1?14:19)}</g>`
+ const part=`<g transform="translate(${x} ${105-h})" ${playing?'':'data-piece="'+blocks.indexOf(v)+'"'}><path d="M${w/2-9} 1v-5q0-6 6-6h6q6 0 6 6v5" stroke="${c}" stroke-width="5" fill="none"/>${rect(0,0,w,h,c,6)}${rect(0,0,w,h,'url(#lathe)',6)}${rect(3,3,w-6,4,'#ffffff56',2)}${rect(1,h-7,w-2,6,'#001c4144',3)}${txt(w/2,h/2+6,(count>1?fa(count)+'×':'')+fa(v),'white',count>1?14:19)}</g>`
  x+=w+4;return part
  }).join('')
 }
@@ -74,7 +77,7 @@ function draw(){
  $('goal').innerHTML=(measureOn?`<path d="M105 ${y+144}H268" stroke="#245eda" stroke-width="2" stroke-dasharray="5 5"/>`:'')+(playing?`<rect x="200" y="${435-target()*100}" width="307" height="20" fill="#079873" opacity=".32"/>\n${txt(239,440-target()*100,'هدف','#005744')}`:'')
  const p=model(m,n),w=p.M*g,drive=n*F-w
  let a=(drive-(Math.sign(s.v)||Math.sign(drive))*p.drag)/p.inertia
- if(!s.v&&Math.abs(drive)<=p.drag)a=0
+ if(!s.v&&Math.abs(drive)<=p.threshold)a=0
  const lift=dragging?.kind==='hand'?w:w+p.M*a,scale=Math.min(.65,83/Math.max(w,lift))
  function arrow(x,val,sign,c){
  const len=sign*val*scale,base=y+103,end=base+len,labelY=base+(sign===1?19:-15)

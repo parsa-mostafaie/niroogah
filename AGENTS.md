@@ -13,21 +13,22 @@ Open `index.html` or `lever.html` directly for development. No server, npm insta
 
 - Both pages load `icons.js` and `charts.js` first. The pulley page then loads physics, scene, builder, swing and app in that order.
 - `lever.html` loads `lever.js` (SI physics and mission conditions) before `lever-scene.js` (SVG, controls, reports, plans and animation). Use clockwise-positive angles, vertical forces positive down, fixed 1/240 s steps and the first load for geometric advantage. Check signed work against potential change, kinetic energy, friction heat and impact losses. The ideal toggle removes beam mass and both friction torques.
-- Add new runtime files to the allowlist in `.github/workflows/pages.yml`. Keep both standalone files outside the Pages artifact.
+- Add new runtime files to the allowlist in build.py (used by .github/workflows/pages.yml). Keep both standalone files outside the Pages artifact.
 
 The scripts share globals. `build.py` matches literal stylesheet and script tags. If you change those tags or add a script, update the build and verify that the standalone file still works offline. Keep the Vazirmatn font and its license (`font.woff2` and `OFL.txt`) together.
 
-## Lever story
+- Gravity is in m/s², a trailing number in shared layouts (legacy default 9.8). Missions reset gravity. Display rounding never changes the solver. The 240 Hz hinged lever clock uses four internal subdivisions per step.
 
-`film/lever-story.md` holds the freeze-game mystery, three anatomical levers, caption cues and future pipeline. Preserve Jargheh (Leda) and the narrator (Puck) from the original lesson. No lever audio or video has been produced. The lever dialog shows a coming-soon message. The build and Pages workflow include `film/Jargheh-lever.mp4` if present. When the video is ready, extend the playback tests and adapt the placeholder check in `tests/levertest.py`. Keep all lever audio caches, timelines and artwork separate from the pulley film.
+## Classroom and films
 
-## Animated pulley lesson
+- The lever film uses selected Flash retakes in retake.py and a voice-driven finale. The final AAC track was reviewed with Gemini audio understanding. The optional three question pauses use transcript cue starts in classroom.js.
 
-The film button opens a native video dialog and pauses the experiment. Keep the matching MP4 path in index.html and build.py. The verified offline build embeds film/Jargheh-v2.mp4 (H.264/AAC, 1280×720, 24 fps, 3035 frames, 126.458 s). Chrome hides the native playback bar after inactivity. It can cover captions temporarily.
-
-- film/story.md covers the concept and credits. film/gemini.py holds v2 lines and styles. Run python film/gemini.py only for changed speech (AvalAI gemini-3.8-flash-lite-tts, requests, key prompt on cache misses). Keep keyed WAVs under film/gemini. The Edge TTS sources, voices.json, takes and v1 MP4 are historical.
-- From the root create review/ if absent. Run python film/score.py (NumPy, SciPy, requests) to build the mix, voices-v2.json and review/timeline-v2.json. film/align.py estimates word times with hand corrections. Recheck edits after a retake and keep captions to 1–3 words.
-- Run python film/render.py (film/film.js, Playwright, Chrome, Pillow) to check review/v2-frames.jpg. Use --cover for film/cover.jpg or --render for review/Jargheh-v2.mp4 (FFmpeg). Inspect decoded frames and listen before promoting a new version. Update filmtest.py duration and seek targets if timing changes.
+- Both labs load charts.js before the lab controller, then transcripts.js and classroom.js. Only the lever lab adds anatomy.js. The online pages use offline.js and sw.js. Generate runtime.js and transcripts.js via build.py, never edit them manually. A new worker waits for old clients to close. Films are opt-in downloads, versioned separately from the shell.
+- The native player pauses the trial. It includes a clickable transcript. Both H.264/AAC stereo masters are 1280×720 at 24 fps. film/Jargheh-lever.mp4 is 3693 frames (153.875 s); film/Jargheh-v2.mp4 is 3081 frames (128.375 s). Keep the filmtest.py expectations in sync. Chrome's native controls may temporarily cover captions.
+- Read persian-motion-video and google-ai-bridge before narration changes. Jargheh = Leda (r), narrator = Puck (n), judge = Charon (j, lever only). Keep both native pitch and character direction. Use the user's .minimax/skills/google-ai-bridge/scripts/tts.mjs via film/retake.py for changed lines only. Pin gemini-3.8-flash-tts for retakes. Keep original Flash-Lite recordings and manifests; do not silently accept a fallback. The private film/gemini-lever cache is needed only for rendering. No API credentials belong in Git.
+- film/lever-cues.txt uses story seconds, role and slash breaks. The clock in lever-timeline.json maps story to playback time. film/gemini.py holds pulley lines; film/align.py selects and trims recordings. Both use the PMV align_fa.py helper on final dry audio. Preserve 1–2 unboxed RTL words, a fixed baseline, exactly one active word during speech, no highlight during gaps. film/studio.js shares puppet, captions and optics. film/foley.py mixes stereo effects under voices.
+- From the root run python film/lever_voice.py then python film/render-lever.py. For pulleys run python film/score.py then python film/render.py and python film/render.py --cover. Examine contact sheets in review/lever-voice and review before adding --render to the rendering commands. Requires NumPy, SciPy, requests, Pillow, ONNX Runtime, Playwright, Chrome and FFmpeg. Validate with PMV media.py check, sheet and listen. Verify cast, speech, mouth timing, force directions, text and the final scene before promotion.
+- After approval run python film/promote-lever.py. For pulleys promote review/Jargheh-v2.mp4, cover.jpg, voices-v2.json and pulley-voice/alignment/aligned.srt (as film/Jargheh-v2.srt) together. Back up old masters outside the distribution. The v1 MP4 and Edge takes are historical.
 
 ## Build and verify
 
@@ -37,20 +38,16 @@ Use Python 3 and installed Google Chrome. If Playwright is missing, run `python 
 
 ```powershell
 $env:PYTHONUTF8 = '1'
-python build.py
-python test.py
-python tests/checkmeter.py
-python tests/swingtest.py
-python tests/filmtest.py
-python tests/levertest.py
-python tests/charttest.py
+python build.py --site
+python tests/suite.py
 git status --short
 ```
 
+- tests/suite.py runs the six original checks, classroomtest.py (both layouts, downloads, models, sharing), offlinetest.py (migration, ranges, offline reload) stability.py (step and display rates) and conditions.py (gravity, timed pause, precision and sharing). Inspect review/*.log on failure.
 - `test.py` checks balance, motion, energy and all three missions. Look for `OK` and `missions OK`.
 - `tests/checkmeter.py` checks freezing and resetting readings. The displayed time should freeze while simulation time advances.
 - `tests/swingtest.py` exercises rope tension, slack, pendulums, dragging and custom builds. Look for `swing passed`.
-- `tests/filmtest.py` checks offline playback, seeking, close and resume at desktop and mobile widths.
+- `tests/filmtest.py` checks both films offline, including seeking, close and resume at desktop and mobile widths.
 
 - `tests/levertest.py` checks torque, inertia, friction thresholds, energy, stops and all three lever missions. Review `review/lever{1366,390}.jpg` and `review/mission{1366,390}.jpg`.
 

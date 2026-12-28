@@ -1,6 +1,8 @@
 """Build the score, dialogue, loudness envelope and absolute cue times."""
 from pathlib import Path
-import numpy as np,json,wave
+import numpy as np,json,wave,sys,subprocess
+from foley import design
+from scipy.signal import resample_poly
 root=Path(__file__).parent
 tmp=Path('review')
 S=24000
@@ -11,11 +13,12 @@ def write(name,a):
 from align import get
 lines=[]
 cursor=int(.29*S); clips=[]
+drydir=tmp/'pulley-voice'
+drydir.mkdir(exist_ok=True)
+plan=[]
 for i in range(36):
  line,a=get(i)
  lines.append(line)
- words=line['words']
- tokens=line['caption'].split()
  # Active-speech level, with gentle limiting for exuberant takes.
  a=a-np.mean(a)
  level=np.sqrt(np.mean(a[np.abs(a)>.012]**2))
@@ -23,11 +26,21 @@ for i in range(36):
  a[:120]*=np.linspace(0,1,120)
  a[-300:]*=np.linspace(1,0,300)
  line.update(start=cursor/S,end=(cursor+len(a))/S)
- line['timing']=[[cursor/S+w[0],cursor/S+w[0]+w[1],t] for w,t in zip(words,tokens)]
- assert all(w[1]<=v[0]+.001 for w,v in zip(line['timing'],line['timing'][1:]))
- assert line['timing'][-1][1]<=line['end']+.01
+ name=f'{i:02}.wav'
+ write('pulley-voice/'+Path(name).stem,a)
+ plan.append(dict(wav=name,speaker=line['speaker'],text=line['caption'],start=cursor/S))
  clips.append((cursor,a,line['speaker']))
  cursor+=len(a)+round(line['gap']*S)
+planpath=drydir/'alignment.json'
+planpath.write_text(json.dumps(plan,ensure_ascii=False),'utf8')
+subprocess.run([sys.executable,'-X','utf8',Path.home()/'.codex/skills/persian-motion-video/scripts/align_fa.py',planpath],check=True)
+captions=json.loads((drydir/'alignment/aligned.json').read_text('utf8'))
+assert all(1<=len(g)<=2 for _,g in captions)
+for l in lines:
+ phrases=[g for sp,g in captions if l['start']-.001<=g[0][0]<l['end']]
+ l['groups']=[len(g) for g in phrases];l['timing']=sum(phrases,[])
+ assert [w for _,_,w in l['timing']]==l['caption'].split()
+ l['words']=[[round(a-l['start'],4),round(b-a,4),w] for a,b,w in l['timing']]
 finale=lines[-1]['end']+.13
 duration=np.ceil((finale+5.25)*24)/24
 speech=np.zeros(round(duration*S))
@@ -78,8 +91,7 @@ for k,midi in enumerate([65,69,72,77,76,72,69,72,70,74,77,81,79,76,72,67,65,69,7
   note(t,170,.26,.12,36)
  else:note(t,0,.14,.08,noise=True)
 for f in [349,440,523,698]:note(finale+4,f,1.15,.079)
-mix=speech+score*.84
-write('mix-v2',mix*.85/max(abs(mix)))
-(tmp/'timeline-v2.json').write_text(json.dumps(dict(lines=lines,finale=finale,env=env.round(3).tolist(),duration=duration),ensure_ascii=False),'utf8')
-(root/'voices-v2.json').write_text(json.dumps(lines,ensure_ascii=False,indent=1),'utf8')
+design(speech,resample_poly(score,2,1)[:,None]*.88,tmp/'mix-v2.wav',lines=lines)
+(tmp/'timeline-v2.json').write_text(json.dumps(dict(lines=lines,captions=captions,finale=finale,env=env.round(3).tolist(),duration=duration),ensure_ascii=False),'utf8')
+(tmp/'voices-v2.json').write_text(json.dumps(lines,ensure_ascii=False,indent=1),'utf8')
 print(duration,[(l['id'],round(l['start'],1)) for l in lines])

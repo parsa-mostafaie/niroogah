@@ -141,6 +141,8 @@ body:not(.swing) #railMode,.swing #swingMode{background:#145bdd;color:white}
 .lever #mission label{margin:0}
 .lever #mission .tools{gap:8px}
 #question{margin:8px 0}
+/* Keep the lever dialogue above native transport controls when space permits. */
+.lever #lesson:not(:fullscreen){height:calc(min(54vw,590.625px) + 60px);object-fit:contain;object-position:top}
 #soon{padding:20px;text-align:center}
 .lever #cinema:has(#lesson[hidden]){width:520px}
 .lever #scene [data-part]{cursor:grab}

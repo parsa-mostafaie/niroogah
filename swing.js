@@ -1,6 +1,17 @@
 // Planar cable solver. Distances are in display units (100 per metre).
 let flex=false,wire=false,bodies=[],order=[],links=[],picked=0,hold=null,initial=null,carry=0,extra=0
 const stepSize=1/240
+let ropeMass=0,stretch=0
+function flexEnergy(){
+ let kinetic=0,potential=0,spring=0
+ bodies.forEach((b,i)=>{
+  const mass=Math.max(.1,massOf(b))
+  kinetic+=(mass*(b.vx**2+b.vy**2)/2+(b.side?pulley*b.w**2/4:0))/10000
+  potential+=mass*g*(initial.bodies[i].y-b.y)/100
+ })
+ if(stretch)links.forEach((l,i)=>{spring+=.5*links.length*(Math.min(0,l.slack)**2-Math.min(0,initial.slack[i])**2)/stretch})
+ return {kinetic,potential:potential+spring,spring}
+}
 function body(x,y,kg,side=0,fixed=false){
  return {x,y,kg,side,fixed,vx:0,vy:0,w:0,angle:0}
 }
@@ -14,7 +25,7 @@ function scenePlan(kind){
  order=bodies.slice(2).map((_,i)=>i+2)
  configure()
 }
-const massOf=b=>b.kg+(b.side?pulley:0)
+const massOf=b=>b.kg+(b.side?pulley:0)+(b===bodies[0]||b===bodies[1]?ropeMass/2:0)
 function tangent(a,b){
  const dx=b.x-a.x,dy=b.y-a.y,d=30*(b.side-a.side)
  const phi=Math.atan2(dy,dx)-Math.asin(clamp(d/Math.max(.0001,Math.hypot(dx,dy)),-1,1))
@@ -26,18 +37,22 @@ function cable(){
  links=chain.slice(1).map((k,i)=>({a:bodies[chain[i]],b:bodies[k],slack:extra/(chain.length-1),imp:0}))
 }
 function snapshot(){
- return structuredClone({bodies,order,extra,pulley,torque,picked,slack:links.map(l=>l.slack)})
+ return structuredClone({bodies,order,extra,pulley,torque,breakaway,ropeMass,stretch,picked,slack:links.map(l=>l.slack)})
 }
 function configure(plan){
  running=false;carry=0
  if(plan){
   const copy=structuredClone(plan)
-  bodies=copy.bodies;order=copy.order;extra=copy.extra;pulley=copy.pulley;torque=copy.torque;picked=copy.picked
+  bodies=copy.bodies;order=copy.order;extra=copy.extra;pulley=copy.pulley;torque=copy.torque;breakaway=copy.breakaway??torque;picked=copy.picked
+  ropeMass=copy.ropeMass??0;stretch=copy.stretch??0
  }
  for(const b of bodies)b.vx=b.vy=b.w=b.angle=0
  cable()
  if(plan?.slack?.length===links.length)links.forEach((l,i)=>l.slack=plan.slack[i])
- initial=snapshot();s.t=0
+ initial=snapshot();s={t:0,heat:0,impact:0,work:0,projection:0}
+ for(const [id,value,unit,name] of [['ropeMass',ropeMass,'kg','ropeKG'],['stretch',stretch,'cm','stretchV']]){
+  $(id).value=value;$(name).textContent=fa(value)+' '+unit;$(id).setAttribute('aria-valuetext',$(name).textContent)
+ }
  controls()
 }
 function resetFlex(){wire=false;hold=null;configure(initial)}
@@ -48,17 +63,21 @@ function impulse(l,d){
 }
 function substep(dt){
  const contacts=[]
+ const before=flexEnergy(),loss0=s.heat,work0=s.work
+ let contact=false
  for(const b of bodies){
   const hand=hold?.moving&&hold.body===b&&!hold.add&&!hold.wire
   b.inv=b.fixed?0:1/Math.max(.1,massOf(b))
   b.rot=b.side?2/pulley:0 // w is surface speed along the routed rope
-  b.brake=0
+  b.brake=0;b.oldW=b.w;b.sliding=Math.abs(b.w)>1e-6
   b.r=b.side?30:b.fixed?11:25
   b.bottom=b.side&&b.kg?68:b.r
+  const oldV=b.vx**2+b.vy**2
   if(hand){
    // A finite mouse servo lets the rope and contacts resist the hand.
    b.vx+=.32*(clamp((hold.x-b.x)*42,-540,540)-b.vx)
    b.vy+=.32*(clamp((hold.y-b.y)*42,-540,540)-b.vy)
+   if(b.inv)s.work+=((b.vx**2+b.vy**2-oldV)/2-g*100*b.vy*dt)/(b.inv*10000)
   }else if(!b.inv)b.vx=b.vy=0
   else b.vy+=g*100*dt
  }
@@ -72,29 +91,39 @@ function substep(dt){
  for(const l of links){
   const {a,b}=l
   l.t=tangent(a,b);l.den=a.inv+b.inv+a.rot+b.rot
-  l.bias=Math.max(-120,l.slack/dt)
+  // Implicit Hooke law per span. Series compliance is the selected total.
+  l.soft=stretch/(10000*links.length*dt*dt)
+  l.bias=stretch?l.slack/dt:Math.max(-120,l.slack/dt)
   l.imp=l.slack>.01?0:l.imp*.9
   impulse(l,l.imp)
  }
  // Unilateral impulses. A slack span cannot push. Axle friction is bounded
  // by its torque, including the static case at zero angular speed.
- const cap=torque*100/R*dt
- for(let k=0;k<48;k++){
+ const cap=torque*100/R*dt,holdCap=staticTorque()*100/R*dt
+ // Resolve sticking first. Only switch to kinetic friction if the fully
+ // coupled sticking solution still has nonzero rim speed at the static limit.
+ const iterations=holdCap>cap?144:48
+ for(let k=0;k<iterations;k++){
+  if(k===96)for(const b of bodies)if(b.rot&&Math.abs(b.w)>.00001)b.sliding=true
   for(const l of links){
    const {a,b,t,den}=l
    if(!den)continue
    const rate=(b.vx-a.vx)*t.u+(b.vy-a.vy)*t.v+b.w-a.w
    const old=l.imp
-   l.imp=clamp(old+(rate-l.bias)/den,0,20000)
+   l.imp=clamp(old+(rate-l.bias-l.soft*old)/(den+l.soft),0,20000)
    impulse(l,l.imp-old)
   }
   for(const b of bodies){
-   if(b.rot&&cap){
-    const was=b.brake;b.brake=clamp(was-b.w/b.rot,-cap,cap);b.w+=b.rot*(b.brake-was)
+   if(b.rot&&holdCap){
+    const was=b.brake,required=was-b.w/b.rot
+    const bound=b.sliding?cap:holdCap
+    b.brake=clamp(required,-bound,bound);b.w+=b.rot*(b.brake-was)
    }
    if(!b.inv)continue
+   const vx=b.vx,vy=b.vy
    b.vy=clamp(b.vy,(b.r+5-b.y)/dt,(445-b.bottom-b.y)/dt)
    b.vx=clamp(b.vx,(b.r-b.x)/dt,(800-b.r-b.x)/dt)
+   if(vx!==b.vx||vy!==b.vy)contact=true
   }
   for(const c of contacts){
    const {a,b,u,v}=c
@@ -105,6 +134,7 @@ function substep(dt){
   }
  }
  for(const b of bodies){
+  s.heat+=Math.max(0,-b.brake*(b.oldW+b.w)/20000)
   b.x+=b.vx*dt;b.y+=b.vy*dt;b.angle+=b.side*b.w*dt/30
   if(b.y>=445-b.bottom-.001)b.vx*=Math.exp(-5*dt)
  }
@@ -113,11 +143,15 @@ function substep(dt){
   const turn=Math.atan2(Math.sin(q.phi-t.phi),Math.cos(q.phi-t.phi))
   l.slack-=q.len-t.len-t.d*turn+(b.w-a.w)*dt
  }
+ const after=flexEnergy()
+ const lost=s.work-work0+before.kinetic+before.potential-after.kinetic-after.potential-(s.heat-loss0)
+ if((contact||contacts.some(c=>c.imp))&&lost>0)s.impact+=lost
+ else s.projection+=lost
  s.t+=dt
 }
 function stepFlex(dt){
  carry+=Math.min(.15,dt)
- while(carry>=stepSize){substep(stepSize);carry-=stepSize}
+ while(carry+1e-12>=stepSize){substep(stepSize);carry=Math.max(0,carry-stepSize)}
 }
 function ropePath(l,t){
  const {x,y,X,Y}=t
@@ -168,7 +202,7 @@ function paintFlex(){
  const b=bodies[picked],A=bodies[0],B=bodies[1]
  const gap=links.reduce((a,l)=>a+Math.max(0,l.slack),0)
  const stats=[['ارتفاع سر اول',(445-A.y)/100,'m'],['ارتفاع سر دوم',(445-B.y)/100,'m'],['کشش سر اول',links[0].imp/(stepSize*100),'N'],['کشش سر دوم',links.at(-1).imp/(stepSize*100),'N']]
- $('readings').innerHTML=stats.map(([k,v,u])=>'<div>'+k+'<b>'+fa(v)+' <small>'+u+'</small></b></div>').join('')
+ $('readings').innerHTML=stats.map(([k,v,u])=>'<div>'+k+'<b>'+fa(v,meterDigits??2)+' <small>'+u+'</small></b></div>').join('')
  $('aim').hidden=true
  $('state').textContent=wire?'مسیر طناب':gap>1?'شل · '+fa(gap,0)+' cm':running?'در حرکت':s.t?'مکث':'آمادهٔ اجرا'
  refreshMeters()
@@ -194,6 +228,7 @@ function paintFlex(){
  $('bodyMass').disabled=b.fixed&&!!b.side
  for(const slider of [$('bodyMass'),$('extra')])slider.style.background='linear-gradient(to right,#2464ed '+slider.value/slider.max*100+'%,#dae4f1 0)'
  $('extra').value=extra;$('cm').textContent=fa(extra)+' cm'
+ for(const [id,out] of [['extra','cm'],['bodyMass','kg']])$(id).setAttribute('aria-valuetext',$(out).textContent)
  $('mv').textContent=fa(b.kg)+' kg'
  $('less').disabled=!b.kg;$('more').disabled=b.kg>=50||b.fixed&&!!b.side
  $('attach').textContent=b.fixed?'آزاد کردن':'ثابت کردن'
@@ -211,10 +246,10 @@ function flexHelp(){
  show(`<h2>حرکت مستقل</h2>هر جسم جایگاه و سرعت خودش را دارد. سر سبز و سر بنفش را انتخاب کن و برای هرکدام جرم متفاوت بگذار. می‌توانی از سینی هم وزنه اضافه کنی. برای ساخت آونگ یکی از سرها را ثابت کن.
  <p>با دکمهٔ «دو متحرک» یک نمونهٔ آماده را امتحان کن. قرقره‌های آبی هرکدام بار جدا دارند و آزادانه حرکت می‌کنند. برای تغییر مسیر، «عبور طناب» را بزن و از سر اول تا سر دوم روی چرخ‌ها بکش. ترتیب و جهت پیچش حفظ می‌شوند.</p>
  «طناب اضافه» به طول مسیر فعلی اضافه می‌شود. در قسمت شل، کشش صفر است. در حالت مکث، تغییر جرم یا چیدمان آزمایش تازه‌ای از همان وضعیت می‌سازد. بازنشانی به ابتدای آزمایش برمی‌گردد.
- <p>مدل دوبعدی با گام ۱/۲۴۰ ثانیه و اصطکاک محورها حل می‌شود. جرم درج‌شده روی هر قرقرهٔ آبی، جرم بار اضافی است. قرقره دیسکی با شعاع ۳۰ سانتی‌متر است. گیرهٔ خالی ۱۰۰ گرم است. افتادگی طناب به‌صورت منحنی تقریبی نمایش داده می‌شود. طناب جرم ندارد، در شیار می‌ماند و گره نمی‌خورد. برخوردها تقریبی‌اند.</p>`)
+ <p>مدل دوبعدی با گام ۱/۲۴۰ ثانیه و اصطکاک محورها حل می‌شود. جرم درج‌شده روی هر قرقرهٔ آبی، جرم بار اضافی است. قرقره دیسکی با شعاع ۳۰ سانتی‌متر است. گیرهٔ خالی ۱۰۰ گرم است. افتادگی طناب به‌صورت منحنی تقریبی نمایش داده می‌شود. در حالت پیش‌فرض طناب جرم ندارد، در شیار می‌ماند و گره نمی‌خورد. برخوردها تقریبی‌اند.</p>`)
 }
 function enterFlex(){
- flex=true;wire=false;pulley=1;torque=0
+ flex=true;wire=false;pulley=1;breakaway=torque=ropeMass=stretch=0
  document.body.classList.add('swing');$('swingPanel').hidden=false
  $('pm').min='.5';$('pm').step='.5'
  $('scene').innerHTML=''
@@ -242,10 +277,12 @@ function initFlex(){
  $('swingMode').onclick=()=>{if(!flex)enterFlex()}
  $('railMode').onclick=()=>{if(flex){leaveFlex();F=105;direct=true;rebuild()}}
  $('bodyMass').oninput=e=>flexMass(+e.target.value)
+ $('ropeMass').oninput=e=>{ropeMass=+e.target.value;configure()}
+ $('stretch').oninput=e=>{stretch=+e.target.value;configure()}
  $('extra').oninput=e=>{extra=+e.target.value;configure()}
  const actions={
   twins:()=>scenePlan('twins'),multi:()=>scenePlan('multi'),pend:()=>scenePlan('pend'),empty:()=>scenePlan('empty'),
-  sample:()=>scenePlan('multi'),ideal:()=>{pulley=.5;torque=0;configure()},
+  sample:()=>scenePlan('multi'),ideal:()=>{pulley=.5;breakaway=torque=ropeMass=stretch=0;configure()},
   help:flexHelp,theory:flexHelp,save:()=>flexReport(true),notes:()=>flexReport(false),
   less:()=>flexMass(bodies[picked].kg-1),more:()=>flexMass(bodies[picked].kg+1),
   attach:()=>{const b=bodies[picked];b.fixed=!b.fixed;if(b.fixed)b.kg=0;configure()},
@@ -266,7 +303,7 @@ function initFlex(){
  for(const id of ['pm','friction'])$(id).addEventListener('input',e=>{
   if(!flex)return
   e.stopImmediatePropagation()
-  if(id==='pm')pulley=+e.target.value;else torque=+e.target.value
+  if(id==='pm')pulley=+e.target.value;else {torque=+e.target.value;breakaway=staticTorque()}
   configure()
  },true)
  function near(q,r=48){

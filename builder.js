@@ -30,8 +30,9 @@ function geometry(h){
 function mechanics(h){
  const {spin,ratio}=geometry(h),M=m+pulley*parts.filter(p=>p.mv).length
  const inertia=M+pulley*.5*spin.reduce((v,k)=>v+k*k,0)
- const drag=torque/R*spin.reduce((v,k)=>v+Math.abs(k),0)
- return {ratio,M,inertia,drag,up:ratio>.02?(M*g+drag)/ratio:0,down:ratio>.02?Math.max(0,(M*g-drag)/ratio):0}
+ const factor=spin.reduce((v,k)=>v+Math.abs(k),0)/R
+ const drag=torque*factor,threshold=staticTorque()*factor
+ return {ratio,M,inertia,drag,threshold,up:ratio>.02?(M*g+threshold)/ratio:0,down:ratio>.02?Math.max(0,(M*g-threshold)/ratio):0}
 }
 function takeup(h){return geometry(0).length-geometry(h).length}
 function invert(length){
@@ -68,7 +69,7 @@ function integrateBench(dt){
   const grad=(mechanics(s.y+.0001).inertia-mechanics(s.y-.0001).inertia)/.0002
   let dir=Math.sign(s.v)||Math.sign(net)
   let a=(net-dir*p.drag-.5*grad*s.v*s.v)/p.inertia
-  if(!s.v&&Math.abs(net)<=p.drag)a=0
+  if(!s.v&&Math.abs(net)<=p.threshold)a=0
   // Stop before reversing so the friction direction can be re-evaluated.
   const stop=s.v*a<0?-s.v/a:Infinity
   const h=Math.min(step,stop)
@@ -94,7 +95,7 @@ function integrateBench(dt){
   }
   s.work+=result.work;s.loss+=result.loss
   const impact=y===limit||y===0
-  if(impact)s.loss+=result.energy
+  if(impact){s.loss+=result.energy;s.impact=(s.impact||0)+result.energy}
   s.v=impact||h===stop||result.energy<1e-12?0:dir*Math.sqrt(2*result.energy/result.inertia)
   s.y=y;s.t+=h;dt-=h
  }
@@ -137,7 +138,7 @@ function renderBench(){
  svg+=`<g data-node="-1"><circle cx="${a.x}" cy="${a.y}" r="14" fill="#008565" stroke="white" stroke-width="4"/>${txt(a.x,a.y+5,'●','white',13)}</g>`
  if(ready()&&!threading){
   svg+=`<g data-grab="pull">${path('M'+x+' '+end.y+'V'+gy,steel,6)}${path('M'+x+' '+end.y+'V'+gy,'transparent',31)}<g id="grip" transform="translate(${x} ${gy})"><circle r="30" fill="#ffffff85"/>${rect(-33,-14,66,30,'#d45512',10)}${rect(-33,-16,66,26,'#ff912a',9)}${txt(0,5,'↓',steel,23)}</g></g>`
-  if(vectorsOn)svg+=`<g pointer-events="none">${rect(111,y+57,143,67,'#ffffffea',10)}${txt(182,y+82,'↑ '+fa(p.M*g+p.M*(Math.abs(p.ratio*F-p.M*g)<=p.drag&&!s.v?0:(p.ratio*F-p.M*g-(Math.sign(s.v)||Math.sign(p.ratio*F-p.M*g))*p.drag)/p.inertia))+' N','#185adb')}${txt(182,y+110,'↓ '+fa(p.M*g)+' N','#bf4022')}</g>`
+  if(vectorsOn)svg+=`<g pointer-events="none">${rect(111,y+57,143,67,'#ffffffea',10)}${txt(182,y+82,'↑ '+fa(p.M*g+p.M*(Math.abs(p.ratio*F-p.M*g)<=p.threshold&&!s.v?0:(p.ratio*F-p.M*g-(Math.sign(s.v)||Math.sign(p.ratio*F-p.M*g))*p.drag)/p.inertia))+' N','#185adb')}${txt(182,y+110,'↓ '+fa(p.M*g)+' N','#bf4022')}</g>`
  }
  $('scene').innerHTML=svg
  $('tip').textContent=threading?'از گره سبز شروع کن. قرقره‌ها را به ترتیب لمس کن و مسیر را روی یک قرقرهٔ ثابت تمام کن.':!route.length?'قرقره‌ها را به صحنه بکش. سپس «عبور طناب» را بزن.':parts[route.at(-1)].mv?'خروجی باید روی قرقرهٔ ثابت باشد. یک ثابت به مسیر اضافه کن.':!ready()?'مسیر قابل حرکت نیست. فاصله، جهت پیچش، محل گره و اتصال به بار را بررسی کن.':'دستهٔ نارنجی را بکش و رها کن. دامنهٔ صعود '+fa(limit)+' متر است. برای مسیر جدید «عبور طناب» را بزن.'
@@ -152,14 +153,14 @@ function renderBench(){
 function initBench(){
  sample()
  $('keep').onclick=()=>{
-  try{localStorage.niroogahPlan=JSON.stringify({parts,route,anchor,blocks,pulley,torque});notice('طرح روی این مرورگر ذخیره شد')}
+  try{localStorage.niroogahPlan=JSON.stringify({parts,route,anchor,blocks,pulley,torque,breakaway});notice('طرح روی این مرورگر ذخیره شد')}
   catch{notice('ذخیره‌سازی در این مرورگر فعال نیست')}
  }
  $('restore').onclick=()=>{
   try{
    const plan=JSON.parse(localStorage.niroogahPlan)
    parts=plan.parts;route=plan.route;anchor=plan.anchor;blocks=plan.blocks
-   pulley=plan.pulley;torque=plan.torque;m=blocks.reduce((a,b)=>a+b,5)
+   pulley=plan.pulley;torque=plan.torque;breakaway=plan.breakaway??torque;m=blocks.reduce((a,b)=>a+b,5)
    selected=-1;threading=false;rebuild()
   }catch{notice('طرح ذخیره‌شده‌ای پیدا نشد')}
  }
