@@ -194,7 +194,7 @@ for(const [parent,id,name,min,max,stepSize] of sliders){
   const slider=$(id)
   slider.onpointerdown=snapshot
   slider.onkeydown=snapshot
-  slider.oninput=()=>edit(id,+slider.value)
+  slider.oninput=()=>edit(id,id==='force'?Math.round(+slider.value):+slider.value)
 }
 function highlight(id,idx){
   Array.from($(id).children).forEach((el,i)=>el.classList.toggle('on',i===idx))
@@ -233,10 +233,11 @@ function sync(){
     slider.min=id==='force'&&game?0:min
     slider.max=id==='force'&&game?(level===1?40:80):max
     const v=ideal?0:id==='m'||id==='x'?load()[id]:plan[id]??0
+    if(id==='force')slider.step=Number.isInteger(v)?1:'any'
     slider.value=v
     const fraction=(v-slider.min)/(slider.max-slider.min)*100
     slider.style.background='linear-gradient(to right,#2464ed '+fraction+'%,#dae4f1 0)'
-    $(id+'V').textContent=(id==='force'&&v?heading(mechanics(plan,s)):'')+fa(id==='force'?Math.abs(v):v)+' '+u
+    $(id+'V').textContent=(id==='force'&&v?heading(mechanics(plan,s)):'')+(id==='force'&&!Number.isInteger(v)?'≈ '+Math.abs(v).toLocaleString('fa-IR',{maximumFractionDigits:3}):fa(id==='force'?Math.abs(v):v))+' '+u
     slider.setAttribute('aria-valuetext',$(id+'V').textContent)
   }
   playback()

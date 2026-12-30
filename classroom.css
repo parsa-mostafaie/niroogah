@@ -44,3 +44,128 @@ main #labSettings[aria-expanded=true],#conditions button[aria-pressed=true]{back
 #filmPrompt:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0 14px}
 #filmPrompt span{color:#78ffde}#filmPrompt button{padding:7px 12px;min-height:42px;background:#e7f4ff;color:#173965}
 #filmPrompt #resumeLesson{background:#55ffdc}
+
+/* Workbench • keep the live instrument strip and transport in the same order in both labs. */
+button{transition-property:background-color,color,border-color,box-shadow,transform}
+:root{--ink:#102941;--ocean:#075c66;--mint:#73efcf;--edge:#cbdbe4;--paper:#f0f6f7;--blue:#1854cc}
+body{color:var(--ink);background:radial-gradient(#90acba40 .8px,transparent .9px) 50% 0/19px 19px,var(--paper)}
+header{background:var(--ink);color:white;border:0;box-shadow:0 4px 14px #11304c18}
+header strong{gap:12px}header strong svg path:first-child{fill:var(--mint)}header strong svg path+path{fill:var(--ink)}
+header .wrap{height:66px}header nav{height:auto;gap:4px}
+header :is(button,.other){background:transparent;color:#e2f0fa;border:1px solid transparent;border-radius:10px;padding:9px 13px;font-weight:600}
+header .row button,.other{border-color:#ffffff38}header .other{color:var(--mint)}
+header :is(button,.other):hover{background:#264661;color:white}
+header nav .on,header nav .on:hover{color:#092e34;background:var(--mint);border-color:transparent}
+.title{margin:14px 0}.title small{font-weight:600;color:#506779}h1{letter-spacing:-.5px;margin:0}
+.title button,.actions button:not(#play),.classTools button{border-color:var(--edge)}
+.title #watch,.title #watch:hover{background:#e1f4f0;color:#095954;border-color:#95cec3}
+.title #watch:hover{background:#b4eddf}
+.workshop{align-items:stretch;gap:18px;grid-template-columns:330px minmax(0,1fr)}
+.workshop>*,#drawer,#plot,.classTools,#conditions,#bench{border:1px solid var(--edge);box-shadow:0 6px 18px #10294109,0 2px 2px #10294106;border-radius:18px;min-width:0}
+.workshop>article{border-color:#b7cdd9}
+.workshop>aside{padding:14px 17px;justify-content:flex-start}
+aside h3{font-size:16px;border:0;padding:0 0 10px;gap:8px}aside h3 i{color:var(--ocean)}
+#types{gap:6px}#types button{border:1px solid #d1dee7;border-radius:12px;font-weight:700;color:#425975;padding:7px 0}
+#types button.on,#drives button.on,.seg button.on{background:#e6faf5;color:#035c59;border-color:#008674;box-shadow:inset 0 0 0 1px #008674}
+#types button.on{position:relative}#types button.on:after{content:'✓';position:absolute;top:4px;right:4px;border-radius:50%;width:16px;height:16px;line-height:17px;background:#047665;color:white;font-size:11px}
+#types button svg{max-width:86%;height:37px}
+.workshop label{color:#243d56;font-size:13px;margin:9px 0 4px}.workshop output,.exact{background:#edf3ff;color:#144aa7;font-weight:750;direction:ltr;border-radius:7px;padding:2px 8px}
+.workshop input[type=range]{cursor:ew-resize;height:6px;margin:8px 0;flex-shrink:0}
+input[type=range]::-webkit-slider-thumb{border:3px solid white;background:#225fd9;box-shadow:0 0 0 1px #1d5acc,0 2px 4px #16355740;width:18px;height:18px}
+input[type=range]:hover::-webkit-slider-thumb{box-shadow:0 0 0 5px #1854cc27}
+.pair{padding-top:10px}.toggles{margin-top:12px}.toggle{margin-top:12px}
+.toggles [role=switch][aria-checked=true]{background:#047666}.toggles [role=switch][aria-checked=false]{background:#72879a}
+#ideal.active{color:#065e52;background:#e6f8f2;border-color:#a1d5cc}
+#ideal.active:before{content:'✓'}
+#meters{background:var(--ink);border:0;padding:10px 14px}
+#meters>div{color:#d6e6ef}#meters>div+div{border-color:#365069}
+#meters strong{color:var(--mint)}#meters small{color:#bed4e5}#meters:has([aria-pressed=true]) strong{color:#ffd482}
+#meters #freeze{border:1px solid #54718d;background:#28445f;color:white;opacity:1}#meters #freeze:disabled{color:#aac1d5;background:#1d3851}
+#field:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#fff3 1px,transparent 1px),linear-gradient(#fff3 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(#000,transparent 85%);pointer-events:none}
+#field .tag,#openPlot,#method{border:1px solid #b8cfdf;border-radius:10px;box-shadow:0 3px 6px #16345713}
+#insight{display:flex;align-items:center;gap:9px;padding:8px 16px;font-size:14px;color:#0a5459;background:#e7f7f4;border-block:1px solid #cee7e4;z-index:1}
+#trend{background:var(--ocean);color:white;display:grid;place-content:center;width:26px;height:26px;border-radius:50%;font:700 19px Arial}
+#detail{margin-inline-start:auto;color:#21575c;font-weight:600}
+.workshop .actions{padding:11px 14px;margin:0;gap:8px;border-bottom:1px solid #dfe9f0}
+.actions button{height:44px;border-radius:11px}#stepOnce{white-space:nowrap;color:#164999;background:#edf4ff}
+#play{background:var(--blue);font-weight:800;box-shadow:0 3px 5px #144cac1f}#play:hover{background:#123fa5}
+.actions[data-running=true] #play{background:#ffca63;color:#362502;border-color:#d59d32}
+#readings{padding:13px 0}#readings div{color:#415971}#readings b{font-size:19px;margin-top:1px}#readings small{color:#52657b}
+main #labSettings{width:100%;background:#fff;color:#15495b;border:1px solid #b9d7d8;gap:10px;padding:9px 16px}
+#labSettings bdi{color:#07574e;background:#d9f5ee;padding:3px 10px;border-radius:7px}
+#labSettings span{font:700 21px Arial;margin-inline-start:auto}#labSettings[aria-expanded=true] span{transform:rotate(180deg)}
+.classTools.tools{padding:11px;gap:7px}.classTools.tools button{flex:auto;color:#1d405c}.classTools.tools #predict{background:#096565;color:white;border-color:#096565}
+#conditions>div{min-width:0}#conditions strong{font-size:17px}
+:focus-visible{outline:3px solid #d36b00;outline-offset:3px}header :focus-visible,#meters :focus-visible{outline-color:#ffd073}
+#scene:focus-visible{outline-offset:-4px}
+@media(min-width:761px) and (max-width:1050px){
+ .workshop{grid-template-columns:275px minmax(0,1fr);gap:10px}.workshop>aside{padding:12px}
+ header nav{position:static;transform:none}header :is(button,.other){padding:7px;font-size:13px}
+ .workshop .actions{padding:8px;gap:4px}.actions button{font-size:12px;padding-inline:7px}
+ #insight{font-size:12px;padding:7px}#readings b{font-size:16px}
+}
+@media(min-width:1051px){
+ .lever #geometry,.lever #axle{display:grid;grid-template-columns:1fr 1fr;gap:3px 16px}
+ .lever #axle>div:first-child{grid-column:1/-1}
+ .lever #geometry label,.lever #axle label{flex-wrap:wrap;gap:2px;font-size:12px}
+ .lever #geometry output,.lever #axle output{font-size:12px;padding:2px 4px}
+ .lever #axle label{margin-top:5px}
+ .lever #drives{margin-top:12px}
+ body:not(.lever) .workshop>aside{justify-content:space-between}
+}
+@media(max-width:760px){
+ header .wrap{height:auto;padding:8px 0;gap:8px}header nav{justify-content:space-between;gap:0}
+ header nav :is(button,.other){font-size:12px;gap:4px;padding:8px 6px}header nav svg{width:16px;height:16px}
+ header .row button,#help{padding:7px 10px;font-size:13px}header strong{gap:6px}header strong svg{width:32px;height:36px}
+ .title{margin:10px 0}.title small{font-size:11px}.title h1{font-size:18px}
+ .workshop{gap:10px;flex-direction:column}.workshop article{order:-3}.workshop #labSettings{order:-2;margin:0}.workshop #conditions{order:-1;margin:0}
+ .workshop>aside{padding:14px}.workshop label{font-size:14px}.workshop input[type=range]{margin:11px 0}
+ .lever #geometry,.lever #axle{display:grid;grid-template-columns:1fr 1fr;gap:3px 20px}
+ .lever #axle>div:first-child{grid-column:1/-1}
+ .lever :is(#geometry,#axle) label{font-size:12px;flex-wrap:wrap;gap:3px}.lever :is(#geometry,#axle) output{font-size:12px;padding:2px 4px}
+ .workshop .actions{padding:8px;gap:5px}.workshop .actions button{height:42px;font-size:12px;padding:4px 7px;min-width:0;white-space:nowrap}
+ .workshop :is(#slow,#reset){width:37px}.lever #freeze{width:auto}
+ #insight{padding:7px 9px;gap:5px;font-size:12px}#detail{font-size:11px}#trend{width:21px;height:21px;font-size:16px}
+ #meters{padding:7px 5px}#readings b{font-size:15px}#readings{padding:10px 0}
+ #field .tag,#openPlot{font-size:10px;min-height:26px}
+ #total button{width:32px}#types button{min-height:70px}
+}
+@media(max-width:370px){header nav button i{display:none}.workshop .actions{flex-wrap:wrap}.lever #freeze{width:100%}#insight{flex-wrap:wrap}#detail{font-size:10px}.title h1{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+
+#drive #method:not([hidden]){position:static;display:flex;background:#eef4f8;padding:4px;box-shadow:none;border:0;margin:10px 0 4px;gap:3px}
+#drive #method button{flex:1;min-height:35px;font-size:13px}
+#equilibrium{display:flex;align-items:center;gap:5px;justify-content:space-between;background:#eef8f6;padding:8px 9px;border:1px solid #cfe6e2;border-radius:11px;margin-top:10px;color:#13504e}
+#equilibrium b,#equilibrium span{display:block;font-size:12px}#equilibrium span{font-weight:600;margin-top:3px}
+#equilibrium button{font-size:12px;padding:6px;min-height:36px;color:#075953;border-color:#96c4bc;flex-shrink:0}
+#equilibrium button:disabled{opacity:1;background:transparent;border:none}
+#returnScene{display:none}
+.projector #meters>div,.projector #meters small{color:#132e49}
+.conceal :is(#equilibrium,#insight){visibility:hidden}
+@media print{#returnScene{display:none!important}}
+#insight{flex-wrap:wrap}
+.lever #axle label{flex-direction:column;align-items:flex-start;gap:4px}
+.lever #axle>div:first-child label{flex-direction:row;align-items:center}
+@media(min-width:761px) and (max-width:1050px){
+ .lever #meters{display:grid;grid-template-columns:repeat(3,1fr)}.lever #meters>div:nth-child(4){border:0}
+ .lever #axle label{flex-direction:row;align-items:center}
+ .workshop>article{align-self:start;position:sticky;top:8px}
+ .lever #field{min-height:0;flex:auto;aspect-ratio:1.48}
+ .lever #arms{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ #meters{flex-wrap:wrap}#meters:has(#secondMeter:not([hidden])) #freeze{width:100%}
+}
+@media(max-width:760px){
+ #returnScene:not([hidden]){display:flex;position:sticky;bottom:8px;align-self:flex-end;margin-top:12px;background:#103452;color:white;border:2px solid white;box-shadow:0 4px 18px #09223f38;font-size:13px;z-index:5;min-height:44px}
+ .workshop>aside{overflow:clip}
+ html{scroll-padding-bottom:65px}
+ .workshop input[type=range]::-webkit-slider-thumb{width:23px;height:23px}
+ .workshop #equilibrium button{min-height:42px}
+ .lever #geometry label{flex-direction:column;align-items:flex-start;gap:4px}
+ #insight{min-height:38px}#labSettings[aria-expanded=true] span{transform:rotate(180deg)}
+}
+@media(min-width:1051px) and (max-height:810px){
+ header .wrap{height:55px}.workshop>aside{padding:10px 16px}.workshop label{margin-top:6px}
+ .workshop input[type=range]{margin:6px 0}.workshop h3{font-size:14px;padding-bottom:6px}
+ #types button svg{height:29px}#types button{padding:5px 0}#equilibrium{padding:5px 8px;margin-top:6px}
+ .lever .toggles,.lever #drives{margin-top:6px}#meters{padding:6px 12px}.workshop .actions{padding:7px 12px}
+}

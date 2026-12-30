@@ -62,9 +62,9 @@ function update(){
 }
 function controls(){
  if(running&&$('freeze').disabled)lastMeter=-Infinity
- $('mv').textContent=fa(m)+' kg';$('exact').value=F;$('exact').max=$('force').max;$('exact').disabled=win
- for(let el of [$('pm'),$('friction'),$('force')]){
- el.value=el.id==='pm'?pulley:el.id==='friction'?torque:F
+ $('mv').textContent=fa(m)+' kg';$('exact').value=+F.toFixed(3);$('exact').title=Math.abs(F-+$('exact').value)>1e-10?'مقدار نمایشی تقریبی است. محاسبه با نیروی دقیق انجام می‌شود.':'نیرو به نیوتن';$('exact').max=$('force').max;$('exact').disabled=win
+ for(let el of [$('pm'),$('staticF'),$('friction'),$('force')]){
+ el.value=el.id==='pm'?pulley:el.id==='staticF'?staticTorque():el.id==='friction'?torque:F
  let p=(el.value-el.min)/(el.max-el.min)*100
  el.style.background='linear-gradient(to right,#2464ed '+p+'%,#dae4f1 '+p+'%)'
  }
@@ -105,8 +105,15 @@ $('game').onclick=()=>{if(!playing)mode(true)}
 $('free').onclick=()=>{if(playing||building)mode(false)}
 $('reset').onclick=()=>reset()
 
-$('force').oninput=e=>{direct=false;tick();F=Math.round(+e.target.value*10)/10;mission();controls()}
-$('exact').onchange=e=>{direct=false;tick();F=Math.max(0,Math.min(+$('force').max,+Number(e.target.value).toFixed(3)));mission();controls()}
+$('force').oninput=e=>{direct=false;tick();F=+e.target.value;mission();controls()}
+$('exact').onchange=e=>{
+ if(!e.target.value||!e.target.validity.valid){
+  e.target.value=+F.toFixed(3)
+  return notice('نیرو را در بازهٔ مشخص‌شده با حداکثر سه رقم اعشار وارد کن.')
+ }
+ const force=e.target.valueAsNumber
+ direct=false;tick();F=force;mission();controls()
+}
 $('measure').onclick=()=>{measureOn=!measureOn;controls()}
 $('vectors').onclick=()=>{vectorsOn=!vectorsOn;controls()}
 function tick(){

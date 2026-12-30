@@ -17,6 +17,7 @@ Open `index.html` or `lever.html` directly for development. No server, npm insta
 
 The scripts share globals. `build.py` matches literal stylesheet and script tags. If you change those tags or add a script, update the build and verify that the standalone file still works offline. Keep the Vazirmatn font and its license (`font.woff2` and `OFL.txt`) together.
 
+- The shared toolbar, live explanation, static equilibrium range and mobile return control are in classroom.js and classroom.css. Balance uses the unrounded force at the initial position. Hide worked results during missions and classroom concealment.
 - Gravity is in m/s², a trailing number in shared layouts (legacy default 9.8). Missions reset gravity. Display rounding never changes the solver. The 240 Hz hinged lever clock uses four internal subdivisions per step.
 
 ## Classroom and films
@@ -43,7 +44,7 @@ python tests/suite.py
 git status --short
 ```
 
-- tests/suite.py runs the six original checks, classroomtest.py (both layouts, downloads, models, sharing), offlinetest.py (migration, ranges, offline reload) stability.py (step and display rates) and conditions.py (gravity, timed pause, precision and sharing). Inspect review/*.log on failure.
+- tests/suite.py runs the six original checks, classroomtest.py (both layouts, downloads, models, sharing), offlinetest.py (migration, ranges, offline reload), stability.py (step and display rates), conditions.py (gravity, timed pause, precision and sharing) and workbench.py (equilibrium, mobile layout and carriage collisions). Inspect review/*.log on failure.
 - `test.py` checks balance, motion, energy and all three missions. Look for `OK` and `missions OK`.
 - `tests/checkmeter.py` checks freezing and resetting readings. The displayed time should freeze while simulation time advances.
 - `tests/swingtest.py` exercises rope tension, slack, pendulums, dragging and custom builds. Look for `swing passed`.

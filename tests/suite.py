@@ -3,7 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 import subprocess, sys, os
 from pathlib import Path
 
-checks=['test.py',*[f'tests/{s}.py' for s in ('checkmeter','levertest','filmtest','swingtest','charttest','classroomtest','offlinetest','stability','conditions')]]
+checks=['test.py',*[f'tests/{s}.py' for s in ('checkmeter','levertest','filmtest','swingtest','charttest','classroomtest','offlinetest','stability','conditions','workbench')]]
 Path('review').mkdir(exist_ok=True)
 def verify(file):
     name=Path(file).stem

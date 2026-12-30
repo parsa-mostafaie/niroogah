@@ -28,8 +28,102 @@
  function setGravity(v){if(lever)gravity=v;else g=v}
  const settings=document.createElement('section')
  settings.id='conditions';settings.hidden=true
- bar.before($('labSettings'))
- bar.before(settings)
+ const actions=$('play').parentElement
+ if(!lever){
+  $('readings').before(actions)
+  $('drive').prepend($('method'))
+ }
+ $('play').after($('stepOnce'))
+ const insight=document.createElement('div')
+ insight.id='insight'
+ insight.innerHTML='<span id="trend" aria-hidden="true"></span><b id="cause"></b><span id="detail"></span>'
+ actions.before(insight)
+ const mobile=matchMedia('(max-width:760px)')
+ function positionSettings(){
+  const place=mobile.matches?document.querySelector('aside'):bar
+  place.before($('labSettings'),settings)
+ }
+ positionSettings();mobile.addEventListener('change',positionSettings)
+ $('labSettings').setAttribute('aria-controls','conditions')
+ $('labSettings').insertAdjacentHTML('beforeend','<span aria-hidden="true">⌄</span>')
+ const quantity=(v,u)=>'\u2066'+fmt(v)+' '+u+'\u2069'
+ const put=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v}
+ function explain(){
+  insight.hidden=game()||(!lever&&building&&!flex&&!ready())
+  if(insight.hidden||frozen)return
+  let icon,title,line
+  if(lever){
+   const q=mechanics(plan,s,target),a=q.alpha??q.net/q.I
+   icon=a>0?'↻':a<0?'↺':'•'
+   title=q.blocked?'حد چرخش':q.held&&Math.abs(q.raw)>1e-9&&!(plan.drive==='mass'&&plan.hinged)?'اصطکاک ایستایی':a>0?'شتاب ساعت‌گرد':a<0?'شتاب پادساعت‌گرد':'شتاب زاویه‌ای صفر'
+   line='شتاب زاویه‌ای '+quantity(Math.abs(a),'rad/s²')
+  }else if(flex){
+   const slack=links.filter(l=>l.slack>.1).length
+   icon='∿';title=wire?'مسیر طناب را کامل کن':slack?fmt(slack)+' بخش شل':'طناب بدون لقی'
+   line=wire?'':('تندی سر اول '+quantity(Math.hypot(bodies[0].vx,bodies[0].vy)/100,'m/s'))
+  }else{
+   const q=model(m,n),pull=(building?q.ratio:n)*F,weight=q.M*g,d=pull-weight
+   const held=!s.v&&Math.abs(d)<=q.threshold+1e-11
+   const blocked=!s.v&&!held&&(s.y===0&&d<0||s.y===(building?limit:H)&&d>0)
+   const net=held||blocked?0:d-(Math.sign(s.v)||Math.sign(d))*q.drag
+   icon=net>0?'↑':net<0?'↓':'•'
+   title=blocked?'انتهای مسیر':held&&Math.abs(d)>1e-9?'اصطکاک ایستایی':net>0?'برآیند رو به بالا':net<0?'برآیند رو به پایین':'برآیند صفر'
+   line='کشش مؤثر '+quantity(pull,'N')+'　وزن '+quantity(weight,'N')
+  }
+  put('trend',icon);put('cause',title);put('detail',line)
+ }
+ // Static equilibrium at the start of the trial, before any contact reaction.
+ const guide=document.createElement('div')
+ guide.id='equilibrium'
+ guide.innerHTML='<div><b>تعادل در شروع</b><span id="equilibriumValue"></span></div><button id="balanceForce">اعمال و بازنشانی</button>'
+ $(lever?'efforts':'drive').after(guide)
+ function balancePoint(){
+  if(lever){
+   const q=mechanics(plan,initial())
+   if(Math.abs(q.normal)<1e-10)return null
+   return {center:-(q.raw-q.driveTorque)/q.normal,radius:(plan.ideal?0:plan.static)/Math.abs(q.normal)}
+  }
+  const q=building?mechanics(0):model(m,n),ratio=building?q.ratio:n
+  return {center:q.M*g/ratio,radius:q.threshold/ratio}
+ }
+ function guideForce(){
+  guide.hidden=game()||(lever?plan.drive!=='force':flex||building&&!ready())
+  if(guide.hidden)return
+  const point=balancePoint(),btn=$('balanceForce')
+  if(!point){btn.disabled=true;put('balanceForce','غیرفعال');put('equilibriumValue','بازوی نیرو صفر است');return}
+  const {center,radius}=point
+  const signed=x=>(Math.abs(x*1000-Math.round(x*1000))>1e-8?'≈ ':'')+(lever&&Math.abs(x)>1e-9?(x<0?'↑ ':'↓ '):'')+quantity(Math.abs(x),'N')
+  const label=radius>1e-9?signed(Math.max(lever?-Infinity:0,center-radius))+' تا '+signed(center+radius):signed(center)
+  put('equilibriumValue',label)
+  const low=lever?-400:0,high=lever?400:600
+  const v=Math.max(low,Math.min(high,center))
+  btn.disabled=Math.abs(v-center)>radius+1e-10
+  put('balanceForce',btn.disabled?'خارج از بازه':'اعمال و بازنشانی')
+  btn.value=v
+ }
+ $('balanceForce').onclick=()=>{
+  if(guide.hidden||$('balanceForce').disabled)return
+  const v=+$('balanceForce').value
+  if(lever){snapshot();edit('force',v)}else{direct=false;F=v;reset()}
+  $('meters').scrollIntoView({block:'start'})
+ }
+ const jump=document.createElement('button')
+ jump.id='returnScene';jump.textContent='↑ بازگشت به آزمایش';jump.hidden=true
+ document.querySelector('aside').append(jump)
+ const field=$('field')
+ new IntersectionObserver(()=>{jump.hidden=field.getBoundingClientRect().bottom>0},{threshold:0}).observe(field)
+ jump.onclick=()=>{$('meters').scrollIntoView({block:'start'});$('play').focus({preventScroll:true})}
+ const navButtons=document.querySelectorAll('nav button, #types button, #drives button')
+ function syncDeck(){
+  explain()
+  if(!running)guideForce()
+  const active=String(running)
+  if(actions.dataset.running!==active)actions.dataset.running=active
+  for(const b of navButtons){
+   const pressed=String(b.classList.contains('on'))
+   if(b.getAttribute('aria-pressed')!==pressed)b.setAttribute('aria-pressed',pressed)
+  }
+ }
  settings.innerHTML=`<div class="worlds"><strong>شتاب گرانش</strong>
   <div class="choices"><button data-g="1.62">ماه</button><button data-g="3.71">مریخ</button><button data-g="9.8">زمین</button><button data-g="10">تقریبی</button></div>
   <label>دلخواه <input id="customG" type="number" dir="ltr" min="0" max="30" step="0.01" value="9.8"> <bdi dir="ltr">m/s²</bdi></label>
@@ -45,7 +139,7 @@
  }
  function changeGravity(v){
   if(game())return
-  if(!Number.isFinite(v)||v<0||v>30||!$('customG').validity.valid){$('customG').value=fieldStrength();return notice('عددی بین صفر و ۳۰ با حداکثر دو رقم اعشار وارد کن.')}
+  if(!Number.isFinite(v)||v<0||v>30||Math.abs(v*100-Math.round(v*100))>1e-8){$('customG').value=fieldStrength();return notice('عددی بین صفر و ۳۰ با حداکثر دو رقم اعشار وارد کن.')}
   if(v===fieldStrength())return
   pauseTrial();stopTime=Infinity;setGravity(v)
   if(lever||flex)reset();else reset(s.start)
@@ -79,7 +173,7 @@
   const number=v=>v.toLocaleString('fa-IR',{maximumFractionDigits:6})
   $('rounding').textContent=(lever?'زاویه':flex?'ارتفاع سر اول':'ارتفاع بار')+' ≈ '+number(rounded)+(lever?' درجه':' متر')+' • اختلاف با مقدار محاسبه‌شده '+number(Math.abs(x-rounded))
  }
- syncConditions()
+ syncConditions();syncDeck()
  const description=()=> 'گرانش '+fmt(fieldStrength())+' • '+describeRig()
  const describeRig=()=>lever?'اهرم، نیروی '+fmt(mechanics(plan,s,target).F)+' نیوتن، بار '+fmt(plan.loads[0].m)+' کیلوگرم':flex?'دو سر طناب، جرم‌های '+fmt(bodies[0].kg)+' و '+fmt(bodies[1].kg)+' کیلوگرم':'قرقرهٔ '+names[n]+'، '+fmt(F)+' نیوتن، '+fmt(m)+' کیلوگرم'
  const assumptions=()=>description()+' • '+(lever?'زاویهٔ نیرو '+fmt(mechanics(plan,s,target).tilt*180/Math.PI)+' درجه، جرم میله '+fmt(plan.ideal?0:plan.beam)+' کیلوگرم، بازوی محرک '+fmt(Math.abs(mechanics(plan,s,target).normal))+' متر':('جرم قرقره '+fmt(pulley)+' کیلوگرم، گشتاور ایستایی و جنبشی '+fmt(staticTorque())+' و '+fmt(torque)+' نیوتن متر'))
@@ -250,7 +344,7 @@
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.add('lessMotion')
  function isBalanced(){
   if(!stopAtBalance||!running||s.t<.08)return false
-  if(lever)return mechanics(plan,s,target).held
+  if(lever)return mechanics(plan,s,target).held&&(!(plan.hinged&&plan.drive==='mass')||(Math.abs(s.spin)<1e-6&&Math.abs(Math.sin(s.phi)*gravity)<1e-6))
   if(flex)return bodies.every(b=>Math.hypot(b.vx,b.vy,b.w)<.01&&(b.fixed||b.y<445-b.bottom-.01))
   const q=model(m,n);return !s.v&&Math.abs((building?q.ratio:n)*F-q.M*g)<=q.threshold+1e-9
  }
@@ -261,7 +355,7 @@
    if(lever||flex)carry=0
    lever?playback():controls();if(settings.hidden)notice('مکث در ثانیهٔ '+fmt(s.t)+' • یک گام جلو برو یا ادامه بده.')
   }
-  syncConditions();refresh()
+  syncConditions();refresh();syncDeck()
   if(isBalanced()){
    running=false;frozen=false;lever?playback():controls();notice('آزمایش در تعادل متوقف شد.')
   }

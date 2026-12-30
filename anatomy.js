@@ -41,8 +41,20 @@
    labels+=label(X,Y-28,fmt(i+1));modelText+=label(bx,58,fmt(i+1))+label(bx,217,roles[role]||'؟')
   })
   const flip=art=>mirror?'<g transform="translate(420 0) scale(-1 1)">'+art+'</g>':art
-  $('organs').innerHTML=svg('<defs><linearGradient id="skin" x2=".28" y2="1"><stop stop-color="#ffe6be"/><stop offset=".53" stop-color="#ffbc91"/><stop offset="1" stop-color="#ef806a"/></linearGradient></defs>'+flip(shape)+labels)
-  $('beamMap').innerHTML=svg(flip(beam)+modelText)
+  const drawing=svg('<defs><linearGradient id="skin" x2=".28" y2="1"><stop stop-color="#ffe6be"/><stop offset=".53" stop-color="#ffbc91"/><stop offset="1" stop-color="#ef806a"/></linearGradient></defs>'+flip(shape)+labels)
+  // Preserve SVG hit targets across animation frames, including a pointer press/release.
+  const organs=$('organs'),key=[index,mirror,...attempt].join('/')
+  if(organs.dataset.pose!==key){
+   organs.dataset.pose=key;organs.innerHTML=drawing
+   $('beamMap').innerHTML=svg(flip(beam)+modelText)
+  }else{
+   const frame=document.createElement('template')
+   frame.innerHTML=drawing
+   const nodes=organs.querySelectorAll('*')
+   frame.content.querySelectorAll('*').forEach((el,i)=>{
+    for(const {name,value} of el.attributes)if(nodes[i].getAttribute(name)!==value)nodes[i].setAttribute(name,value)
+   })
+  }
  }
  function forearm(){
   // Quasi-static torque of a 1.5 kg forearm and a 0.5 kg object. Tendon joins a fixed upper point.
@@ -95,10 +107,12 @@
   $('flip').onclick=()=>{mirror=!mirror;drawBody($('armStudy').hidden?.55:angle/32)}
   drawBody(.55)
   const token=++cycle
+  // Keep the targets still while a student assigns the remaining roles.
+  if(attempt.some(v=>v!==null)||document.body.classList.contains('lessMotion'))return
   let last=-1
   function animate(now){
    if(token!==cycle||!$('organs')||$('drawer').hidden)return
-   if(now-last>55&&$('armStudy').hidden){drawBody(document.body.classList.contains('lessMotion')?.55:(1-Math.cos(now/690))/2);last=now}
+   if(now-last>55&&$('armStudy').hidden&&!$('organs').matches(':hover')){drawBody((1-Math.cos(now/690))/2);last=now}
    requestAnimationFrame(animate)
   }
   requestAnimationFrame(animate)

@@ -66,13 +66,14 @@ function integrateBench(dt){
  if(!ready())return
  while(dt>1e-10){
   const step=Math.min(dt,1/360),p=mechanics(s.y),net=p.ratio*F-p.M*g
+  if(!s.v&&(Math.abs(net)<=p.threshold+1e-11||s.y===0&&net<0||s.y===limit&&net>0)){s.t+=dt;return}
   const grad=(mechanics(s.y+.0001).inertia-mechanics(s.y-.0001).inertia)/.0002
-  let dir=Math.sign(s.v)||Math.sign(net)
-  let a=(net-dir*p.drag-.5*grad*s.v*s.v)/p.inertia
-  if(!s.v&&Math.abs(net)<=p.threshold)a=0
+  const dir=Math.sign(s.v)||Math.sign(net)
+  const a=(net-dir*p.drag-.5*grad*s.v*s.v)/p.inertia
+
   // Stop before reversing so the friction direction can be re-evaluated.
   const stop=s.v*a<0?-s.v/a:Infinity
-  const h=Math.min(step,stop)
+  let h=Math.min(step,stop)
   let y=clamp(s.y+h*(s.v+.5*a*h),0,limit)
   const K=.5*p.inertia*s.v*s.v
   const startLength=geometry(s.y).length
@@ -83,7 +84,15 @@ function integrateBench(dt){
    const energy=K+work-loss-p.M*g*(end-s.y)
    return {work,loss,energy,inertia:next.inertia}
   }
-  let result=balance(y)
+  // Correct the velocity using actual rope work and position-dependent inertia.
+  let result=balance(y),rest=false
+  if(h===stop&&Math.abs(result.energy)<1e-12)rest=true
+  for(let i=0;i<5&&!rest&&result.energy>=0;i++){
+   const speed=Math.sqrt(2*result.energy/result.inertia)
+   const next=clamp(s.y+.5*step*(s.v+dir*speed),0,limit)
+   if(Math.abs(next-y)<1e-13)break
+   y=next;result=balance(y)
+  }
   if(result.energy<0){
    let lo=s.y,hi=y
    for(let i=0;i<36;i++){
@@ -91,12 +100,16 @@ function integrateBench(dt){
     if(balance(mid).energy>=0)lo=mid
     else hi=mid
    }
-   y=lo;result=balance(y)
+   y=lo;result=balance(y);rest=true
   }
   s.work+=result.work;s.loss+=result.loss
-  const impact=y===limit||y===0
+  const impact=y===(dir>0?limit:0)
+  // Only consume the time up to the event. Re-evaluate static friction after it.
+  h=step
+  const speedSum=Math.abs(s.v)+(rest?0:Math.sqrt(2*result.energy/result.inertia))
+  if((impact||rest)&&speedSum>0)h=Math.min(step,2*Math.abs(y-s.y)/speedSum)
   if(impact){s.loss+=result.energy;s.impact=(s.impact||0)+result.energy}
-  s.v=impact||h===stop||result.energy<1e-12?0:dir*Math.sqrt(2*result.energy/result.inertia)
+  s.v=impact||rest||result.energy<1e-14?0:dir*Math.sqrt(2*result.energy/result.inertia)
   s.y=y;s.t+=h;dt-=h
  }
 }
