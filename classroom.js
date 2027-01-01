@@ -4,7 +4,7 @@
  const pauseTrial=()=>{if(running)lever?run(false):pause()}
  const fmt=v=>v==null?'—':v.toLocaleString('fa-IR',{maximumFractionDigits:3})
  const unit=(v,u)=>'<bdi dir="ltr">'+fmt(v)+' '+u+'</bdi>'
- const button=(id,title)=>'<button id="'+id+'">'+title+'</button>'
+ const button=LabIcons.button
  const check=(id,title)=>'<label class="checkLine"><input id="'+id+'" type="checkbox">'+title+'</label>'
  const bar=document.createElement('div')
  bar.className='classTools tools'
@@ -19,7 +19,7 @@
    panel.hidden=close
    if(close)return false
    panel.dataset.for=id
-   panel.innerHTML='<div class="row"><h2>'+title+'</h2><button id="shutDrawer" aria-label="بستن ابزار">×</button></div>'+content
+   panel.innerHTML='<div class="row"><h2>'+title+'</h2><button id="shutDrawer" aria-label="بستن ابزار">'+LabIcons.svg('x')+'</button></div>'+content
    $('shutDrawer').onclick=()=>{$(id).click();$(id).focus()}
    return true
  }
@@ -45,7 +45,7 @@
  }
  positionSettings();mobile.addEventListener('change',positionSettings)
  $('labSettings').setAttribute('aria-controls','conditions')
- $('labSettings').insertAdjacentHTML('beforeend','<span aria-hidden="true">⌄</span>')
+ $('labSettings').insertAdjacentHTML('beforeend','<span aria-hidden="true">'+LabIcons.svg('chevron-down')+'</span>')
  const quantity=(v,u)=>'\u2066'+fmt(v)+' '+u+'\u2069'
  const put=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v}
  function explain(){
@@ -70,7 +70,7 @@
    title=blocked?'انتهای مسیر':held&&Math.abs(d)>1e-9?'اصطکاک ایستایی':net>0?'برآیند رو به بالا':net<0?'برآیند رو به پایین':'برآیند صفر'
    line='کشش مؤثر '+quantity(pull,'N')+'　وزن '+quantity(weight,'N')
   }
-  put('trend',icon);put('cause',title);put('detail',line)
+  LabIcons.set('trend',({'↻':'rotate-ccw','↺':'rotate-ccw','•':'minus','∿':'move-horizontal','↑':'arrow-up','↓':'arrow-down'})[icon]);$('trend').classList.toggle('clockwise',icon==='↻');put('cause',title);put('detail',line)
  }
  // Static equilibrium at the start of the trial, before any contact reaction.
  const guide=document.createElement('div')
@@ -108,7 +108,7 @@
   $('meters').scrollIntoView({block:'start'})
  }
  const jump=document.createElement('button')
- jump.id='returnScene';jump.textContent='↑ بازگشت به آزمایش';jump.hidden=true
+ jump.id='returnScene';jump.innerHTML=LabIcons.svg('arrow-up')+'بازگشت به آزمایش';jump.hidden=true
  document.querySelector('aside').append(jump)
  const field=$('field')
  new IntersectionObserver(()=>{jump.hidden=field.getBoundingClientRect().bottom>0},{threshold:0}).observe(field)
@@ -179,7 +179,7 @@
  const assumptions=()=>description()+' • '+(lever?'زاویهٔ نیرو '+fmt(mechanics(plan,s,target).tilt*180/Math.PI)+' درجه، جرم میله '+fmt(plan.ideal?0:plan.beam)+' کیلوگرم، بازوی محرک '+fmt(Math.abs(mechanics(plan,s,target).normal))+' متر':('جرم قرقره '+fmt(pulley)+' کیلوگرم، گشتاور ایستایی و جنبشی '+fmt(staticTorque())+' و '+fmt(torque)+' نیوتن متر'))
  $('predict').onclick=()=>{
   if(!toggle('predict','اول حدس بزن، بعد آزمایش کن',
-   '<p>در یک ثانیهٔ اول، سرعت عمودی '+(lever?'بار اول':flex?'سر اول طناب':'بار')+' چه تغییری می‌کند؟ خط‌چین حدس تو را نشان می‌دهد. آیا سرعت صفر همیشه یعنی شتاب صفر؟</p><div class="tools">'+button('guessUp','↑ رو به بالا')+button('guessStill','ساکن')+button('guessDown','↓ رو به پایین')+button('guessClear','پاک کردن حدس')+'</div><small>شیب فرضی خط برابر یک متر بر مجذور ثانیه است. برای مقایسه، «شروع» را در نمودار بزن.</small>'))return
+   '<p>در یک ثانیهٔ اول، سرعت عمودی '+(lever?'بار اول':flex?'سر اول طناب':'بار')+' چه تغییری می‌کند؟ خط‌چین حدس تو را نشان می‌دهد. آیا سرعت صفر همیشه یعنی شتاب صفر؟</p><div class="tools">'+button('guessUp','رو به بالا')+button('guessStill','ساکن')+button('guessDown','رو به پایین')+button('guessClear','پاک کردن حدس')+'</div><small>شیب فرضی خط برابر یک متر بر مجذور ثانیه است. برای مقایسه، «شروع» را در نمودار بزن.</small>'))return
   pauseTrial()
   ;['guessUp','guessStill','guessDown','guessClear'].forEach((id,i)=>$(id).onclick=()=>{
    if(i!==3&&s.t)$('reset').click()
@@ -393,20 +393,25 @@
  transcript.innerHTML='<summary>متن کامل فیلم • برای رفتن به هر جمله، آن را انتخاب کن</summary>'
  for(const [time,speaker,text] of transcripts[Number(lever)]){
   const btn=document.createElement('button');btn.textContent=({'r':'جرقه','n':'راوی','j':'داور'})[speaker]+'، '+text
-  btn.onclick=()=>{$('lesson').currentTime=time;transcript.open=false;$('lesson').play().catch(()=>{})}
+  btn.dataset.time=time
+  btn.onclick=()=>{$('lesson').currentTime=time;$('lesson').play().catch(()=>{})}
   transcript.append(btn)
  }
- if(lever){
+ {
   const film=$('lesson'),quiz=document.createElement('div')
   quiz.id='filmQuiz'
   quiz.innerHTML=check('pauseQuestions','مکث برای پرسش')+'<div id="filmPrompt" hidden></div>'
   $('cinema').append(quiz)
-  const prompt=$('filmPrompt'),cues=transcripts[1]
-  const stops=[
+  const prompt=$('filmPrompt'),cues=transcripts[Number(lever)]
+  const stops=(lever?[
    [12,'سر دور کدام نقطه می‌چرخد؟',['نوک چانه','مفصل زیر جمجمه'],1],
    [22,'هنگام بلند شدن روی پنجه، کدام قسمت روی زمین می‌ماند؟',['زیر پنجه','پاشنه'],0],
    [31,'عضلهٔ دوسر بازو کجای ساعد را می‌کشد؟',['نزدیک مچ','نزدیک آرنج'],1]
-  ].map(([id,...rest])=>[cues[id][0]-.3,...rest])
+  ]:[
+   [8,'قرقرهٔ ثابت چه چیزی را تغییر می‌دهد؟',['جهت نیرو','وزن بار'],0],
+   [19,'برای بار ۲۰۰ نیوتنی و چهار رشتهٔ نگهدارنده، چه نیرویی لازم است؟',['۱۰۰ نیوتن','۵۰ نیوتن'],1],
+   [35,'با کشیدن دو متر طناب در این دستگاه، بار چقدر بالا می‌رود؟',['نیم متر','دو متر'],0]
+  ]).map(([id,...rest])=>[cues[id][0]-.3,...rest])
   let prev=0
   film.addEventListener('seeked',()=>{prev=film.currentTime;prompt.hidden=true})
   film.addEventListener('play',()=>prompt.hidden=true)
@@ -419,12 +424,16 @@
    film.pause()
    const [,question,options,answer]=next
    prompt.innerHTML='<strong>'+question+'</strong>'+options.map((v,i)=>button('choice'+i,v)).join('')+'<span role="status"></span>'+button('resumeLesson','ادامهٔ فیلم')
+   prompt.dataset.step='پرسش '+fmt(stops.indexOf(next)+1)+' از ۳'
    prompt.hidden=false
    options.forEach((v,i)=>$('choice'+i).onclick=()=>{
-    prompt.querySelector('span').textContent=i===answer?'درست گفتی!':'دوباره به محل چرخش دقت کن.'
+    prompt.querySelector('span').textContent=i===answer?'درست گفتی!':lever?'دوباره به محل چرخش دقت کن.':'به رشته‌های نگهدارنده و مسیر طناب دقت کن.'
+    $('choice'+i).dataset.result=i===answer?'correct':'retry'
+    window.labSound?.(i===answer?'success':'tap')
    })
    $('resumeLesson').onclick=()=>film.play()
-   $('choice0').focus()
+   $('choice0').focus({preventScroll:true})
+   $('cinema').scrollTo({top:0,behavior:'instant'})
   })
  }
  $('cinema').append(transcript)

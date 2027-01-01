@@ -12,7 +12,7 @@
 <label id="percentLabel">بازده ٪<input id="percent" inputmode="decimal"></label>
 <button id="check">بررسی پاسخ</button><b id="feedback" role="status"></b><button id="next" hidden>مرحلهٔ بعد</button></div></div>
 <div id="bench" hidden><div class="tools">
-<button id="add">＋ افزودن بار</button><button id="remove">حذف بار</button><button id="undo">برگشت</button>
+<button id="add"><i data-i="plus"></i>افزودن بار</button><button id="remove">حذف بار</button><button id="undo">برگشت</button>
 <button id="sample">طرح اولیه</button><button id="keep">ذخیرهٔ طرح</button><button id="restore">بازیابی</button></div>
 <div id="tip">پایه، بار و دسته را روی میله جابه‌جا کن. میله را افقی بکش تا روی پایه بلغزد. برای حرکت عمودی دسته، «دست» را انتخاب کن.</div></div>
 <section class="workshop"><aside><h3><i data-i="sliders"></i>تنظیم اهرم</h3>
@@ -37,9 +37,10 @@
 <div class="actions row"><button id="play"></button><button id="slow" title="حرکت آهسته">۱×</button><button id="reset" title="بازنشانی حرکت" aria-label="بازنشانی حرکت"><i data-i="reset"></i></button><button id="freeze" aria-pressed="false">تثبیت اعداد</button></div>
 <footer id="readings"></footer></article></section>
 <div class="row foot"><span>مبدأ خط‌کش از چپ<button id="labSettings" aria-expanded="false"><bdi dir="ltr">g = ۹٫۸ m/s²</bdi> · گرانش، دقت و مکث</button></span><button id="theory">فیزیک آزمایش <i data-i="book"></i></button></div></main>
+<footer class="author-credit" aria-label="سازنده"><img src="author-avatar.svg" width="38" height="38" alt=""><span><small>با کنجکاوی و کمی بازیگوشی</small><span>ساختهٔ <strong>پارسا مصطفائی</strong></span></span></footer>
 <div id="notice" role="status"></div>
-<dialog id="cinema" aria-labelledby="filmTitle"><div class="row"><strong id="filmTitle">جرقه و معمای سه اهرم</strong><button id="exitFilm" aria-label="بستن فیلم">×</button></div>
+<dialog id="cinema" aria-labelledby="filmTitle"><div class="row"><strong id="filmTitle">جرقه و معمای سه اهرم</strong><button id="exitFilm" aria-label="بستن فیلم"><i data-i="x"></i></button></div>
 <p id="soon" hidden role="alert">فیلم باز نشد. فایل فیلم یا نسخهٔ آفلاین نیروگاه رو بررسی کن.</p>
 <video id="lesson" controls playsinline preload="none" src="film/Jargheh-lever.mp4" aria-label="داستان اهرم‌ها"></video></dialog>
-<dialog id="modal"><button id="close" aria-label="بستن">×</button><div id="body"></div></dialog>
-<script src="icons.js"></script><script src="charts.js"></script><script src="lever.js"></script><script src="lever-scene.js"></script><script src="transcripts.js"></script><script src="classroom.js"></script><script src="anatomy.js"></script><script src="offline.js"></script></body></html>
+<dialog id="modal"><button id="close" aria-label="بستن"><i data-i="x"></i></button><div id="body"></div></dialog>
+<script src="icons.js"></script><script src="charts.js"></script><script src="lever.js"></script><script src="lever-scene.js"></script><script src="transcripts.js"></script><script src="classroom.js"></script><script src="anatomy.js"></script><script src="experience.js"></script><script src="offline.js"></script></body></html>

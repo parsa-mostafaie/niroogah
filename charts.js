@@ -8,7 +8,7 @@ const charts=(()=>{
     ['انرژی','J','انرژی دستگاه']
   ]
   const colors=['#145fe3','#bd4d14']
-  const icon='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg>'
+  const icon=LabIcons.svg('chart-no-axes-combined')
   el('field').insertAdjacentHTML('beforeend',`<button id="openPlot" aria-controls="plot" aria-expanded="false">${icon} نمودار</button>`)
   document.querySelector('section').insertAdjacentHTML('afterend',`
     <div id="plot" hidden role="region" aria-label="نمودارهای آزمایش">
@@ -23,8 +23,9 @@ const charts=(()=>{
       <div class="row plotInfo"><b id="quantity"></b><div id="plotValues"></div></div>
       <svg id="curve" role="img"></svg>
       <div class="row plotTime"><span>زمان <bdi dir="ltr">(s)</bdi></span><button id="plotLive" hidden>نمایش زنده</button><input id="probe" type="range" min="0" max="0" value="0" aria-label="بررسی زمان روی نمودار"><output id="probeTime"></output></div>
-      <div class="row plotNote"><small id="plotHint"></small><button id="backToRig">بازگشت به دستگاه ↑</button></div>
+      <div class="row plotNote"><small id="plotHint"></small><button id="backToRig">بازگشت به دستگاه</button></div>
     </div>`)
+  LabIcons.set('plotClose','x');LabIcons.set('backToRig','arrow-up','بازگشت به دستگاه')
   const panel=el('plot'),svg=el('curve'),probe=el('probe')
   const format=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:3,useGrouping:false})
   const fmt=v=>v==null?'—':format.format(Math.abs(v)<.0005?0:v)
@@ -127,7 +128,7 @@ const charts=(()=>{
     probe.disabled=data.length<2
     el('probeTime').textContent=fmt(row.t)+' s'
     probe.setAttribute('aria-valuetext',el('probeTime').textContent)
-    el('plotPlay').textContent=running?'Ⅱ مکث':end?'▶ ادامه':'▶ شروع'
+    LabIcons.set('plotPlay',running?'pause':'play',running?'مکث':end?'ادامه':'شروع')
     el('plotPlay').disabled=el('play').disabled
     const note=[
       'بالا مثبت و پایین منفی است. شیب خط، شتاب را نشان می‌دهد.',

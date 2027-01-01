@@ -1,6 +1,7 @@
 // The same three points drive the body drawing, the beam model and mirror quiz.
 ;(()=>{
  const {toggle,button,unit,fmt,openPanel,pauseTrial,save}=window.leverWorkshop
+ const roleIcons=['triangle','weight','biceps-flexed']
  const roles=['تکیه‌گاه','بار','عضله'],colors=['#1554cf','#047765','#c84612']
  const examples=[
   {title:'گردن',names:['پشت گردن','مفصل زیر جمجمه','مرکز جرم سر'],order:[2,0,1],origin:206,dist:[-65,0,69],range:-14},
@@ -17,15 +18,15 @@
   const points=item.dist.slice();if(index===2)points[1]=insert*9
   const rad=a*Math.PI/180,xx=d=>x+d*Math.cos(rad),yy=d=>y+d*Math.sin(rad)
   const group=art=>'<g transform="translate('+x+' '+y+') rotate('+a+')">'+art+'</g>'
-  const skin='url(#skin)',dark='#253857',bone='#fff5da',muscle='#d95746'
+  const skin='#dbece8',dark='#344e60',bone='#fffef6',muscle='#e99851'
   let shape=''
   if(!index){
-   shape='<path d="M119 244Q169 219 175 159H237Q231 209 291 244" fill="'+skin+'" stroke="'+dark+'" stroke-width="5"/>'+group('<path d="M-35 6Q-111 -21 -77 -88Q-53 -141 33 -125Q86 -113 82 -54L101 -24L86 -21Q91 26 37 16L0 0Z" fill="'+skin+'" stroke="'+dark+'" stroke-width="5"/><path fill="'+dark+'" d="M-50 1Q-127 -68 -62 -123Q-8 -164 54 -133Q104 -140 94 -98Q75 -75 28 -88L4 -48Q-33 -65 -17 -19Z"/>'+circle(52,-29,9,'#ff9181')+line(50,-63,68,-65,dark,4)+circle(62,-48,5,dark)+line(62,-3,79,-6,dark,3))+line(177,214,xx(-65),yy(-65),muscle,13)
+   shape='<path d="M118 247Q171 229 177 160H231Q232 218 290 247" fill="'+skin+'" stroke="'+dark+'" stroke-width="2.5"/>'+group('<path d="M-35 6Q-91 -4 -85 -65Q-83 -122 -24 -134Q45 -148 75 -97Q86 -78 82 -55L96 -29Q99 -23 84 -21L82 -3Q77 28 39 20L11 13L0 0Z" fill="'+skin+'" stroke="'+dark+'" stroke-width="2.5"/><path d="M-32 -7Q-72 -20 -68 -65Q-64 -106 -22 -117Q25 -130 52 -101Q69 -83 63 -57L73 -37L61 -31L59 -10L34 1L1 -13Z" fill="'+bone+'" stroke="#a4bbb8" stroke-width="1.5"/>'+circle(50,-68,11,'#dbece8')+line(39,-4,57,-8,'#a4bbb8',2))+[0,1,2,3].map(i=>'<rect x="197" y="'+(167+i*16)+'" width="22" height="12" rx="5" fill="'+bone+'" stroke="#a4bbb8"/>').join('')+line(177,216,xx(-65),yy(-65),muscle,10)
   }else if(index===1){
    const u=xx(-157),v=yy(-157)
-   shape=line(45,222,379,222,dark,4)+line(u-10,v-130,u,v-45,dark,76)+line(u-10,v-130,u,v-45,skin,67)+line(u-10,v-130,u,v-45,bone,16)+group('<path d="M-196 -84Q-285 0 -231 0L-165 -10Q-84 -17 -46 0H0L0 -27Q-109 -41 -125 -79Z" fill="'+skin+'" stroke="'+dark+'" stroke-width="5"/><path d="M-240 -14L-157 -51L-52 -16L-6 -12" stroke="'+bone+'" stroke-width="13" fill="none"/>')+line(u-38,v-119,xx(-248),yy(-248)-9,muscle,11)+line(327,206,349,207,skin,20)
+   shape=line(40,225,383,225,'#c2d4d2',2)+line(u-10,v-152,u,v-44,skin,65)+line(u-10,v-152,u,v-44,bone,14)+line(u+6,v-152,u+12,v-44,'#a4bbb8',2)+group('<path d="M-193 -91Q-210 -57 -254 -29Q-277 -8 -250 1Q-231 9 -206 1L-160 -11Q-107 -25 -54 -3Q-23 8 4 -2L2 -21Q-14 -36 -49 -36L-119 -54L-131 -91" fill="'+skin+'" stroke="'+dark+'" stroke-width="2.5"/><path d="M-244 -12L-157 -43L-88 -24L-14 -12" stroke="'+bone+'" stroke-width="12" fill="none" stroke-linejoin="round"/>'+circle(-157,-43,15,bone))+line(u-31,v-151,xx(-248),yy(-248)-15,muscle,9)
   }else{
-   shape=line(x,210,x,55,dark,68)+line(x,210,x,55,'#ffc49b',59)+line(x-21,190,x-21,52,'#ffe0b2',5)+line(x,210,x,55,bone,12)+group('<path d="M-19 -17Q25 -42 131 -24L249 -16L290 -39Q308 -36 288 -20L329 -29Q348 -20 296 8L249 10L60 22Q-28 32 -19 -17" fill="'+skin+'" stroke="'+dark+'" stroke-width="5"/>'+line(0,3,242,-2,bone,13)+line(241,-3,292,-15,bone,6)+circle(292,-42,20,'#2f8695')+circle(287,-50,7,'#88d5ca'))+line(x,67,xx(insert*9),yy(insert*9),muscle,12)+line(x+4,83,(x+xx(insert*9))/2,(67+yy(insert*9))/2,muscle,28)
+   shape=line(x,210,x,51,skin,55)+line(x,210,x,51,bone,13)+line(x-22,205,x-22,48,'#a4bbb8',2)+group('<path d="M-18 -14Q24 -36 122 -23L237 -15L268 -27Q283 -47 295 -42Q302 -37 292 -27L321 -29Q334 -25 319 -18L298 -10Q330 -16 326 -6L293 11L241 12L65 22Q-22 32 -18 -14Z" fill="'+skin+'" stroke="'+dark+'" stroke-width="2.5"/>'+line(0,-3,240,-3,bone,10)+line(0,10,240,5,bone,7)+'<g transform="translate(285 -35) rotate(-15)"><path d="M-19 0H19" stroke="'+dark+'" stroke-width="7"/><rect x="-29" y="-21" width="12" height="42" rx="5" fill="#779a9a"/><rect x="17" y="-21" width="12" height="42" rx="5" fill="#779a9a"/></g>')+line(x+3,71,xx(insert*9),yy(insert*9),muscle,7)+line(x+2,87,(x+xx(insert*9))/2,(71+yy(insert*9))/2,muscle,23)
   }
   let beam=line(43,132,377,132,dark,16),labels='',modelText=''
   targets=[]
@@ -75,15 +76,19 @@
   const item=examples[index]
   $('choices').innerHTML=examples.map((v,i)=>'<button aria-pressed="'+(i===index)+'">'+v.title+'</button>').join('')
   Array.from($('choices').children).forEach((b,i)=>b.onclick=()=>{index=i;attempt=[null,null,null];pick=0;done=mirror=false;insert=4;lesson()})
-  $('instructions').textContent='نشان را انتخاب کن، سپس محلش را روی تصویر یا فهرست شماره‌ها بزن. کدام نشان بین دو نشان دیگر است؟'
-  $('roleList').innerHTML=roles.map((v,i)=>'<button style="color:'+colors[i]+'" aria-pressed="'+(i===pick)+'">'+['▲','■','●'][i]+' '+v+'</button>').join('')
+  $('instructions').textContent='هر حرکت، یک اهرم پنهان دارد. سه نقش را روی بدن پیدا کن.'
+  $('bodyProgress').textContent=fmt(attempt.filter(v=>v!==null).length)+' از ۳ نقش'
+  $('bodyProgress').style.setProperty('--filled',attempt.filter(v=>v!==null).length/3*100+'%')
+  $('bodyExample').textContent=item.title
+  $('bodyMotion').textContent=['بالا نگه‌داشتن سر','بلند شدن روی پنجه','بالا آوردن بار'][index]
+  $('roleList').innerHTML=roles.map((v,i)=>'<button style="color:'+colors[i]+'" aria-pressed="'+(i===pick)+'">'+LabIcons.svg(roleIcons[i])+'<span>'+v+'</span>'+'</button>').join('')
   Array.from($('roleList').children).forEach((b,i)=>b.onclick=()=>{pick=i;for(const next of $('roleList').children)next.setAttribute('aria-pressed',next===b)})
   function place(i){
    if(done)return
    attempt=attempt.map(v=>v===pick?null:v);attempt[i]=pick;pick=(pick+1)%3
    lesson()
   }
-  $('positions').innerHTML=item.names.map((name,i)=>'<button>'+fmt(i+1)+' · '+name+' ← '+(roles[attempt[i]]||'؟')+'</button>').join('')
+  $('positions').innerHTML=item.names.map((name,i)=>'<button data-assigned="'+(attempt[i]!==null)+'"><b class="pointNumber">'+fmt(i+1)+'</b><span class="pointName">'+name+'</span><span class="pointRole" style="--role:'+colors[attempt[i]]+'">'+(attempt[i]===null?'انتخاب نقش':LabIcons.svg(roleIcons[attempt[i]])+roles[attempt[i]])+'</span></button>').join('')
   Array.from($('positions').children).forEach((b,i)=>b.onclick=()=>place(i))
   $('organs').onclick=e=>{
    const svg=$('organs').querySelector('svg')
@@ -92,10 +97,10 @@
    const d=targets.map(([x,y])=>Math.hypot(x-p.x,y-p.y))
    if(Math.min(...d)<40)place(d.indexOf(Math.min(...d)))
   }
-  $('verdict').textContent='';$('afterMirror').hidden=true;$('armStudy').hidden=true
+  $('verdict').textContent='';$('verdict').removeAttribute('data-success');$('afterMirror').hidden=true;$('armStudy').hidden=true
   $('judge').onclick=()=>{
    if(attempt.some((v,i)=>v!==item.order[i])){$('verdict').textContent='یک بار دیگر امتحان کن. نقطهٔ ثابت را پیدا کن، سپس محل کشش عضله را بگذار.';return}
-   done=true;mirror=true;$('afterMirror').hidden=false
+   done=true;mirror=true;$('verdict').dataset.success='true';$('afterMirror').hidden=false
    $('verdict').textContent='درست است! اهرم نوع '+['اول','دوم','سوم'][index]+' را در آینه ببین. چرا نوع آن تغییر نکرد؟'
    drawBody(.55)
   }
@@ -118,9 +123,10 @@
   requestAnimationFrame(animate)
  }
  $('bodyStudy').onclick=()=>{
-  if(!toggle('bodyStudy','بدن من، اهرم من','<div id="choices" class="tools"></div><p id="instructions"></p><div class="bodyPair"><div id="organs"></div><div id="beamMap"></div></div><div id="roleList" class="tools"></div><div id="positions" class="tools"></div><div class="tools">'+button('judge','بررسی و دیدن آینه')+'<b id="verdict" role="status"></b></div><div id="afterMirror" hidden><div class="tools">'+button('same','همان نشان وسط مانده')+button('different','چپ و راست ثابت مانده')+button('flip','چرخاندن آینه')+'</div></div><div id="armStudy" hidden><h3>اگر عضله جای دیگری وصل می‌شد چه می‌شد؟</h3><p>مدل سادهٔ ساعد با جرم اندام ۱٫۵ کیلوگرم در ۱۴ سانتی‌متری آرنج و بار نیم‌کیلویی در دست. فاصلهٔ آرنج تا دست ۳۲ سانتی‌متر است. در نمونهٔ ثابت، اتصال همیشه ۴ سانتی‌متر است. تنها نمونهٔ آزمایشی را تغییر بده.</p><label for="joint">اتصال آزمایشی<output id="jointV"></output></label><input id="joint" type="range" min="2" max="9" value="4"><label for="bend">زاویهٔ بالا آمدن ساعد<output id="angleV"></output></label><input id="bend" type="range" min="0" max="32" value="18"><div id="armResult"></div></div><small>فاصله‌ها برای آموزش ساده شده‌اند. در مدل میله، محل بین دو نقطه مهم است و فاصله‌ها هم‌مقیاس نیستند.</small>'))return
+  if(!toggle('bodyStudy','بدن من، اهرم من',LabIcons.svg('person-standing')+'<div class="bodyIntro"><span class="bodyEyebrow">کشف اهرم در بدن</span><p id="instructions"></p><div class="bodySteps"><span><b>۱</b> یک حرکت انتخاب کن</span><span><b>۲</b> نقش‌ها را پیدا کن</span><span><b>۳</b> در آینه بررسی کن</span></div></div><div id="choices" class="tools bodyTabs" aria-label="انتخاب اندام"></div><div class="bodyWorkspace"><div class="bodyPair"><div class="bodyDiagram"><div class="diagramHeading"><span>در بدن</span><b id="bodyExample"></b></div><div id="organs" aria-label="تصویر تعاملی اندام"></div><div id="bodyMotion"></div></div><div class="bodyDiagram bodyModel"><div class="diagramHeading"><span>مدل ساده</span><b>سه نقطه، یک اهرم</b></div><div id="beamMap"></div><small>ترتیب نقطه‌ها را با بدن مقایسه کن</small></div></div><div class="bodyAssignment"><div class="assignmentHeading"><b>نقش‌ها را جای‌گذاری کن</b><button id="bodyReset" aria-label="پاک کردن نقش‌ها" title="از نو">'+LabIcons.svg('rotate-ccw')+'</button></div><p class="assignmentHelp">یک نقش را انتخاب کن، بعد روی نقطهٔ تصویر یا نام آن بزن.</p><div id="roleList" class="tools"></div><div id="positions"></div><div id="bodyProgress"></div>'+button('judge','بررسی پاسخ')+'</div></div><div id="verdict" role="status"></div><div id="afterMirror" hidden><div class="tools">'+button('same','همان نشان وسط مانده')+button('different','چپ و راست ثابت مانده')+button('flip','چرخاندن آینه')+'</div></div><div id="armStudy" hidden><h3>اگر عضله جای دیگری وصل می‌شد چه می‌شد؟</h3><p>مدل سادهٔ ساعد با جرم اندام ۱٫۵ کیلوگرم در ۱۴ سانتی‌متری آرنج و بار نیم‌کیلویی در دست. فاصلهٔ آرنج تا دست ۳۲ سانتی‌متر است. در نمونهٔ ثابت، اتصال همیشه ۴ سانتی‌متر است. تنها نمونهٔ آزمایشی را تغییر بده.</p><label for="joint">اتصال آزمایشی<output id="jointV"></output></label><input id="joint" type="range" min="2" max="9" value="4"><label for="bend">زاویهٔ بالا آمدن ساعد<output id="angleV"></output></label><input id="bend" type="range" min="0" max="32" value="18"><div id="armResult"></div></div><small>فاصله‌ها برای آموزش ساده شده‌اند. در مدل میله، محل بین دو نقطه مهم است و فاصله‌ها هم‌مقیاس نیستند.</small>'))return
   pauseTrial();index=0;attempt=[null,null,null];pick=0;mirror=done=false;insert=4;angle=18
   $('joint').oninput=e=>{insert=+e.target.value;forearm()};$('bend').oninput=e=>{angle=+e.target.value;forearm()}
+  $('bodyReset').onclick=()=>{attempt=[null,null,null];pick=0;mirror=done=false;lesson()}
   lesson();openPanel()
  }
  const records=[]

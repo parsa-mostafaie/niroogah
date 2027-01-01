@@ -7,7 +7,7 @@
 <main><div class="row title"><div><small>علوم نهم　•　فصل ۹　 ماشین‌ها</small><h1>مزیت مکانیکی قرقره‌ها</h1></div><div class="row"><button id="watch" aria-haspopup="dialog" aria-label="تماشای فیلم قرقره‌ها"><i data-i="watch"></i>فیلم<span>قرقره‌ها</span></button><button id="save"><i data-i="plus"></i>ثبت داده</button><button id="full" title="تمام‌صفحه"><i data-i="full"></i></button></div></div>
 <div id="mission" hidden></div>
 <div id="bench" hidden>
-<div class="tools"><button id="swingMode">حرکت مستقل</button><button id="railMode">کفهٔ مشترک</button><button data-new="0"><b>⊙</b> ثابت</button><button data-new="1"><b>⊙</b> متحرک</button><button id="thread">عبور طناب</button><button id="attach">گره روی کفه</button><button id="undo">برگشت</button><button id="empty">پاک کردن</button><button id="sample">نمونه</button><button id="keep">ذخیرهٔ طرح</button><button id="restore">بازیابی</button></div>
+<div class="tools"><button id="swingMode">حرکت مستقل</button><button id="railMode">کفهٔ مشترک</button><button data-new="0"><i data-i="circle-dot"></i> ثابت</button><button data-new="1"><i data-i="circle-dot"></i> متحرک</button><button id="thread">عبور طناب</button><button id="attach">گره روی کفه</button><button id="undo">برگشت</button><button id="empty">پاک کردن</button><button id="sample">نمونه</button><button id="keep">ذخیرهٔ طرح</button><button id="restore">بازیابی</button></div>
 <div id="tip"></div></div><section class="workshop"><aside>
 <h3><i data-i="sliders"></i>تنظیم قرقره</h3>
 <div id="presets"><div class="seg" id="types"><button>ثابت</button><button>متحرک</button><button>مرکب</button></div></div><div id="inspector" hidden></div>
@@ -34,12 +34,13 @@
 <div id="secondMeter" hidden><span>سرعت سر دوم</span><strong><b id="vb"></b><small>m/s</small></strong></div>
 <button id="freeze" aria-pressed="false" title="ثابت نگه داشتن زمان و سرعت بدون توقف حرکت">تثبیت اعداد</button></div><div id="field"><svg id="scene" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg"></svg>
 <button id="aim" hidden></button><div id="method"><button id="hand">کشش مستقیم</button><button id="motor">وینچ</button></div><div class="tag"><u></u><span id="state"></span></div></div>
-<div id="dock"><div><b>وزنه‌ها</b><small>کیلوگرم • بکش روی کفه</small></div><div id="bins"></div><div id="total"><button id="more" aria-label="افزودن یک کیلوگرم">+</button><b id="mv"></b><button id="less" aria-label="برداشتن یک کیلوگرم">−</button></div></div>
+<div id="dock"><div><b>وزنه‌ها</b><small>کیلوگرم • بکش روی کفه</small></div><div id="bins"></div><div id="total"><button id="more" aria-label="افزودن یک کیلوگرم"><i data-i="plus"></i></button><b id="mv"></b><button id="less" aria-label="برداشتن یک کیلوگرم"><i data-i="minus"></i></button></div></div>
 <footer id="readings"></footer></article></section>
-<div class="row foot"><span><span id="summary"></span><button id="labSettings" aria-expanded="false"><bdi dir="ltr">g = ۹٫۸ m/s²</bdi> · گرانش، دقت و مکث</button></span><button id="theory">فیزیک آزمایش <i data-i="book"></i></button></div></main><div id="notice" role="status"></div><div id="ghost"></div>
+<div class="row foot"><span><span id="summary"></span><button id="labSettings" aria-expanded="false"><bdi dir="ltr">g = ۹٫۸ m/s²</bdi> · گرانش، دقت و مکث</button></span><button id="theory">فیزیک آزمایش <i data-i="book"></i></button></div></main>
+<footer class="author-credit" aria-label="سازنده"><img src="author-avatar.svg" width="38" height="38" alt=""><span><small>با کنجکاوی و کمی بازیگوشی</small><span>ساختهٔ <strong>پارسا مصطفائی</strong></span></span></footer><div id="notice" role="status"></div><div id="ghost"></div>
 <dialog id="cinema" aria-labelledby="filmTitle">
-<div class="row"><strong id="filmTitle">جرقه و خاموشی شهر</strong><button id="exitFilm" aria-label="بستن فیلم">×</button></div>
+<div class="row"><strong id="filmTitle">جرقه و خاموشی شهر</strong><button id="exitFilm" aria-label="بستن فیلم"><i data-i="x"></i></button></div>
 <video id="lesson" controls playsinline preload="none" src="film/Jargheh-v2.mp4" aria-label="داستان قرقره‌ها با زیرنویس فارسی"></video>
 </dialog>
-<dialog id="modal"><button id="close" aria-label="بستن">×</button><div id="body"></div></dialog>
-<script src="icons.js"></script><script src="charts.js"></script><script src="physics.js"></script><script src="scene.js"></script><script src="builder.js"></script><script src="swing.js"></script><script src="app.js"></script><script src="transcripts.js"></script><script src="classroom.js"></script><script src="offline.js"></script></body></html>
+<dialog id="modal"><button id="close" aria-label="بستن"><i data-i="x"></i></button><div id="body"></div></dialog>
+<script src="icons.js"></script><script src="charts.js"></script><script src="physics.js"></script><script src="scene.js"></script><script src="builder.js"></script><script src="swing.js"></script><script src="app.js"></script><script src="transcripts.js"></script><script src="classroom.js"></script><script src="experience.js"></script><script src="offline.js"></script></body></html>

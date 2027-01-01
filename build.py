@@ -32,12 +32,13 @@ def build(page, output, scripts, film):
     replace('<link rel="manifest" href="manifest.webmanifest">','')
     replace('<link rel="stylesheet" href="classroom.css">','<style>'+read('classroom.css')+'</style>')
     replace('<script src="offline.js"></script>','')
-    for script in ['icons','charts',*scripts,'transcripts','classroom']:
+    for script in ['icons','charts',*scripts,'transcripts','classroom','experience']:
         replace(f'<script src="{script}.js"></script>', '<script>'+read(script+'.js')+'</script>')
     for source, standalone in [('index.html','Niroogah.html'), ('lever.html','Niroogah-lever.html')]:
         src = src.replace(f'href="{source}"', f'href="{standalone}"')
     tag = f'src="{film}"'
     replace(tag, 'src="'+data(Path(film), 'video/mp4')+'"')
+    replace('src="author-avatar.svg"', 'src="'+data(Path('author-avatar.svg'), 'image/svg+xml')+'"')
     tmp = Path(output + '.tmp')
     tmp.write_text(src+'<!--'+read('OFL.txt')+'-->', 'utf8')
     tmp.replace(output)
@@ -45,7 +46,7 @@ def build(page, output, scripts, film):
 build('index.html', 'Niroogah.html', ['physics','scene','builder','swing','app'], 'film/Jargheh-v2.mp4')
 build('lever.html', 'Niroogah-lever.html', ['lever','lever-scene','anatomy'], 'film/Jargheh-lever.mp4')
 
-shell='index.html lever.html style.css classroom.css icons.js charts.js physics.js scene.js builder.js swing.js app.js lever.js lever-scene.js transcripts.js classroom.js anatomy.js offline.js font.woff2 OFL.txt manifest.webmanifest icon-192.png icon-512.png'.split()
+shell='index.html lever.html style.css classroom.css icons.js charts.js physics.js scene.js builder.js swing.js app.js lever.js lever-scene.js transcripts.js classroom.js experience.js anatomy.js offline.js author-avatar.svg font.woff2 OFL.txt lucide-LICENSE.txt manifest.webmanifest icon-192.png icon-512.png'.split()
 films=['film/Jargheh-lever.mp4','film/Jargheh-v2.mp4']
 def digest(files):
     sha=hashlib.sha256()

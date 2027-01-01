@@ -318,6 +318,7 @@ function initFlex(){
   if(!el)return
   e.preventDefault();pause()
   const fresh='new' in el.dataset,add=+el.dataset.add,q=point(e)
+  if(add)window.labGhost(el)
   if(fresh){
    if(bodies.length>=14)return notice('تا ۱۲ قرقره جا می‌گیرد')
    const moving=+el.dataset.new
@@ -340,8 +341,7 @@ function initFlex(){
   h.y=clamp(h.fresh||h.wire?q.y:h.py+dy,43,b.side&&b.kg?377:412)
   if(h.add){
    h.target=near(q,68)
-   Object.assign($('ghost').style,{background:palette[h.add],display:'block',left:e.clientX+'px',top:e.clientY+'px'})
-   $('ghost').textContent=fa(h.add)+' kg'
+   Object.assign($('ghost').style,{display:'block',left:e.clientX+'px',top:e.clientY+'px'})
   }else if(h.wire)addNode(near(q,38))
   else if(b.fixed||h.fresh||wire){b.x=h.x;b.y=h.y;cable()}
   else if(!running){last=performance.now();running=true;controls()}

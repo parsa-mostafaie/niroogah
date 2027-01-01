@@ -51,7 +51,7 @@ function update(){
  if(flex)return paintFlex()
  $('aim').hidden=!playing
  if(playing){
-  $('aim').textContent=win?'✓ موفق شدی':(running?'Ⅱ مکث':'▶ شروع')+'  •  '+fa(s.y)+' متر'
+  LabIcons.set('aim',win?'circle-check':running?'pause':'play',win?'موفق شدی':(running?'مکث':'شروع')+'  •  '+fa(s.y)+' متر')
   $('aim').classList.toggle('hit',Math.abs(s.y-target())<=.1)
   $('aim').disabled=win
  }
@@ -71,7 +71,7 @@ function controls(){
  Array.from($('types').children).forEach((el,i)=>{el.classList.toggle('on',2**i===n);el.disabled=win})
  syncLab();$('force').disabled=win
  $('free').classList.toggle('on',!playing&&!building);$('game').classList.toggle('on',playing)
- $('play').innerHTML=running?'Ⅱ　مکث':s.t?'▶　ادامه':'▶　شروع آزمایش'
+ LabIcons.set('play',running?'pause':'play',running?'مکث':s.t?'ادامه':'شروع آزمایش')
  $('play').disabled=win||building&&!flex&&!ready()||flex&&wire;$('build').classList.toggle('on',building)
  $('vectors').setAttribute('aria-checked',vectorsOn);$('measure').setAttribute('aria-checked',measureOn)
  update()
@@ -243,7 +243,7 @@ function startDrag(e){
   dragging.offset=178*Math.sqrt(F/+$('force').max)
   last=performance.now();running=true;controls()
  }else if(kind!=='tray'){
-  $('ghost').textContent=fa(value)+' kg';$('ghost').style.background=palette[value]||'#23578d'
+  window.labGhost(el)
   $('field').classList.add('dropping')
  }
 }

@@ -126,7 +126,7 @@ function update(){
   readout=[...values,...energies,q.potential,q.motion,s.heat,s.impact]
 }
 function playback(){
-  $('play').textContent=running?'Ⅱ　مکث':s.t?'▶　ادامه':'▶　شروع آزمایش'
+  LabIcons.set('play',running?'pause':'play',running?'مکث':s.t?'ادامه':'شروع آزمایش')
   $('slow').textContent=slow?'۰٫۲۵×':'۱×'
   $('slow').classList.toggle('active',slow)
   $('freeze').disabled=!running
@@ -336,13 +336,14 @@ $('scene').onpointerdown=e=>{
   const part=e.target.closest('[data-part]')?.dataset.part
   if(!part||drag||mode==='game'||e.button!==0)return
   const hand=part==='effort'&&plan.drive==='hand'
-  if(mode!=='build'&&!hand)return
   e.preventDefault()
   $('scene').setPointerCapture(e.pointerId)
   const {x,y}=position(e)
   if(part.startsWith('load'))selected=+part.slice(4)
   const field=part.startsWith('load')?'x':part==='beam'?'pivot':part
-  drag={id:e.pointerId,x,y,part,field,hand,start:field==='x'?load().x:plan[field]}
+  drag={id:e.pointerId,x,y,part,field,hand,start:field==='x'?load().x:plan[field],angle:s.angle,force:plan.force}
+  $('scene').dataset.dragging=part
+  document.body.classList.add('grabbing')
   if(hand){
     target=drag.height=(plan.effort-plan.pivot)*Math.sin(s.angle)
     run(true)
@@ -352,13 +353,23 @@ $('scene').onpointermove=e=>{
   if(drag?.id!==e.pointerId)return
   const {x,y}=position(e)
   if(drag.hand){target=drag.height+(y-drag.y)/scale;return}
-  const dx=(x-drag.x)/scale*(drag.part==='beam'?-1:1)
+  if(drag.part==='effort'&&plan.drive==='force'){
+    const dx=x-drag.x,dy=y-drag.y
+    if(!drag.intent&&Math.hypot(dx,dy)>6)drag.intent=Math.abs(dy)>Math.abs(dx)?'force':'position'
+    if(drag.intent==='force'){edit('force',clamp(Math.round(drag.force+(y-drag.y)*2),-400,400));return}
+    if(!drag.intent)return
+  }
+  const dx=((x-drag.x)*Math.cos(drag.angle)+(y-drag.y)*Math.sin(drag.angle))/scale*(drag.part==='beam'?-1:1)
   edit(drag.field,clamp(Math.round((drag.start+dx)*20)/20,0,2))
 }
 function release(e){
   if(e&&e.pointerId!==drag?.id)return
+  delete $('scene').dataset.dragging
+  document.body.classList.remove('grabbing')
   drag=null;target=null;update()
 }
+$('scene').onpointerup=e=>{if($('scene').hasPointerCapture(e.pointerId))$('scene').releasePointerCapture(e.pointerId)}
+$('scene').onpointercancel=release
 $('scene').onlostpointercapture=release
 window.addEventListener('blur',()=>release())
 
