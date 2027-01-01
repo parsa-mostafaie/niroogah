@@ -7,7 +7,7 @@ with sync_playwright() as pw:
                                 ('lever.html',1280,790),('Niroogah-lever.html',1366,850),('Niroogah-lever.html',390,844),('Niroogah-lever.html',360,800)]:
         lever='lever' in source
         prefix='lever-' if lever else ''
-        duration=3693/24 if lever else 3081/24
+        duration=3577/24 if lever else 3081/24
         page=chrome.new_page(viewport=dict(width=width,height=height),offline=True)
         page.on('pageerror',lambda e: errors.append(str(e)))
         page.goto(Path(source).resolve().as_uri())

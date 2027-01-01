@@ -1,6 +1,6 @@
 """Build a single clock for the edited voice, drawings, captions and foley."""
 from pathlib import Path
-import json, sys, subprocess, runpy
+import json, sys, subprocess, runpy, os
 import numpy as np
 from retake import take,readings,model
 from foley import design
@@ -9,9 +9,10 @@ from scipy.signal import resample_poly, butter, sosfilt
 
 root=Path(__file__).resolve().parent
 cache=root/'gemini-lever'
-work=root.parent/'review/lever-voice'
+work=Path(os.environ.get('NIROOGAH_LEVER_WORK',root.parent/'review/lever-voice'))
 work.mkdir(parents=True,exist_ok=True)
 rate=24000
+take_metadata={}
 helper=Path.home()/'.codex/skills/persian-motion-video/scripts/align_fa.py'
 
 def read_cues():
@@ -37,15 +38,24 @@ def clean(path):
 def prepare():
     cues=read_cues()
     batches=runpy.run_path(str(root/'gemini-lever.py'))['job']()['segments']
-    manifest=json.loads((cache/'original.manifest.json').read_text('utf8'))
+    selected_path=root/'lever-takes/manifest.json'
+    selected=json.loads(selected_path.read_text('utf8'))['takes'] if selected_path.exists() else {}
+    manifest=json.loads((cache/'original.manifest.json').read_text('utf8')) if not selected else None
     plan=[]
     knots=[]
     frame=0
     for i,((at,who,caption),part) in enumerate(zip(cues,batches,strict=True)):
         key=part['id']+'.1'
         code=f'L{i:02}'
-        if code in readings:
-            voice=clean(take(code));meta={'model':model}
+        if selected and not take_metadata:
+            # These are final trimmed dry clips. Never filter or trim them twice.
+            meta=selected[code]
+            sr,pcm=wavfile.read(selected_path.parent/meta['file'])
+            assert sr==rate and pcm.ndim==1 and pcm.dtype==np.int16
+            assert meta['voice']==part['voice']
+            voice=pcm/32767.
+        elif code in readings:
+            voice=clean(take(code));meta=take_metadata.get(code,{'model':model})
         else:
             meta=manifest['parts'][key]
             assert meta['voice']==part['voice'] and meta['model']=='gemini-3.8-flash-lite-tts'

@@ -7,9 +7,10 @@ function gem(x,y,r,colors){
  dot(x,y,r,enamel(x,y,r,...colors));dot(x-r*.33,y-r*.42,r*.18,'#ffffffbb')
 }
 const brass=['#fff7b9','#ffc640','#eb761d','#993832'],steel=['#ffffff','#b5e7ff','#6597d7','#28457e']
-function puppet(t,x,y,size,mouth,mood,{head=0,toe=0,arm=null,grip=false,hat=false}={}){
+function puppet(t,x,y,size,mouth,mood,{head=0,toe=0,arm=null,grip=false,hat=false,emotion=null}={}){
  const stage=arm!==null,bob=stage?-toe*18:sin(t*4)*7,shine=.5+.5*sin(3*t)
- const startled=mood==='shock',happy=mood==='party',effort=mood==='strain'
+ const startled=emotion?.shock??+(mood==='shock'),happy=emotion?.party??+(mood==='party'),effort=emotion?.strain??+(mood==='strain')
+ const raised=Math.max(startled,happy),lerp=(a,b,u)=>a+(b-a)*u
  const lean=stage||grip?0:.033*sin(t*3)
  group(x,y+bob,size,lean,()=>{
   glow(0,-27,182,'#1e9aff26')
@@ -17,11 +18,16 @@ function puppet(t,x,y,size,mouth,mood,{head=0,toe=0,arm=null,grip=false,hat=fals
    let a=k*115,b=28+17*sin(t*5+k)
    if(stage&&k>0){a=90+64*cos(arm);b=37-64*sin(arm)}
    if(grip&&k<0){a=(750-x)/size;b=(369-y-bob)/size}
-   if(happy||startled){a=k*130;b=-106+20*sin(t*8)}
+   a=lerp(a,k*130,raised);b=lerp(b,-106+20*sin(t*8),raised)
    const P=new Path2D;P.moveTo(k*40,6)
-   if(stage&&k>0&&!happy&&!startled){P.lineTo(90,37);P.lineTo(a,b)}else P.quadraticCurveTo(k*95,62,a,b)
+   if(stage&&k>0){
+    // Morph the articulated elbow into the raised-arm curve continuously.
+    const sx=k*40,sy=6,cx=k*95,cy=62
+    P.quadraticCurveTo(lerp((sx+90)/2,(sx+cx)/2,raised),lerp((sy+37)/2,(sy+cy)/2,raised),lerp(90,(sx+2*cx+a)/4,raised),lerp(37,(sy+2*cy+b)/4,raised))
+    P.quadraticCurveTo(lerp((90+a)/2,(cx+a)/2,raised),lerp((37+b)/2,(cy+b)/2,raised),a,b)
+   }else P.quadraticCurveTo(k*95,62,a,b)
    path(P,ink,27);path(P,'#53749f',19);c.setLineDash([4,6]);path(P,'#afd6ef',17);c.setLineDash([]);path(P,'#effaff60',5)
-   if(stage&&k>0&&!happy&&!startled){dot(90,37,15,ink);gem(90,37,11,steel);dot(90,37,5,blue)}
+   if(stage&&k>0&&raised<1){c.save();c.globalAlpha*=1-raised;dot(90,37,15,ink);gem(90,37,11,steel);dot(90,37,5,blue);c.restore()}
    group(a,b,1,k*(.3+.17*sin(4*t)),()=>{
     dot(0,0,24,ink);gem(0,0,20,brass)
     for(let d of [-1,1]){line(10*d,5,12*d,11,3,'#a94d27');line(9*d,4,11*d,9,1,'#ffe98b')}
@@ -39,7 +45,7 @@ function puppet(t,x,y,size,mouth,mood,{head=0,toe=0,arm=null,grip=false,hat=fals
   dot(0,35,33,ink);dot(0,35,29,grad(6,58,'#5ecfff','#2662ff','#152580'))
   group(0,35,1,t*.7,()=>{c.setLineDash([9,4]);dot(0,0,25,mint,2);c.setLineDash([])})
   glow(0,35,32+shine*10,'#41f6ff88');bolt(0,35,1.32,white)
-  group(-6,-65,1,startled?-.21:stage?-.26*head+.034*sin(t*2.7):.082*sin(t*2.7),()=>{
+  group(-6,-65,1,lerp(stage?-.26*head+.034*sin(t*2.7):.082*sin(t*2.7),-.21,startled),()=>{
    const ax=-9+4*sin(4*t)+5*head
    line(0,-60,ax,-99,10,ink);line(-1,-61,ax-1,-99,4,'#abdff9')
    glow(ax,-100,39+shine*11,effort?'#ff263777':'#ffaa3577');dot(ax,-100,15,ink);gem(ax,-100,11,effort?['#fff4cb','#ff7672','#e92c58']:brass)
@@ -57,12 +63,15 @@ function puppet(t,x,y,size,mouth,mood,{head=0,toe=0,arm=null,grip=false,hat=fals
    for(let k of [-1,1]){
     let a=k*33+gaze,b=-7-head*6
     glow(a,b,31,'#4af9ff55')
-    if(effort||happy){let dy=happy?-9:9;line(a-12,b,a,b+dy,7,mint);line(a,b+dy,a+12,b,7,mint)}
-    else{
-     const h=3+blink*(startled?16:12)
+    const expression=Math.max(effort,happy)
+    if(expression){c.save();c.globalAlpha*=expression;let dy=lerp(9,-9,happy);line(a-12,b,a,b+dy,7,mint);line(a,b+dy,a+12,b,7,mint);c.restore()}
+    if(expression<1){
+     c.save();c.globalAlpha*=1-expression
+     const h=3+blink*(12+4*startled)
      box(a-9,b-h,18,h*2,9,grad(b-h,h*2,'#f9fffb',mint,'#13cde2'))
      if(h>8)dot(a-3,b-h+5,3,white)
      line(a-8,b-h-6-k*3,a+8,b-h-6+k*3,2.5,'#a2f7ff')
+     c.restore()
     }
     glow(44*k,17,14,'#ff627d55');for(let m=-1;m<=1;m++)line(44*k+m*5,15,42*k+m*5,20,2.6,'#ff8b9e')
    }

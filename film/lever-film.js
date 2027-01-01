@@ -1,6 +1,6 @@
 // Shared Jargheh puppet, articulated replay controls.
-function spark(t,x,y,size,mood,head=0,toe=0,arm=0,mouth=0){
- puppet(t,x,y,size,mouth,mood,{head,toe,arm})
+function spark(t,x,y,size,mood,head=0,toe=0,arm=0,mouth=0,emotion=null){
+ puppet(t,x,y,size,mouth,mood,{head,toe,arm,emotion})
 }
 const cyan='#5ecaff',lime='#79ffac',orange='#ff9447',pink='#ff4879'
 const mix=(a,b,u)=>a+(b-a)*u, ease=(t,a,b)=>smooth((t-a)/(b-a))
@@ -98,17 +98,23 @@ function replay(p,zoom=1,tx=640,ty=330,n=2){
 // The stillness contest: the judge catches the one part that kept moving.
 function finale(t){
  const push=ease(t,127.7,129.1),scan=ease(t,130.4,131.2),caught=ease(t,132.82,133.22)
- const x=357+16*push,y=354+26*push,z=1.79+.22*push
- glow(x,283,390,'#238cff88')
- oval(x,568,244,31,ink);oval(x,562,227,23,blue);oval(x,555,212,17,mint)
- for(let i=0;i<3;i++){
-  c.setLineDash([3,17+i*9]);c.lineDashOffset=(t-127)*(i===1?32:-24)
-  dot(x,306,235+i*14,'#7dedff66',3);c.setLineDash([])
- }
+ const settle=ease(t,126.5,127.65),old=dramaPose(126.5)
+ const x=mix(old.x,357+16*push,settle),y=mix(old.y,354+26*push,settle),z=mix(1.87,1.79+.22*push,settle)
+ const bodyTime=mix(t,127,settle)
+ fade(settle,()=>{
+  glow(x,283,390,'#238cff88')
+  oval(x,568,244,31,ink);oval(x,562,227,23,blue);oval(x,555,212,17,mint)
+  for(let i=0;i<3;i++){
+   c.setLineDash([3,17+i*9]);c.lineDashOffset=(t-127)*(i===1?32:-24)
+   dot(x,306,235+i*14,'#7dedff66',3);c.setLineDash([])
+  }
+ })
+ fade(1-settle,()=>oval(x,560,175,20,'#03081b99'))
  // Keep the body frozen, while the mouth still follows Leda’s dry track.
- spark(127,x,y,z,'',0,0,.91,jaw)
- feather(637+43*sin(t*2),100+(t-126.5)*58,.7,.45*sin(3*t))
- fade(1-push,()=>{clockFace(907,234,1.3,1);label('مسابقه شروع شد',907,418,44,mint)})
+ spark(bodyTime,x,y,z,'',0,0,.91,jaw,{shock:0,party:1-settle,strain:0})
+ feather(mix(old.x+243,637+43*sin(t*2),settle),mix(old.y+1.87*(-106+20*sin(t*8)),100+(t-126.5)*58,settle),mix(.78,.7,settle),mix(.92,.45*sin(3*t),settle))
+ fade(1-settle,()=>stamp('بی‌گناه!',875,290,389,mint,t-124))
+ fade(settle*(1-push),()=>{clockFace(907,234,1.3,1);label('مسابقه شروع شد',907,418,44,mint)})
  fade(push,()=>{
   const col=caught?gold:mint
   glow(931,329,340,caught?'#ff775144':'#1754ff66')
@@ -127,6 +133,10 @@ function finale(t){
    if(caught)rays(x,cy,.66+.09*sin(10*t),gold)
   })
  })
+}
+function dramaPose(t){
+ const shock=1-ease(t,2.08,2.78)
+ return {x:365+sin(t*2)*8,y:362+sin(4*t)*7,emotion:{shock,party:ease(t,124,124.4),strain:ease(t,2.08,2.78)*(1-ease(t,4.24,4.6))+ease(t,13.35,13.75)*(1-ease(t,15.6,16))}}
 }
 function drama(t){
  if(t<1||t>=118&&t<119){
@@ -169,12 +179,12 @@ function drama(t){
  }
  let now=t
  let mood=t<2.4?'shock':t<4.6||t>=13.5&&t<16?'strain':t>=124?'party':''
- let x=365+sin(now*2)*8,y=362+sin(4*now)*7
+ let {x,y,emotion}=dramaPose(t)
  oval(x,560,175,20,'#03081b99')
- spark(now,x,y,1.87,mood,0,0,.91,jaw)
+ spark(now,x,y,1.87,mood,0,0,.91,jaw,emotion)
  {
-  if(mood==='shock'||mood==='party')feather(x+243,y+1.87*(-106+20*sin(t*8)),.78,.92)
-  else feather(x+242,y-65,1.02,.52)
+  const raised=Math.max(emotion.shock,emotion.party)
+  feather(x+242+raised,mix(y-65,y+1.87*(-106+20*sin(t*8)),raised),mix(1.02,.78,raised),mix(.52,.92,raised))
  }
  if(t>=10&&t<13.5){for(let j=0;j<3;j++)dot(815+80*j,421,14,t>10.2+j*.64?red:ink)}
  if(t<4.6){stamp('حذف شدی!',902,285,399,red,t-1);label('مسابقهٔ مجسمه‌ها',900,402,41)}
@@ -421,7 +431,7 @@ function draw(time){
  jaw=movie.jaw[Math.round(time*24)]||0
  c.lineJoin=c.lineCap='round'
  let k=t>=26&&t<45?1:t>=52&&t<70?2:t>=72.5&&t<102?3:0
- set(t>=126.5?127:t,k)
+ set(t>=126.5?mix(t,127,ease(t,126.5,127.65)):t,k)
  if(t>=126.5)finale(t)
  else if(k)study(t,k)
  else if(t>=102&&t<110)quiz(t)

@@ -1,11 +1,12 @@
 """From repo root: python film/render-lever.py [--render]."""
-import sys, subprocess, base64, json
+import sys, subprocess, base64, json, os
 from pathlib import Path
 from io import BytesIO
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
 root = Path('film')
+sources=Path(os.environ.get('NIROOGAH_LEVER_SOURCES',root))
 tmp = Path('review')
 tmp.mkdir(exist_ok=True)
 from lever_voice import work
@@ -22,8 +23,8 @@ with sync_playwright() as pw:
     page.evaluate('d=>window.movie=d',movie)
     helpers=(root/'film.js').read_text('utf8').split('function sky(')[0]
     page.add_script_tag(content=helpers)
-    page.add_script_tag(path='film/studio.js')
-    page.add_script_tag(path=str(root/'lever-film.js'))
+    page.add_script_tag(path=str(sources/'studio.js'))
+    page.add_script_tag(path=str(sources/'lever-film.js'))
     page.evaluate("""()=>{c.font='900 57px Vazir';for(let [,words] of movie.captions){
       if(words.length>2 || c.measureText(words.map(w=>w[2]).join(' ')).width>950) throw Error('Long caption')
     }}""")

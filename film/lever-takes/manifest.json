@@ -1,0 +1,501 @@
+{
+  "revision": "lever-smooth-20270101-143455",
+  "processing": "Final trimmed 24 kHz mono PCM16; use without further cleaning. Native pitch.",
+  "takes": {
+    "L00": {
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-lite-tts",
+      "version": "previous",
+      "reason": "نسخه قدیم طبیعی‌تر و زنده‌تر ادا شده است.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "00.wav",
+      "sha256": "90a10efb2023ca41307dc99469cb5983b68ca61f0a628032df7f66630dec28bc"
+    },
+    "L01": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth2",
+      "reason": "اجرای دوم روان‌تر و طبیعی‌تر است و مکث غیرعادی ندارد.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "01.wav",
+      "sha256": "f8d2ee53224877d90c3e971807c1ebd92c9cd0495b6b7a3d05968548d5bb0500"
+    },
+    "L02": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "کلمه دماغ با تلفظ صحیح و نرم‌تر ادا شده است.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "02.wav",
+      "sha256": "606b6c73a07596a8de2117b3f203de78546b94992f20618b179c2b9e8ea32c90"
+    },
+    "L03": {
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "اضافه‌ها و پیوستگی کلام روان‌تر شده است.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "03.wav",
+      "sha256": "3d148e62ced681735b853a7f415a340fdeecc9525de732d8ceb7be1d8c50c116"
+    },
+    "L04": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "لحن و طنز کلام در نسخه جدید بهتر منتقل شده است.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "04.wav",
+      "sha256": "1be86da23dc546ffaf61e722d70661109358b6693127bd4d0421d66f24fc5fb1"
+    },
+    "L05": {
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-lite-tts",
+      "version": "previous",
+      "reason": "تلفظ و ریتم در نسخه قدیم طبیعی‌تر و روان‌تر است.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "05.wav",
+      "sha256": "2c8eb93a569b30c08de594bd517613fd28acedcfb4a1ddd91eda9c97dafb5d2b"
+    },
+    "L06": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "نسخه جدید گرم‌تر و با حس طنز بهتری ادا شده است.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "06.wav",
+      "sha256": "39556ed4f5814b8d94925df9a3c8cf79a1ee2ba9014fbd590d914cdc919ac353"
+    },
+    "L07": {
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-lite-tts",
+      "version": "previous",
+      "reason": "نسخه قدیمی‌تر پیوستگی و طنین طبیعی‌تری در کلمات دارد.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "07.wav",
+      "sha256": "c5cabe99c8ad7adb240675deb73187a348a89b55f2e7b065d0ce834aa98ffe71"
+    },
+    "L08": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "نسخه جدید کلمات را روان‌تر و با لحن محاوره‌ای بهتری بیان می‌کند.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "08.wav",
+      "sha256": "a71c0dc6f064a4d156c9dca6304fc722272590163467319584dbf5d9fb4b4468"
+    },
+    "L09": {
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-lite-tts",
+      "version": "previous",
+      "reason": "تلفظ لحن و ریزش کلام در نسخه قدیمی طبیعی‌تر و پویاتر بود.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "09.wav",
+      "sha256": "a4def20c6e7523c685a9c9181b2480edd76224666e6c8bac4fa06c5c71cb3c9c"
+    },
+    "L10": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "نسخه جدید گرم‌تر، صمیمی‌تر و با طراوت به گوش می‌رسد.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "10.wav",
+      "sha256": "e4c17819a8359dc81f531ac21d82362fc3093a65cc0c5abec2726800566990ad"
+    },
+    "L11": {
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "روانی کلام و لحن پرسشی در نسخه جدید بهتر رعایت شده است.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "11.wav",
+      "sha256": "947bacdae1e09178ad4fce2c760c896242a94a60b8c8573d52ef06a771a77cd7"
+    },
+    "L12": {
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "اتصال کلمات و واکه‌های کوتاه در نسخه جدید طبیعی‌تر و روان‌تر است.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "12.wav",
+      "sha256": "84f6fe82ffce7750f1c5e0ce5437133edea73e7158ddd4e6ff941e66cb501965"
+    },
+    "L13": {
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "تلفظ روان‌تر و طبیعی‌تر در نسخه جدید.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "13.wav",
+      "sha256": "c470e8877745fbaf06d8ef339acc0ee097aba6a316f1378831d68654a5751977"
+    },
+    "L14": {
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth2",
+      "reason": "نسخه دوم پیوسته‌تر و بدون تقطیع نامتعارف ادا شده است.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "14.wav",
+      "sha256": "ff2a681aae52fd507afda833412ed8e567f98ccbd65d5764e72da0914f2dc359"
+    },
+    "L15": {
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth2",
+      "reason": "نسخه دوم جریان تنفس و ریتم طبیعی‌تری دارد.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "15.wav",
+      "sha256": "a82a291616ec47c0fe61f95ab950639bb9f253fb1d136fff7791d2ff306e992a"
+    },
+    "L16": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "previous",
+      "reason": "Retain previously reviewed take: new ASR and experimental phones raise a possible word-form regression; model preference alone is insufficient.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "16.wav",
+      "sha256": "792cf30263542ed46afe2e2762cfc2d6e1823107a8bc89c454bc05a77713a85e"
+    },
+    "L17": {
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "آهنگ کلام و طنین مطلوب‌تر.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "17.wav",
+      "sha256": "dd5673e0cd9391910cb46a318f17ab9879aa066f1cdf500b14cbcc07ad19e57d"
+    },
+    "L18": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "مکث و لحن بیان روان‌تر.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "18.wav",
+      "sha256": "1d18befe8001efcef1ebe432a2bea47f45a4f2b694f4b6a456a2ef8be5e4e664"
+    },
+    "L19": {
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-lite-tts",
+      "version": "previous",
+      "reason": "Retain previous take: comparison transcript suggests a possible change from کفشات to کفش‌هام.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "19.wav",
+      "sha256": "d95b1936fb91386a57f69a6d6a6325610549b06da20f660e1b1636f8dbbcceb9"
+    },
+    "L20": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "لحن طبیعی‌تر و اجرای پویاترِ تعجب.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "20.wav",
+      "sha256": "73dd5f3051fecdc9644e7289c2b070a23bfa48c364bc47dfe6038967b94e3749"
+    },
+    "L21": {
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "آهنگ کلام صمیمی‌تر و اتصال روان‌تر واژه‌ها.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "21.wav",
+      "sha256": "47a45f879fb6f43fdc550a2d7484714a791c806cd9e7d0b84a47a67587017b1b"
+    },
+    "L22": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "وضوح بالاتر و ریتم مناسب‌تر برای مفهوم آموزشیِ جمله.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "22.wav",
+      "sha256": "9b7799b443cd55aa8a25588d070f9cb263c51c38cf851b5173171d49b3c40ec5"
+    },
+    "L23": {
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "تلفظ روان‌تر و طبیعی‌تر در نسخهٔ جدید.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "23.wav",
+      "sha256": "25cf44b94d858305b7bd9457022a52fac861633c917604643f0836de771bdaf1"
+    },
+    "L24": {
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "انتقال انرژی بهتر و لحن گرم‌تر در نسخهٔ جدید.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "24.wav",
+      "sha256": "8f0f89a52fa04a37242c85f20f60b550982ca2e7f3e27812ff4b29ed94894976"
+    },
+    "L25": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "تلفظ واضح‌تر و مناسب با فضای کمدی.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "25.wav",
+      "sha256": "2cd7f8943b56e1b15f64798c6c6130d001e14fccd0be39fbc4d098b8ee3df0d9"
+    },
+    "L26": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "کشش صوتی بهتر و بیان طبیعی‌تر در نسخهٔ جدید.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "26.wav",
+      "sha256": "02b97e494e4eed2b4f222d52f94f4bfa7c59a51918c93c1c9cd907e72516181d"
+    },
+    "L27": {
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "نسخهٔ جدید لحن طبیعی‌تر و روان‌تری دارد و اتصال کلمات بهتر انجام شده است.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "27.wav",
+      "sha256": "cf1c932bfdb5941d6a12f37931f26eea23ae3b86ed84377cf32ada0966bbe57f"
+    },
+    "L28": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "نرمی و لحن بیان در نسخهٔ جدید برای انتقال حس طنز مناسب‌تر و گرم‌تر است.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "28.wav",
+      "sha256": "95eee8eee1475a632542ba9189d18945c0c7d3987be86b238484fb42b9bcda99"
+    },
+    "L29": {
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "نسخهٔ جدید پیوستگی بهتری در تلفظ عبارات دارد و از گزند تیزیِ بیش‌ازحد رهاست.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "29.wav",
+      "sha256": "bf8b02aaf1d47c0e4353f0a0e840eab5563185891ef57e0aa2d6413b1d8f3823"
+    },
+    "L30": {
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "آهنگ کلام در نسخهٔ جدید صمیمی‌تر است و حال و هوای اجرای نمایشی را بهتر حفظ می‌کند.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "30.wav",
+      "sha256": "33ad004ae51389087011b12d30f7178dc43bde7430589630787407132033d8ae"
+    },
+    "L31": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "تلفظ نرم‌تر و طبیعی‌تر در واژه جدید.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "31.wav",
+      "sha256": "5d903909afb824b1f326efd33a0ca8b46a962110771ae130844806f6ed9d58ca"
+    },
+    "L32": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "لحن و آهنگ بیان روان‌تر و صمیمانه‌تر.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "32.wav",
+      "sha256": "e7649b0e763e869af59b27d3fd317af9c3eea2d2d637672fc3a14fbb091765f1"
+    },
+    "L33": {
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "روان‌تر بودن اِضافه و پیوستگی کلام.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "33.wav",
+      "sha256": "b9d688dc03b1377ae4c09894f847d632ddc28095e3e78be5bbdb14fe9cf2799b"
+    },
+    "L34": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "تلفظ طبیعی‌تر و حذف خشونت صوتی در نمونه قبلی.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "34.wav",
+      "sha256": "77156ed138965bbff388fb11aa321fad6fe0d1df400b0d35937d71d44e814201"
+    },
+    "L35": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "کنتراست آکوستیک و طبیعی بودن لحن در نسخه جدید بهتر است.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "35.wav",
+      "sha256": "a5d323e3b8b1d3fc8ddb6043c2fc257487a21121eaa6d667991f991270fa1379"
+    },
+    "L36": {
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "مکث‌ها و پیوستگی گفتار در نسخه جدید روان‌تر است.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "36.wav",
+      "sha256": "f357cb7f15c2c3a54df772efb102c59adf3b81c426335141c0d7b405efd880c7"
+    },
+    "L37": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "انتقال کلمات و اوزان طبیعی‌تر ادا شده است.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "37.wav",
+      "sha256": "7a815634d0b2f02a27a30267af43494daaa138f29aa4b532fb7609510655cd4f"
+    },
+    "L38": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "انرژی و حس کمیک در نسخه جدید به‌خوبی منتقل شده است.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "38.wav",
+      "sha256": "3a08acd2b0e1d5ab4585b6f15beeb6ff315f92a4f3b92638fc54014105f94095"
+    },
+    "L39": {
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth2",
+      "reason": "تلفظ روان‌تر و اتصال بهتر کلمات بدون مکث‌های غیرطبیعی",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "39.wav",
+      "sha256": "609c9194cd8018bb20a864553005f168e1dc98abdfb053d0a221cdcb3c76cd55"
+    },
+    "L40": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth2",
+      "reason": "بیان طبیعی‌تر و حذف استرس بیش از حد",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "40.wav",
+      "sha256": "4442d9dd96517ff9265d051443afecaaf5e41fde1ad6b860c55a064660eacfdc"
+    },
+    "L41": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth2",
+      "reason": "جریان طبیعی‌تر صدا و یکنواختی تنفس",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "41.wav",
+      "sha256": "456cacb1ee09365833271f6d2f316c857cb05f06731680fe7d802126ac02b36f"
+    },
+    "L42": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth2",
+      "reason": "در نسخه دوم جمله به صورت طبیعی‌تر و بدون مكهای اضافی ایفا شده است.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "42.wav",
+      "sha256": "45030195449b1373f9b9903433fe9250a2f7de632bdb4d833bc414aa0cd366f6"
+    },
+    "L43": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-lite-tts",
+      "version": "previous",
+      "reason": "Retain previous take: comparison transcript suggests an added suffix in پَر آبی دستمه.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "43.wav",
+      "sha256": "e9e3f85c285a2113700b26fe8d286cf5ac83d8fa11f000a31149bb6444ae13d6"
+    },
+    "L44": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "previous",
+      "reason": "هر دو نسخه خوب هستند اما نسخه قدیم لحن طبیعی‌تر و پویاتری دارد.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "44.wav",
+      "sha256": "4837143e19d7c77afa853c7247dbc7eb5d197213e10cdd9016f70ae63986ad20"
+    },
+    "L45": {
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "قطع کردن جمله و لحن بلاتکلیف در نسخه جدید بسیار طبیعی‌تر ادا شده است.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "45.wav",
+      "sha256": "ddf77c7d637fce18622fd62dbae4a4b45df07ff343331b85c72bd31aa325d978"
+    },
+    "L46": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "انتقال کلمات و ریتم گفتار در نسخه جدید صمیمانه‌تر و روان‌تر است.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "46.wav",
+      "sha256": "c4e3b91e78692752d6b4454678aaf79f80c497c9ae66cfdb7b7cbbe59c22b1f7"
+    },
+    "L47": {
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "تلفظ نرم‌تر و طبیعی‌تر در نسخه جدید",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "47.wav",
+      "sha256": "50263be772fa5f09c2439f1770cb8bdf2677e9e3df27f5f69ff437e6287ec156"
+    },
+    "L48": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "لحن صمیمی‌تر و جریان گفتار روان‌تر در نسخه جدید",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "48.wav",
+      "sha256": "cb474569a1284d6dccf5febbc42b2ad7e909cdfdab007e1b82691d877178ecee"
+    },
+    "L49": {
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "بیان طبیعی‌تر و تأثیرگذاری بیشتر در نسخه جدید",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "49.wav",
+      "sha256": "a959dcaf2654c9701744f2d37e15e6b91eba53f94e9325adee81d14690af4bd4"
+    },
+    "L50": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "تلفظ واضح‌تر و ارتباط کلامی بهتری دارد",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "50.wav",
+      "sha256": "13a480f2ee9701378646a2bfe7fe16d6cfbc100681dc7185d98dcfbec9a0be60"
+    },
+    "L51": {
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "وضوح و تاکید مناسب‌تر در نسخه جدید.",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "51.wav",
+      "sha256": "ff0e6111676681ffce28ee13130f8e4781b149207c42383505fa112b9ad97b17"
+    },
+    "L52": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "تلفظ روان‌تر و طبیعی‌تر در بخش پیوستگی کلام",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "52.wav",
+      "sha256": "1fc284197eee2d4a30b23889681b640dca1bf75d6979300aed5885ff86efed23"
+    },
+    "L53": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "گرمی و لحن طبیعی‌تر در بیان جمله پرسشی",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "53.wav",
+      "sha256": "378bac32453e642b7d0b673cdd8136d465800167b71a10da928f29bc647a0964"
+    },
+    "L54": {
+      "voice": "Charon",
+      "model": "gemini-3.8-flash-tts",
+      "version": "smooth1",
+      "reason": "روانی بهتر و حذف مکث اضافی موجود در نسخه قدیمی",
+      "comparison_model": "gemini-3.5-flash-lite",
+      "file": "54.wav",
+      "sha256": "5a26a04cb1e0bea00f4e7554bb66569109784f0b2be5df06ec80d5571709e94f"
+    }
+  }
+}
